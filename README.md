@@ -1,23 +1,22 @@
 # Pengukuran dan Besaran — BengkelMaFiA
 
-Laboratorium virtual dan ruang eksplorasi kritis berbasis HTML, CSS, dan JavaScript untuk buku teks **Fisika SMA Kelas X — Unit 1: Pengukuran dan Besaran**. Seluruh simulasi dirancang agar dapat dibuka langsung di browser modern tanpa instalasi atau pustaka eksternal.
+Laboratorium virtual dan ruang eksplorasi berbasis HTML, CSS, dan JavaScript untuk buku teks **Fisika SMA Kelas X — Unit 1: Pengukuran dan Besaran**. Seluruh simulasi dirancang agar dapat dibuka langsung di browser modern tanpa instalasi atau pustaka eksternal.
 
-## Alur Pembelajaran
+## Simulasi yang Tersedia
 
-Halaman ini mendampingi alur materi yang bergerak secara bertahap dari fondasi paling mendasar menuju metrologi saintifik modern:
-
-1. **Wawasan Dunia (*Worldview*):** Aktivitas ilmiah dan pengukuran sebagai bagian dari mandat budaya yang tidak netral (*cult* → *culture*).
-2. **Fondasi Filosofis:** Hakikat pengukuran, realitas fisis vs. realitas matematis, empat skala pengukuran, dan batas kuantifikasi.
-3. **Jejak Historis & Sosial:** Satuan antropometrik, keadilan timbangan, pengukuran tak langsung, sejarah suhu (*epistemic iteration*), revolusi metrik, dan presisi industri.
-4. **Metrologi & Fisika Modern:** Sistem Internasional (SI) 2019 berbasis tujuh konstanta pendefinisi alam, dimensi, paradigma ketidakpastian modern (GUM), alat ukur, dan estimasi orde besaran.
+### 1. Lensa *Praecisio* & Perangkap Angka
+- File utama: [lensa-praecisio/index.html](lensa-praecisio/index.html)
+- **Mode 1 — Lensa *Praecisio* (Pemilihan Bahan):** bandingkan empat bahan rekayasa (Baja Karbon, Paduan Aluminium, Kayu Laminasi, dan Serat Karbon) dengan data besaran fisis yang tetap (tegangan tarik maksimum $\sigma$, massa jenis $\rho$, biaya produksi, dan emisi karbon). Ubah pembobotan atau pangkas besaran hingga 0% untuk mengamati bagaimana peringkat berubah meski data fisisnya tetap sama.
+- **Mode 2 — Perangkap Angka (Hukum Goodhart):** atur tekanan target pada angka tunggal dalam dua skenario (Uji Emisi Kendaraan dan Ujian Soal Rutin Fisika), jalankan siklus evaluasi, lalu buka tirai untuk membandingkan skor terukur dengan kualitas sesungguhnya.
+- Dilengkapi mode otomatis, reset, inspeksi interaktif pada diagram, dan ekspor gambar PNG.
 
 ## Ruang Simulasi yang Direncanakan
 
-Setiap simulasi akan ditempatkan pada subfolder tersendiri dan diaktifkan pada [halaman utama](index.html):
+Setiap simulasi ditempatkan pada subfolder tersendiri dan ditautkan pada [halaman utama](index.html):
 
-| No. | Modul Simulasi | Subfolder Rencana | Posisi Subbab | Status |
+| No. | Modul Simulasi | Subfolder | Posisi Subbab | Status |
 | :-: | :--- | :--- | :--- | :--- |
-| 01 | **Lensa *Praecisio* & Perangkap Angka** | `lensa-praecisio/` | 1.3.1 & 1.3.2 | Segera hadir |
+| 01 | **Lensa *Praecisio* & Perangkap Angka** | [lensa-praecisio/](lensa-praecisio/index.html) | 1.3.1 & 1.3.2 | **Tersedia** |
 | 02 | **Mikroskop Sehelai Rumput** | `mikroskop-rumput/` | 1.3.2 & 1.3.5 | Segera hadir |
 | 03 | **Pasar Renaisans vs. Kota Standar** | `pasar-renaisans/` | 1.3.3 | Segera hadir |
 | 04 | **Lab Termometer Hasok Chang** | `termometer-chang/` | 1.3.3 & 1.3.2 | Segera hadir |
@@ -33,14 +32,7 @@ Untuk menayangkan halaman ini secara daring:
 2. Pada **Build and deployment → Source**, pilih **Deploy from a branch**.
 3. Pilih branch **`main`** dan folder **`/ (root)`**, lalu klik **Save**.
 
-Setelah aktif, halaman utama akan dapat diakses di:
-`https://bengkelmafia.github.io/Pengukuran-dan-Besaran/`
-
-## Cara Menambahkan Simulasi Baru
-
-1. Buat subfolder sesuai nama modul (misalnya `termometer-chang/index.html`) dengan tautan kembali ke `../index.html`.
-2. Ubah kartu modul terkait pada `index.html` di root dari `<article class="card card--soon">` menjadi tautan aktif `<a class="card" href="termometer-chang/">`.
-3. Perbarui status modul pada tabel di `README.md`.
+Setelah aktif, halaman utama dapat diakses di `https://bengkelmafia.github.io/Pengukuran-dan-Besaran/` dan simulasi pertama berada di `https://bengkelmafia.github.io/Pengukuran-dan-Besaran/lensa-praecisio/`.
 
 ---
 

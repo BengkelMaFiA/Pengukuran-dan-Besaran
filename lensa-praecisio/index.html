@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8f3">
+  <meta name="description" content="Laboratorium virtual Fisika SMA Kelas X — Lensa Praecisio dan Perangkap Angka: uji bagaimana pilihan besaran fisis, pembobotan, dan target tunggal membentuk kesimpulan pengukuran.">
+  <title>Lensa Praecisio &amp; Perangkap Angka • Pengukuran dan Besaran | BengkelMaFiA</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg:#f7f8f3;
+  --bg2:#f1f5ee;
+  --panel:#ffffff;
+  --panel2:#f8faf7;
+  --line:#dce5dd;
+  --fg:#273a36;
+  --muted:#64756e;
+  --aqua:#35796e;
+  --amber:#ad6f39;
+  --pink:#9873ad;
+  --blue:#4d77a2;
+  --green:#39836f;
+  --red:#b84c3d;
+  --white:#ffffff;
+  --shadow:0 3px 12px rgba(35,65,52,.025),0 16px 44px rgba(35,65,52,.045);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--fg);
+  font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  font-size:16px;line-height:1.7;
+  background:radial-gradient(ellipse 64% 36% at 97% 0%,rgba(190,216,194,.32),transparent 87%),
+    radial-gradient(ellipse 38% 32% at 4% 100%,rgba(230,219,196,.19),transparent 88%),var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,canvas:focus-visible,a:focus-visible{outline:3px solid #277b6e;outline-offset:4px}
+.shell{max-width:1400px;margin:auto;padding:25px clamp(17px,3.5vw,48px) 42px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-bottom:clamp(28px,4vw,52px);padding-bottom:22px;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:11px;font-size:15px;letter-spacing:.025em;font-weight:780;text-transform:uppercase;color:#2d5148}
+.logo{
+  display:grid;place-items:center;height:38px;width:38px;border-radius:11px;
+  background:linear-gradient(140deg,#3d8276,#608e7b);color:#fff;
+  font-size:20px;font-weight:850;box-shadow:0 6px 16px rgba(48,106,85,.14);
+}
+.nav-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.back-link{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#397465;
+  background:#eff6ef;border:1px solid #d7e7d8;padding:9px 13px;border-radius:11px;
+  font-size:13px;font-weight:720;min-height:42px;transition:background .2s;
+}
+.back-link:hover{background:#e1f0e4}
+.topic{
+  font-size:13px;color:#54766b;border:1px solid #d2e3d8;
+  padding:8px 14px;border-radius:999px;background:#ffffffba;font-weight:600;letter-spacing:.025em;
+}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.eyebrow{
+  color:var(--aqua);font-size:13px;letter-spacing:.13em;font-weight:780;
+  text-transform:uppercase;margin-bottom:10px;
+}
+h1{font-size:clamp(30px,3.8vw,52px);letter-spacing:-.048em;line-height:1.12;margin:0 0 12px;font-weight:750;text-wrap:balance}
+h1 span{color:var(--aqua)}
+.lead{font-size:clamp(15px,1.5vw,17px);max-width:760px;color:var(--muted);line-height:1.8;margin:0}
+.status{
+  display:flex;align-items:center;gap:10px;flex:none;padding:10px 14px;border-radius:11px;
+  border:1px solid #cee3d3;background:#edf7ef;color:#386d54;font-size:13px;font-weight:770;letter-spacing:.03em;
+}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#4b9971;box-shadow:0 0 0 4px #85c3a831}
+
+.mode-bar{
+  display:inline-flex;flex-wrap:wrap;gap:8px;padding:6px;margin-bottom:18px;
+  background:#eef4ee;border:1px solid #d7e4da;border-radius:14px;
+}
+.mode-btn{
+  min-height:44px;padding:9px 18px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:#4a6b60;font-size:14px;font-weight:720;
+  transition:background .2s,color .2s,border-color .2s,box-shadow .2s;
+}
+.mode-btn:hover{color:#265448;background:#e4efe6}
+.mode-btn[aria-selected="true"]{
+  background:#ffffff;color:#215e51;border-color:#c6ddd0;
+  box-shadow:0 2px 8px rgba(34,70,56,.07);
+}
+
+.workspace{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(305px,.86fr);gap:18px;align-items:stretch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.diagram-panel{overflow:hidden;display:flex;flex-direction:column}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px 14px;flex-wrap:wrap}
+.panel-title{display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.5;font-weight:740;letter-spacing:-.012em;color:#2c453e}
+.tiny-symbol{width:28px;height:28px;border-radius:9px;background:#edf4ee;color:#477e69;display:grid;place-items:center;font-size:14px;flex:none}
+.small-actions{display:flex;gap:7px;flex-wrap:wrap}
+.ghost-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:9px 13px;
+  border-radius:10px;border:1px solid #dbe5de;background:#f9fbf9;color:#45615a;
+  font-size:13.5px;font-weight:710;transition:background .2s,border-color .2s,transform .2s;
+}
+.ghost-btn:hover{border-color:#9abdae;background:#eff6f0;transform:translateY(-1px)}
+.ghost-btn[aria-pressed="true"]{background:#e1efe6;color:#236c59;border-color:#9fc4ae}
+.canvas-wrap{
+  margin:0 14px 4px;border:1px solid #dce6de;border-radius:14px;
+  overflow:hidden;position:relative;background:#fbfcf9;
+}
+canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;touch-action:pan-y;cursor:pointer}
+.diagram-help{
+  display:flex;align-items:center;min-height:38px;
+  margin:11px 18px 0;padding:8px 12px;
+  border:1px solid #e1e9e2;border-radius:10px;
+  background:#f8faf7;color:#4f7165;
+  font:600 13px/1.55 "Segoe UI",system-ui,sans-serif;
+}
+.legend{display:flex;gap:10px 22px;flex-wrap:wrap;padding:14px 20px 10px;font-size:13.5px;line-height:1.6;color:#526960}
+.legend span{display:inline-flex;align-items:center}
+.legend i{display:inline-block;width:20px;height:4px;margin-right:7px;border-radius:4px}
+.legend .dashed{border-top:2px dashed #b84c3d;height:0}
+.legend .box-swatch{width:14px;height:12px;border-radius:3px;border:1px solid rgba(173,111,57,.45)}
+.caption{padding:0 20px 18px;color:#6c7d75;font-size:14px;line-height:1.8}
+
+.control-panel{padding:20px 20px 22px;display:flex;flex-direction:column;gap:18px}
+.control-intro{font-size:14px;color:var(--muted);line-height:1.7;margin:6px 0 0}
+.control-group{display:flex;flex-direction:column;gap:16px}
+.hidden{display:none!important}
+.field{display:block;min-width:0}
+.field-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}
+.field-name{font-size:14.5px;line-height:1.45;font-weight:700;color:#334c43}
+.field-name small{display:block;font-size:12.5px;line-height:1.45;font-weight:430;color:#77877e;margin-top:2px}
+.value{color:#256c60;font-size:15.5px;line-height:1.4;font-weight:780;font-variant-numeric:tabular-nums;white-space:nowrap}
+.value.muted-zero{color:#9a6c3c}
+.track{width:100%;accent-color:#3d8174;cursor:pointer;height:14px}
+.range-end{display:flex;justify-content:space-between;color:#7b8d82;font-size:12px;line-height:1.45;margin-top:5px}
+.divider{border:0;border-top:1px solid #e4ebe5;margin:0}
+.switch-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.switch-title{font-size:14px;line-height:1.45;font-weight:720;color:#38544b}
+.switch-sub{font-size:12.5px;line-height:1.55;color:#7a8b81;margin-top:3px}
+.switch{position:relative;width:45px;height:26px;flex:none}
+.switch input{position:absolute;opacity:0}
+.switch span{display:block;background:#b8c8bd;width:45px;height:26px;border-radius:99px;transition:.2s}
+.switch span:after{content:"";position:absolute;top:3px;left:3px;background:#fff;width:20px;height:20px;border-radius:50%;transition:.2s;box-shadow:0 1px 3px #1b3d2920}
+.switch input:checked+span{background:#498877}
+.switch input:checked+span:after{transform:translateX(19px)}
+.switch input:focus-visible+span{outline:3px solid #348478;outline-offset:4px}
+.switch.curtain input:checked+span{background:#b86c39}
+.preset-label{font-size:12.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#5a756b;margin:0 0 8px}
+.preset-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pill{
+  min-height:42px;font-size:13px;line-height:1.35;font-weight:740;color:#45685c;
+  background:#f6faf6;border:1px solid #d9e7dc;padding:8px 10px;border-radius:10px;
+  transition:background .2s,border-color .2s;text-align:center;
+}
+.pill:hover{border-color:#8ebba5;background:#edf6ee}
+.pill.active{color:#216b57;border-color:#8fbba4;background:#e0f0e5}
+.pill.full-span{grid-column:1/-1}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:17px}
+.stat{
+  padding:17px 19px 18px;border:1px solid #dfe7df;border-radius:15px;
+  background:#fff;min-width:0;box-shadow:0 4px 15px #39574409;
+}
+.stat-label{font-size:13px;line-height:1.45;color:#677e71;margin-bottom:8px}
+.stat-value{font-size:clamp(20px,2vw,27px);font-weight:760;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#30443c;line-height:1.2}
+.stat-value small{font-size:13.5px;font-weight:600;color:#7b9386}
+.stat-foot{font-size:12.5px;line-height:1.55;color:#718679;margin-top:8px}
+.stat.accent .stat-value{color:#277767}
+.stat.warn .stat-value{color:#a85732}
+.stat.info .stat-value{color:#476f88}
+
+.lower{display:grid;grid-template-columns:1.05fr .95fr;gap:17px;margin-top:17px}
+.info-box{padding:22px 24px}
+.h2{margin:0 0 12px;font-size:18.5px;line-height:1.4;font-weight:760;color:#304b41;letter-spacing:-.02em}
+.properties{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.chip{color:#36745f;border:1px solid #d4e7d8;border-radius:999px;background:#eef7ee;padding:6px 12px;font-size:12.5px;line-height:1.45;font-weight:740}
+.chip.warn{color:#9a5b29;border-color:#ead5be;background:#fbf3ea}
+.body-copy{font-size:14.5px;color:#5c6f66;line-height:1.8;margin:0}
+.steps-list{margin:0;padding-left:20px;color:#566a61;font-size:14.5px;line-height:1.85}
+.steps-list li+li{margin-top:6px}
+.data-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;font-variant-numeric:tabular-nums}
+.data-table th,.data-table td{padding:8px 9px;border-bottom:1px solid #e4ece6;text-align:left}
+.data-table th{color:#4d685e;font-weight:740;background:#f5f9f6;font-size:12px}
+.data-table tr.selected-row td{background:#edf7f1;color:#22473e;font-weight:650}
+.data-table .dimmed-col{color:#a2b0a8;text-decoration:line-through}
+.insight{
+  display:flex;gap:11px;align-items:flex-start;padding:13px 15px;
+  border:1px solid #d8e7dc;background:#f0f7f1;border-radius:11px;margin-top:14px;
+  font-size:13.5px;line-height:1.75;color:#426555;
+}
+.sparkle{color:#b88756;font-size:17px;flex:none}
+.footer{
+  margin-top:31px;border-top:1px solid var(--line);padding-top:19px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  color:#84958b;font-size:13px;line-height:1.7;
+}
+.footer a{color:#326f61;text-underline-offset:3px;font-weight:700}
+.footer a:hover{color:#205344}
+.social-links{display:inline-flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+.social-links a{font-size:13px;line-height:1.6;font-weight:700;text-underline-offset:3px;overflow-wrap:anywhere}
+
+@media(max-width:940px){
+  .workspace{grid-template-columns:1fr;align-items:start}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lower{grid-template-columns:1fr}
+}
+@media(max-width:570px){
+  .shell{padding:17px 12px 31px}
+  .topbar{margin-bottom:24px;gap:12px;flex-wrap:wrap;padding-bottom:18px}
+  .brand{font-size:14px}
+  .nav-links{width:100%;justify-content:space-between}
+  .status{display:none}
+  .mode-bar{width:100%}
+  .mode-btn{flex:1;text-align:center;font-size:13px;padding:9px 10px}
+  .panel{border-radius:15px}
+  .panel-head{padding:14px 12px 12px}
+  .canvas-wrap{margin:0 8px}
+  canvas{aspect-ratio:1.18;min-height:370px}
+  .diagram-help{margin:10px 10px 0;font-size:12.5px}
+  .legend{gap:8px 14px;padding:12px;font-size:12.5px}
+  .caption{padding:0 12px 15px;font-size:13.5px}
+  .control-panel{padding:16px}
+  .stats{gap:9px}
+  .stat{padding:13px}
+  .stat-value{font-size:20px}
+  .info-box{padding:18px}
+  .data-table{font-size:12px}
+  .data-table th,.data-table td{padding:6px 5px}
+  .social-links{width:100%;gap:8px 18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="topbar" aria-label="Navigasi utama">
+      <div class="brand"><span class="logo" aria-hidden="true">B</span> BengkelMaFiA <span style="color:#7d9487;font-weight:400">/ LAB</span></div>
+      <div class="nav-links">
+        <a class="back-link" href="../" aria-label="Kembali ke halaman utama">← Halaman utama</a>
+        <div class="topic">FISIKA SMA · PENGUKURAN &amp; BESARAN</div>
+      </div>
+    </nav>
+
+    <header>
+      <div>
+        <div class="eyebrow">Laboratorium Virtual 01 · Wawasan Dunia &amp; Pengukuran</div>
+        <h1>Lensa <span>Praecisio</span> &amp; Perangkap Angka</h1>
+        <p class="lead">Uji bagaimana pilihan besaran fisis dan bobot penilaian mengubah kesimpulan atas objek yang sama, lalu amati distorsi ketika satu angka tolok ukur dijadikan tujuan tunggal.</p>
+      </div>
+      <div class="status"><span class="status-dot"></span> SIMULASI AKTIF</div>
+    </header>
+
+    <div class="mode-bar" role="tablist" aria-label="Pilih mode eksperimen">
+      <button id="tabMode1" class="mode-btn" role="tab" aria-selected="true" aria-controls="ctrlMode1">Mode 1 · Lensa <em>Praecisio</em> (Pemilihan Bahan)</button>
+      <button id="tabMode2" class="mode-btn" role="tab" aria-selected="false" aria-controls="ctrlMode2">Mode 2 · Perangkap Angka (Hukum Goodhart)</button>
+    </div>
+
+    <main>
+      <section class="workspace" aria-label="Laboratorium interaktif pengukuran">
+        <div class="panel diagram-panel">
+          <div class="panel-head">
+            <div class="panel-title" id="stageTitle"><span class="tiny-symbol">◉</span> Perbandingan skor bahan berdasarkan lensa pengukuran</div>
+            <div class="small-actions">
+              <button id="animateBtn" class="ghost-btn" title="Jalankan simulasi secara otomatis" aria-pressed="false">▶ Otomatis</button>
+              <button id="resetBtn" class="ghost-btn" title="Kembalikan pengaturan awal">↺ Reset</button>
+              <button id="saveBtn" class="ghost-btn" title="Simpan diagram sebagai gambar PNG">↓ PNG</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="scene" role="img" tabindex="0" aria-label="Diagram interaktif simulasi Lensa Praecisio dan Perangkap Angka."></canvas>
+          </div>
+          <div class="diagram-help" id="diagramHelp">👆 Klik salah satu bahan pada grafik untuk melihat profil besaran fisis lengkapnya, lalu ubah bobot di panel kanan</div>
+          <div class="legend" id="legendBox" aria-label="Keterangan warna diagram"></div>
+          <div class="caption" id="stageCaption"></div>
+        </div>
+
+        <aside class="panel control-panel" aria-label="Panel pengaturan simulasi">
+          <!-- MODE 1 CONTROLS -->
+          <div id="ctrlMode1" class="control-group" role="tabpanel" aria-labelledby="tabMode1">
+            <div>
+              <div class="panel-title"><span class="tiny-symbol">⚙</span> Panel lensa pengukuran</div>
+              <p class="control-intro">Data fisis keempat bahan <strong>tetap sama</strong>. Atur bobot tiap besaran untuk melihat bagaimana peringkat berubah dan aspek mana yang terpangkas.</p>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-name" for="wStrength">Kekuatan tarik <small>Tegangan tarik maksimum σ (MPa)</small></label>
+                <output id="wStrengthVal" class="value" for="wStrength">35%</output>
+              </div>
+              <input class="track" id="wStrength" type="range" min="0" max="100" step="5" value="35">
+              <div class="range-end"><span>0% (terpangkas)</span><span>100%</span></div>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-name" for="wLight">Keringanan struktur <small>Massa jenis ρ lebih rendah (kg/m³)</small></label>
+                <output id="wLightVal" class="value" for="wLight">20%</output>
+              </div>
+              <input class="track" id="wLight" type="range" min="0" max="100" step="5" value="20">
+              <div class="range-end"><span>0% (terpangkas)</span><span>100%</span></div>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-name" for="wCost">Keterjangkauan biaya <small>Biaya produksi per satuan massa</small></label>
+                <output id="wCostVal" class="value" for="wCost">20%</output>
+              </div>
+              <input class="track" id="wCost" type="range" min="0" max="100" step="5" value="20">
+              <div class="range-end"><span>0% (terpangkas)</span><span>100%</span></div>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-name" for="wEco">Kelestarian lingkungan <small>Emisi karbon produksi lebih rendah (kg CO₂/kg)</small></label>
+                <output id="wEcoVal" class="value" for="wEco">25%</output>
+              </div>
+              <input class="track" id="wEco" type="range" min="0" max="100" step="5" value="25">
+              <div class="range-end"><span>0% (terpangkas)</span><span>100%</span></div>
+            </div>
+
+            <hr class="divider">
+
+            <div>
+              <div class="preset-label">Preset orientasi lensa</div>
+              <div class="preset-row">
+                <button class="pill active" data-preset="balanced">Seimbang</button>
+                <button class="pill" data-preset="aero">Kuat &amp; Ringan</button>
+                <button class="pill" data-preset="cheap">Biaya Termurah</button>
+                <button class="pill" data-preset="eco">Ramah Lingkungan</button>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="switch-row">
+              <div>
+                <div class="switch-title">Sorot besaran terpangkas</div>
+                <div class="switch-sub">Tandai aspek berbobot 0% yang luput dari lensa pengukuran.</div>
+              </div>
+              <label class="switch">
+                <input id="showPruned" type="checkbox" checked>
+                <span></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- MODE 2 CONTROLS -->
+          <div id="ctrlMode2" class="control-group hidden" role="tabpanel" aria-labelledby="tabMode2">
+            <div>
+              <div class="panel-title"><span class="tiny-symbol">⚙</span> Panel skenario tolok ukur</div>
+              <p class="control-intro">Atur tekanan target pada angka tunggal, jalankan siklus evaluasi, lalu buka tirai untuk membandingkan <strong>skor terukur</strong> dengan <strong>kualitas nyata</strong>.</p>
+            </div>
+
+            <div>
+              <div class="preset-label">Pilih skenario pengujian</div>
+              <div class="preset-row">
+                <button class="pill active" data-scenario="emission">Uji Emisi Kendaraan</button>
+                <button class="pill" data-scenario="exam">Ujian Soal Rutin Fisika</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-name" for="pressure">Tekanan pada angka tunggal <small>Bobot sanksi/insentif pada 1 metrik</small></label>
+                <output id="pressureVal" class="value" for="pressure">20%</output>
+              </div>
+              <input class="track" id="pressure" type="range" min="0" max="100" step="5" value="20">
+              <div class="range-end"><span>0% · tanpa tekanan</span><span>100% · ekstrem</span></div>
+            </div>
+
+            <div class="field">
+              <div class="field-row">
+                <label class="field-name" for="cycle">Siklus evaluasi (t) <small>Perkembangan dari awal hingga tahap ke-20</small></label>
+                <output id="cycleVal" class="value" for="cycle">20 / 20</output>
+              </div>
+              <input class="track" id="cycle" type="range" min="1" max="20" step="1" value="20">
+              <div class="range-end"><span>Tahap 1</span><span>Tahap 20</span></div>
+            </div>
+
+            <div>
+              <div class="preset-label">Preset tingkat tekanan</div>
+              <div class="preset-row">
+                <button class="pill active" data-gpreset="healthy">Umpan Balik Sehat (20%)</button>
+                <button class="pill" data-gpreset="drift">Ambang Distorsi (55%)</button>
+                <button class="pill full-span" data-gpreset="extreme">Target Tunggal Ekstrem (90%)</button>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <div class="switch-row">
+              <div>
+                <div class="switch-title">Buka tirai: kualitas nyata</div>
+                <div class="switch-sub">Tampilkan kurva kinerja sesungguhnya di balik angka metrik.</div>
+              </div>
+              <label class="switch curtain">
+                <input id="revealCurtain" type="checkbox">
+                <span></span>
+              </label>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="stats" aria-label="Ringkasan hasil simulasi">
+        <div class="stat accent">
+          <div class="stat-label" id="stat1Label">Peringkat #1 saat ini</div>
+          <div class="stat-value" id="stat1Val">—</div>
+          <div class="stat-foot" id="stat1Foot">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" id="stat2Label">Skor tertinggi</div>
+          <div class="stat-value" id="stat2Val">—</div>
+          <div class="stat-foot" id="stat2Foot">—</div>
+        </div>
+        <div class="stat warn">
+          <div class="stat-label" id="stat3Label">Besaran terpangkas</div>
+          <div class="stat-value" id="stat3Val">—</div>
+          <div class="stat-foot" id="stat3Foot">—</div>
+        </div>
+        <div class="stat info">
+          <div class="stat-label" id="stat4Label">Status data fisis</div>
+          <div class="stat-value" id="stat4Val">—</div>
+          <div class="stat-foot" id="stat4Foot">—</div>
+        </div>
+      </section>
+
+      <section class="lower" aria-label="Petunjuk dan data simulasi">
+        <div class="panel info-box">
+          <h2 class="h2" id="leftInfoTitle">Petunjuk eksplorasi</h2>
+          <div class="properties" id="leftChips"></div>
+          <ol class="steps-list" id="instructionsList"></ol>
+          <div class="insight" id="keyNote">
+            <span class="sparkle" aria-hidden="true">✦</span>
+            <span id="keyNoteText"></span>
+          </div>
+        </div>
+
+        <div class="panel info-box">
+          <h2 class="h2" id="rightInfoTitle">Data besaran fisis keempat bahan (tetap)</h2>
+          <p class="body-copy" id="rightInfoIntro"></p>
+          <div id="rightExtraContent"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© BengkelMaFiA · Laboratorium Fisika SMA — Pengukuran dan Besaran</span>
+      <span class="social-links">
+        <a href="../">← Daftar Simulasi</a>
+        <a href="https://www.youtube.com/channel/UCQFua4WLQyzhN3pi0H-nfvA" target="_blank" rel="noopener noreferrer" aria-label="YouTube BengkelMaFiA">YouTube BengkelMaFiA ↗</a>
+        <a href="https://www.instagram.com/animatematika?vrfl=MTc5ZnBheG8wOHJqcw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram animatematika">Instagram @animatematika ↗</a>
+      </span>
+    </footer>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const MATERIALS = [
+    {
+      id: 'steel',
+      name: 'Baja Karbon',
+      short: 'Baja',
+      color: '#4d77a2',
+      rho: 7850,        // kg/m³
+      sigma: 450,       // MPa
+      costMult: 1.0,    // biaya relatif per kg
+      co2: 1.85,        // kg CO₂/kg
+      scores: { strength: 75, light: 16, cost: 96, eco: 78 },
+      note: 'Kuat dan ekonomis, tetapi bermassa jenis besar sehingga struktur menjadi berat.'
+    },
+    {
+      id: 'alu',
+      name: 'Paduan Aluminium',
+      short: 'Aluminium',
+      color: '#35796e',
+      rho: 2700,
+      sigma: 310,
+      costMult: 2.6,
+      co2: 8.20,
+      scores: { strength: 52, light: 58, cost: 66, eco: 42 },
+      note: 'Ringan dan cukup kuat, tetapi proses peleburannya mengonsumsi energi listrik dan emisi karbon tinggi.'
+    },
+    {
+      id: 'wood',
+      name: 'Kayu Laminasi',
+      short: 'Kayu',
+      color: '#ad6f39',
+      rho: 520,
+      sigma: 45,
+      costMult: 1.8,
+      co2: 0.35,
+      scores: { strength: 12, light: 96, cost: 80, eco: 98 },
+      note: 'Sangat ringan dan berjejak karbon paling rendah, namun tegangan tarik maksimumnya paling kecil.'
+    },
+    {
+      id: 'carbon',
+      name: 'Serat Karbon',
+      short: 'Serat Karbon',
+      color: '#86639e',
+      rho: 1550,
+      sigma: 600,
+      costMult: 18.0,
+      co2: 24.0,
+      scores: { strength: 100, light: 76, cost: 8, eco: 6 },
+      note: 'Rasio kekuatan terhadap massa paling unggul, tetapi biaya dan emisi produksinya sangat tinggi.'
+    }
+  ];
+
+  const CRITERIA = [
+    { key: 'strength', label: 'Kekuatan tarik (σ)', short: 'Kekuatan', color: '#4d77a2' },
+    { key: 'light',    label: 'Keringanan (ρ rendah)', short: 'Keringanan', color: '#35796e' },
+    { key: 'cost',     label: 'Keterjangkauan biaya', short: 'Biaya', color: '#ad6f39' },
+    { key: 'eco',      label: 'Kelestarian lingkungan', short: 'Lingkungan', color: '#4e8a59' }
+  ];
+
+  const LENS_PRESETS = {
+    balanced: { name: 'Seimbang', weights: { strength: 35, light: 20, cost: 20, eco: 25 } },
+    aero:     { name: 'Kuat & Ringan', weights: { strength: 55, light: 45, cost: 0, eco: 0 } },
+    cheap:    { name: 'Biaya Termurah', weights: { strength: 20, light: 0, cost: 80, eco: 0 } },
+    eco:      { name: 'Ramah Lingkungan', weights: { strength: 15, light: 20, cost: 15, eco: 50 } }
+  };
+
+  const SCENARIOS = {
+    emission: {
+      name: 'Uji Emisi Kendaraan',
+      metricLabel: 'Skor uji laboratorium (laju tetap 50 km/jam)',
+      realLabel: 'Kebersihan emisi & efisiensi nyata di jalan raya',
+      summary: 'Tolok ukur hanya mencatat kadar gas buang pada lintasan uji datar berkecepatan konstan 50 km/jam. Pada tekanan target ekstrem, setelan mesin dioptimalkan khusus untuk kondisi uji semata sambil mengorbankan kinerja jalan raya.',
+      healthyDesc: 'Angka uji digunakan sebagai umpan balik untuk memperbaiki efisiensi pembakaran mesin secara nyata.',
+      distortDesc: 'Sistem mulai menyesuaikan setelan khusus saat mendeteksi kondisi uji laboratorium.'
+    },
+    exam: {
+      name: 'Ujian Soal Rutin Fisika',
+      metricLabel: 'Skor kecepatan menyelesaikan soal rutin',
+      realLabel: 'Pemahaman konsep & penalaran fisis nyata',
+      summary: 'Tolok ukur hanya mengukur ketepatan menjawab soal berpola baku dalam waktu singkat. Pada tekanan nilai tunggal ekstrem, latihan beralih ke hafalan pola cepat sehingga pemahaman konsep untuk fenomena baru justru menurun.',
+      healthyDesc: 'Evaluasi dipakai untuk mendiagnosis bagian konsep fisika yang masih keliru.',
+      distortDesc: 'Orientasi bergeser dari memahami gejala alam menjadi mengejar pola jawaban cepat.'
+    }
+  };
+
+  const GOODHART_PRESETS = {
+    healthy: 20,
+    drift: 55,
+    extreme: 90
+  };
+
+  const state = {
+    mode: 1,
+    weights: { strength: 35, light: 20, cost: 20, eco: 25 },
+    preset: 'balanced',
+    selectedMat: 'steel',
+    showPruned: true,
+    scenario: 'emission',
+    pressure: 20,
+    gpreset: 'healthy',
+    cycle: 20,
+    revealCurtain: false
+  };
+
+  const anim = {
+    playing: false,
+    lastTs: 0,
+    phase: 0,
+    displayScores: { steel: 65.1, alu: 54.3, wood: 63.8, carbon: 56.8 }
+  };
+
+  let dimensions = { w: 800, h: 476, dpr: 1 };
+  let hitBoxes = [];
+
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('scene');
+  const ctx = canvas.getContext('2d');
+
+  const fmt = (v, d = 1) => Number(v).toLocaleString('id-ID', {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d
+  });
+
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function roundRectPath(c, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rr, y);
+    c.arcTo(x + w, y, x + w, y + h, rr);
+    c.arcTo(x + w, y + h, x, y + h, rr);
+    c.arcTo(x, y + h, x, y, rr);
+    c.arcTo(x, y, x + w, y, rr);
+    c.closePath();
+  }
+
+  function calcMode1() {
+    const w = state.weights;
+    const totalW = w.strength + w.light + w.cost + w.eco;
+    const norm = totalW > 0
+      ? {
+          strength: w.strength / totalW,
+          light: w.light / totalW,
+          cost: w.cost / totalW,
+          eco: w.eco / totalW
+        }
+      : { strength: 0, light: 0, cost: 0, eco: 0 };
+
+    const pruned = CRITERIA.filter((c) => w[c.key] === 0);
+    const ranked = MATERIALS.map((m) => {
+      const score = totalW > 0
+        ? (m.scores.strength * norm.strength +
+           m.scores.light * norm.light +
+           m.scores.cost * norm.cost +
+           m.scores.eco * norm.eco)
+        : 0;
+      const parts = {
+        strength: m.scores.strength * norm.strength,
+        light: m.scores.light * norm.light,
+        cost: m.scores.cost * norm.cost,
+        eco: m.scores.eco * norm.eco
+      };
+      return { mat: m, score, parts };
+    });
+
+    const sorted = [...ranked].sort((a, b) => b.score - a.score);
+    return { totalW, norm, pruned, ranked, sorted };
+  }
+
+  function goodhartPoint(t, pressurePct) {
+    const p = pressurePct / 100;
+    const u = t / 20;
+    const base = 45;
+    const genuineGain = 14 + 34 * Math.exp(-Math.pow(p - 0.22, 2) / 0.055);
+    const erosion = p > 0.38 ? 68 * Math.pow(p - 0.38, 1.45) : 0;
+    const real = clamp(base + Math.pow(u, 0.85) * genuineGain - Math.pow(u, 1.35) * erosion, 10, 96);
+    const gaming = p > 0.32 ? 118 * Math.pow(p - 0.32, 1.25) : 0;
+    const metric = clamp(real + Math.pow(u, 1.1) * gaming, 10, 98);
+    return { t, metric, real, gap: metric - real };
+  }
+
+  function calcMode2() {
+    const series = [];
+    for (let t = 0; t <= 20; t++) {
+      series.push(goodhartPoint(t, state.pressure));
+    }
+    const current = series[Math.round(clamp(state.cycle, 0, 20))];
+    return { series, current };
+  }
+
+  function paintMode1(c, w, h) {
+    const res = calcMode1();
+    const compact = w < 640;
+
+    c.fillStyle = '#fbfcf9';
+    c.fillRect(0, 0, w, h);
+
+    // Soft grid backdrop
+    c.strokeStyle = 'rgba(205,219,210,0.45)';
+    c.lineWidth = 1;
+    const padL = compact ? 18 : 26;
+    const padR = compact ? 18 : 26;
+    const splitX = compact ? w - padR : Math.round(w * 0.60);
+
+    // Header inside canvas
+    c.fillStyle = '#2c453e';
+    c.font = `750 ${compact ? 14 : 15.5}px "Segoe UI", system-ui, sans-serif`;
+    c.textAlign = 'left';
+    c.textBaseline = 'top';
+    c.fillText('Peringkat Skor Komposit (skala 0–100)', padL, 18);
+
+    c.fillStyle = '#6b7e75';
+    c.font = `500 ${compact ? 11.5 : 12.5}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText(
+      res.totalW > 0
+        ? 'Setiap batang tersusun dari kontribusi bobot besaran yang disorot'
+        : 'Semua bobot bernilai 0% — pilih minimal satu besaran fisis',
+      padL, 39
+    );
+
+    // Bar chart area
+    const chartTop = 70;
+    const chartBottom = compact ? Math.round(h * 0.56) : h - 30;
+    const chartLeft = padL + (compact ? 94 : 126);
+    const chartRight = (compact ? w - padR - 46 : splitX - 44);
+    const chartW = Math.max(120, chartRight - chartLeft);
+
+    // Vertical gridlines 0, 25, 50, 75, 100
+    for (let g = 0; g <= 100; g += 25) {
+      const gx = chartLeft + (g / 100) * chartW;
+      c.beginPath();
+      c.moveTo(gx, chartTop - 6);
+      c.lineTo(gx, chartBottom - 16);
+      c.strokeStyle = g === 0 ? '#bfd0c6' : 'rgba(204,218,210,0.65)';
+      c.lineWidth = g === 0 ? 1.5 : 1;
+      c.stroke();
+
+      c.fillStyle = '#7b8d83';
+      c.font = '600 11px "Segoe UI", system-ui, sans-serif';
+      c.textAlign = 'center';
+      c.fillText(String(g), gx, chartBottom - 11);
+    }
+
+    hitBoxes = [];
+    const rowCount = MATERIALS.length;
+    const availH = (chartBottom - 22) - chartTop;
+    const rowGap = availH / rowCount;
+    const barH = Math.min(34, rowGap * 0.54);
+
+    // Rank map
+    const rankMap = {};
+    res.sorted.forEach((item, idx) => { rankMap[item.mat.id] = idx + 1; });
+
+    res.ranked.forEach((item, i) => {
+      const m = item.mat;
+      const rank = rankMap[m.id];
+      const cy = chartTop + i * rowGap + rowGap * 0.48;
+      const by = cy - barH / 2;
+      const isSelected = state.selectedMat === m.id;
+      const isTop = res.totalW > 0 && rank === 1;
+
+      hitBoxes.push({ id: m.id, x: padL - 6, y: by - 10, w: (compact ? w - padL - padR + 12 : splitX - padL + 2), h: barH + 20 });
+
+      // Highlight selected row background
+      if (isSelected) {
+        roundRectPath(c, padL - 6, by - 9, (compact ? w - padL - padR + 12 : splitX - padL - 4), barH + 18, 10);
+        c.fillStyle = 'rgba(225,241,232,0.72)';
+        c.fill();
+        c.strokeStyle = '#9ec6b2';
+        c.lineWidth = 1.2;
+        c.stroke();
+      }
+
+      // Rank badge + Material name
+      const badgeX = padL + 11;
+      c.beginPath();
+      c.arc(badgeX, cy, 11, 0, Math.PI * 2);
+      c.fillStyle = isTop ? '#35796e' : '#e7efe9';
+      c.fill();
+      c.fillStyle = isTop ? '#ffffff' : '#4a685e';
+      c.font = '750 11px "Segoe UI", system-ui, sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(res.totalW > 0 ? `#${rank}` : '–', badgeX, cy + 0.5);
+
+      c.fillStyle = isSelected ? '#1d453b' : '#314740';
+      c.font = `${isSelected || isTop ? 750 : 650} ${compact ? 12 : 13.5}px "Segoe UI", system-ui, sans-serif`;
+      c.textAlign = 'left';
+      c.fillText(compact ? m.short : m.name, padL + 29, cy);
+
+      // Bar track
+      roundRectPath(c, chartLeft, by, chartW, barH, 8);
+      c.fillStyle = '#eff4f0';
+      c.fill();
+
+      // Stacked bar contributions
+      if (res.totalW > 0) {
+        const displayTotal = anim.displayScores[m.id] ?? item.score;
+        const scaleRatio = item.score > 0.001 ? displayTotal / item.score : 0;
+        let curX = chartLeft;
+        c.save();
+        roundRectPath(c, chartLeft, by, Math.max(2, (displayTotal / 100) * chartW), barH, 8);
+        c.clip();
+        CRITERIA.forEach((cr) => {
+          const segScore = item.parts[cr.key] * scaleRatio;
+          const segW = (segScore / 100) * chartW;
+          if (segW > 0.4) {
+            c.fillStyle = cr.color;
+            c.fillRect(curX, by, segW + 0.8, barH);
+            curX += segW;
+          }
+        });
+        c.restore();
+
+        // Score text at right of bar
+        const endX = chartLeft + (displayTotal / 100) * chartW;
+        c.fillStyle = isTop ? '#206356' : '#3c534b';
+        c.font = `760 ${compact ? 12.5 : 13.5}px "Segoe UI", system-ui, sans-serif`;
+        c.textAlign = 'left';
+        c.fillText(fmt(displayTotal, 1), endX + 8, cy);
+      }
+    });
+
+    // Inspector panel (right column on desktop, bottom half on mobile)
+    const inspX = compact ? padL : splitX + 14;
+    const inspY = compact ? chartBottom + 10 : 18;
+    const inspW = compact ? w - padL - padR : w - splitX - padR - 14;
+    const inspH = compact ? h - inspY - 14 : h - 36;
+
+    roundRectPath(c, inspX, inspY, inspW, inspH, 14);
+    c.fillStyle = '#ffffff';
+    c.fill();
+    c.strokeStyle = '#dbe6de';
+    c.lineWidth = 1.2;
+    c.stroke();
+
+    const sel = MATERIALS.find((m) => m.id === state.selectedMat) || MATERIALS[0];
+    const selRank = rankMap[sel.id];
+    const ix = inspX + 16;
+    const iw = inspW - 32;
+
+    c.fillStyle = '#35796e';
+    c.font = '760 11px "Segoe UI", system-ui, sans-serif';
+    c.textAlign = 'left';
+    c.textBaseline = 'top';
+    c.fillText('INSPEKSI PROFIL FISIS BAHAN', ix, inspY + 14);
+
+    c.fillStyle = '#253935';
+    c.font = `760 ${compact ? 15 : 17}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText(`${sel.name}${res.totalW > 0 ? `  (#${selRank})` : ''}`, ix, inspY + 31);
+
+    const rows = [
+      { key: 'strength', label: 'Kekuatan tarik (σ)', raw: `${sel.sigma} MPa`, score: sel.scores.strength, color: '#4d77a2' },
+      { key: 'light',    label: 'Massa jenis (ρ)', raw: `${sel.rho.toLocaleString('id-ID')} kg/m³`, score: sel.scores.light, color: '#35796e' },
+      { key: 'cost',     label: 'Biaya produksi', raw: `${fmt(sel.costMult, 1)}× standar`, score: sel.scores.cost, color: '#ad6f39' },
+      { key: 'eco',      label: 'Emisi karbon', raw: `${fmt(sel.co2, 2)} kg CO₂/kg`, score: sel.scores.eco, color: '#4e8a59' }
+    ];
+
+    const listStart = inspY + (compact ? 58 : 68);
+    const stepY = compact ? Math.max(30, (inspH - 72) / 4) : Math.min(62, (inspH - 130) / 4);
+
+    rows.forEach((r, idx) => {
+      const y = listStart + idx * stepY;
+      const wVal = state.weights[r.key];
+      const isPruned = wVal === 0 && state.showPruned;
+
+      c.fillStyle = isPruned ? '#9aa7a0' : '#314740';
+      c.font = `680 ${compact ? 11.5 : 12.5}px "Segoe UI", system-ui, sans-serif`;
+      c.textAlign = 'left';
+      c.textBaseline = 'top';
+      c.fillText(r.label, ix, y);
+
+      c.textAlign = 'right';
+      c.fillStyle = isPruned ? '#ad6f39' : '#256c60';
+      c.font = `740 ${compact ? 11.5 : 12.5}px "Segoe UI", system-ui, sans-serif`;
+      c.fillText(isPruned ? `${r.raw} · TERPANGKAS` : `${r.raw} (${wVal}%)`, ix + iw, y);
+
+      const barY = y + (compact ? 16 : 20);
+      const bh = compact ? 7 : 9;
+      roundRectPath(c, ix, barY, iw, bh, 5);
+      c.fillStyle = isPruned ? '#f7f1e8' : '#eef4ef';
+      c.fill();
+
+      const fillW = Math.max(3, (r.score / 100) * iw);
+      roundRectPath(c, ix, barY, fillW, bh, 5);
+      c.fillStyle = isPruned ? 'rgba(184,145,104,0.35)' : r.color;
+      c.fill();
+
+      if (isPruned) {
+        c.save();
+        c.setLineDash([4, 3]);
+        roundRectPath(c, ix, barY, iw, bh, 5);
+        c.strokeStyle = '#c89b6e';
+        c.lineWidth = 1;
+        c.stroke();
+        c.restore();
+      }
+    });
+
+    // Footer note inside inspector on desktop
+    if (!compact && inspH > 310) {
+      const noteY = inspY + inspH - 54;
+      roundRectPath(c, ix, noteY, iw, 40, 9);
+      c.fillStyle = res.pruned.length > 0 && state.showPruned ? '#fbf4eb' : '#f1f7f2';
+      c.fill();
+      c.strokeStyle = res.pruned.length > 0 && state.showPruned ? '#e8d4bc' : '#d6e6db';
+      c.lineWidth = 1;
+      c.stroke();
+
+      c.fillStyle = res.pruned.length > 0 && state.showPruned ? '#8e5726' : '#3a6657';
+      c.font = '620 11.5px "Segoe UI", system-ui, sans-serif';
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      const msg = res.pruned.length > 0 && state.showPruned
+        ? `Praecisio aktif: ${res.pruned.length} besaran fisis dipangkas dari penilaian.`
+        : 'Semua 4 besaran fisis diperhitungkan dalam lensa saat ini.';
+      c.fillText(msg, ix + 11, noteY + 20);
+    }
+  }
+
+  function paintMode2(c, w, h) {
+    const { series, current } = calcMode2();
+    const sc = SCENARIOS[state.scenario];
+    const compact = w < 580;
+
+    c.fillStyle = '#fbfcf9';
+    c.fillRect(0, 0, w, h);
+
+    const padL = compact ? 48 : 64;
+    const padR = compact ? 22 : 34;
+    const padT = 64;
+    const padB = 54;
+    const gw = w - padL - padR;
+    const gh = h - padT - padB;
+
+    // Header
+    c.fillStyle = '#2c453e';
+    c.font = `750 ${compact ? 14 : 15.5}px "Segoe UI", system-ui, sans-serif`;
+    c.textAlign = 'left';
+    c.textBaseline = 'top';
+    c.fillText(`Dinamika Tolok Ukur: ${sc.name}`, padL, 16);
+
+    c.fillStyle = '#6b7e75';
+    c.font = `500 ${compact ? 11.5 : 12.5}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText(
+      state.revealCurtain
+        ? 'Tirai terbuka — bandingkan skor terukur (hijau) dengan kualitas nyata (merah bata)'
+        : 'Tirai tertutup — hanya angka tolok ukur (metrik) yang tampak oleh pengamat',
+      padL, 38
+    );
+
+    const xOf = (t) => padL + (t / 20) * gw;
+    const yOf = (val) => padT + gh - (val / 100) * gh;
+
+    // Horizontal gridlines
+    for (let yv = 0; yv <= 100; yv += 20) {
+      const yy = yOf(yv);
+      c.beginPath();
+      c.moveTo(padL, yy);
+      c.lineTo(padL + gw, yy);
+      c.strokeStyle = yv === 0 ? '#baccc1' : 'rgba(204,218,210,0.65)';
+      c.lineWidth = yv === 0 ? 1.5 : 1;
+      c.stroke();
+
+      c.fillStyle = '#73857b';
+      c.font = '600 11.5px "Segoe UI", system-ui, sans-serif';
+      c.textAlign = 'right';
+      c.textBaseline = 'middle';
+      c.fillText(String(yv), padL - 10, yy);
+    }
+
+    // Vertical gridlines
+    for (let t = 0; t <= 20; t += 5) {
+      const xx = xOf(t);
+      c.beginPath();
+      c.moveTo(xx, padT);
+      c.lineTo(xx, padT + gh);
+      c.strokeStyle = t === 0 ? '#baccc1' : 'rgba(204,218,210,0.45)';
+      c.lineWidth = t === 0 ? 1.5 : 1;
+      c.stroke();
+
+      c.fillStyle = '#73857b';
+      c.font = '600 11.5px "Segoe UI", system-ui, sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'top';
+      c.fillText(`t=${t}`, xx, padT + gh + 10);
+    }
+
+    // Axis titles
+    c.fillStyle = '#4e685e';
+    c.font = '680 12px "Segoe UI", system-ui, sans-serif';
+    c.textAlign = 'center';
+    c.fillText('Siklus Evaluasi (t)', padL + gw / 2, h - 20);
+
+    c.save();
+    c.translate(18, padT + gh / 2);
+    c.rotate(-Math.PI / 2);
+    c.fillText('Indeks (0–100)', 0, 0);
+    c.restore();
+
+    const maxIdx = Math.round(clamp(state.cycle, 1, 20));
+
+    // Divergence zone (only when curtain revealed)
+    if (state.revealCurtain) {
+      c.save();
+      c.beginPath();
+      for (let i = 0; i <= maxIdx; i++) {
+        const pt = series[i];
+        if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.metric));
+        else c.lineTo(xOf(pt.t), yOf(pt.metric));
+      }
+      for (let i = maxIdx; i >= 0; i--) {
+        const pt = series[i];
+        c.lineTo(xOf(pt.t), yOf(pt.real));
+      }
+      c.closePath();
+      c.fillStyle = current.gap > 8 ? 'rgba(184, 76, 61, 0.14)' : 'rgba(53, 121, 110, 0.10)';
+      c.fill();
+      c.restore();
+    }
+
+    // Metric curve (always visible)
+    c.save();
+    c.beginPath();
+    for (let i = 0; i <= maxIdx; i++) {
+      const pt = series[i];
+      if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.metric));
+      else c.lineTo(xOf(pt.t), yOf(pt.metric));
+    }
+    c.strokeStyle = '#2c7e6f';
+    c.lineWidth = 3.2;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.stroke();
+    c.restore();
+
+    // Real quality curve (revealed behind curtain)
+    if (state.revealCurtain) {
+      c.save();
+      c.beginPath();
+      for (let i = 0; i <= maxIdx; i++) {
+        const pt = series[i];
+        if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.real));
+        else c.lineTo(xOf(pt.t), yOf(pt.real));
+      }
+      c.strokeStyle = '#b84c3d';
+      c.lineWidth = 3;
+      c.setLineDash([7, 5]);
+      c.lineCap = 'round';
+      c.stroke();
+      c.restore();
+    }
+
+    // Current vertical guide
+    const cx = xOf(current.t);
+    const my = yOf(current.metric);
+    const ry = yOf(current.real);
+
+    c.save();
+    c.beginPath();
+    c.moveTo(cx, padT);
+    c.lineTo(cx, padT + gh);
+    c.strokeStyle = 'rgba(72, 108, 96, 0.25)';
+    c.setLineDash([4, 4]);
+    c.lineWidth = 1.2;
+    c.stroke();
+    c.restore();
+
+    // Gap bracket when revealed & significant
+    if (state.revealCurtain && current.gap > 6) {
+      c.save();
+      c.beginPath();
+      c.moveTo(cx, my + 7);
+      c.lineTo(cx, ry - 7);
+      c.strokeStyle = '#b84c3d';
+      c.lineWidth = 2;
+      c.stroke();
+
+      const midY = (my + ry) / 2;
+      const boxW = 114, boxH = 26;
+      const bx = cx > padL + gw * 0.65 ? cx - boxW - 12 : cx + 12;
+      roundRectPath(c, bx, midY - boxH / 2, boxW, boxH, 8);
+      c.fillStyle = '#fdf1ee';
+      c.fill();
+      c.strokeStyle = '#e5b8b0';
+      c.lineWidth = 1;
+      c.stroke();
+      c.fillStyle = '#9e382a';
+      c.font = '740 11.5px "Segoe UI", system-ui, sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(`Distorsi +${fmt(current.gap, 1)}`, bx + boxW / 2, midY);
+      c.restore();
+    }
+
+    // Endpoint dots & pills
+    drawPointLabel(c, cx, my, '#2c7e6f', `Metrik: ${fmt(current.metric, 1)}`, padL + gw, -16);
+    if (state.revealCurtain) {
+      const offsetY = Math.abs(ry - my) < 28 ? 20 : 16;
+      drawPointLabel(c, cx, ry, '#b84c3d', `Nyata: ${fmt(current.real, 1)}`, padL + gw, offsetY);
+    } else {
+      // Curtain badge
+      const bw = compact ? 210 : 258, bh = 34;
+      const bx = padL + gw - bw - 10;
+      const by = padT + gh - bh - 12;
+      roundRectPath(c, bx, by, bw, bh, 10);
+      c.fillStyle = 'rgba(249, 243, 232, 0.94)';
+      c.fill();
+      c.strokeStyle = '#dfc8a8';
+      c.lineWidth = 1.2;
+      c.stroke();
+      c.fillStyle = '#8b5c2b';
+      c.font = `680 ${compact ? 11 : 12}px "Segoe UI", system-ui, sans-serif`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('Aktifkan "Buka tirai" untuk melihat kualitas nyata', bx + bw / 2, by + bh / 2);
+    }
+  }
+
+  function drawPointLabel(c, x, y, color, text, maxX, yOffset) {
+    c.save();
+    c.beginPath();
+    c.arc(x, y, 6, 0, Math.PI * 2);
+    c.fillStyle = '#ffffff';
+    c.fill();
+    c.strokeStyle = color;
+    c.lineWidth = 3;
+    c.stroke();
+
+    c.font = '740 12px "Segoe UI", system-ui, sans-serif';
+    const tw = c.measureText(text).width + 16;
+    const lx = x + tw + 12 > maxX ? x - tw - 10 : x + 10;
+    const ly = clamp(y + yOffset - 12, 66, dimensions.h - 82);
+    roundRectPath(c, lx, ly, tw, 24, 7);
+    c.fillStyle = 'rgba(255,255,255,0.95)';
+    c.fill();
+    c.strokeStyle = color;
+    c.lineWidth = 1.2;
+    c.stroke();
+
+    c.fillStyle = color;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(text, lx + tw / 2, ly + 12);
+    c.restore();
+  }
+
+  function paint() {
+    const { w, h, dpr } = dimensions;
+    if (!w || !h) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    if (state.mode === 1) paintMode1(ctx, w, h);
+    else paintMode2(ctx, w, h);
+  }
+
+  function syncUI() {
+    const m1 = state.mode === 1;
+    $('tabMode1').setAttribute('aria-selected', String(m1));
+    $('tabMode2').setAttribute('aria-selected', String(!m1));
+    $('ctrlMode1').classList.toggle('hidden', !m1);
+    $('ctrlMode2').classList.toggle('hidden', m1);
+
+    $('animateBtn').textContent = anim.playing
+      ? '❚❚ Jeda'
+      : (m1 ? '▶ Otomatis' : '▶ Jalankan');
+    $('animateBtn').setAttribute('aria-pressed', String(anim.playing));
+
+    if (m1) {
+      const res = calcMode1();
+      $('stageTitle').innerHTML = '<span class="tiny-symbol">◉</span> Perbandingan skor bahan berdasarkan lensa pengukuran';
+      $('diagramHelp').textContent = '👆 Klik salah satu bahan pada diagram untuk menginspeksi besaran fisisnya, lalu ubah bobot atau preset di panel kanan';
+      $('legendBox').innerHTML = CRITERIA.map((cr) =>
+        `<span><i style="background:${cr.color}"></i>${cr.short} (${state.weights[cr.key]}%)</span>`
+      ).join('');
+      $('stageCaption').innerHTML = 'Keempat bahan memiliki <strong>data besaran fisis yang tetap</strong>. Mengubah bobot penilaian atau memangkas salah satu besaran hingga 0% (<em>praecisio</em>) langsung menggeser peringkat dan kesimpulan akhir.';
+
+      // Update slider readouts
+      const mapIds = [
+        ['strength', 'wStrength', 'wStrengthVal'],
+        ['light', 'wLight', 'wLightVal'],
+        ['cost', 'wCost', 'wCostVal'],
+        ['eco', 'wEco', 'wEcoVal']
+      ];
+      mapIds.forEach(([k, inp, out]) => {
+        $(inp).value = state.weights[k];
+        const el = $(out);
+        el.textContent = `${state.weights[k]}%`;
+        el.classList.toggle('muted-zero', state.weights[k] === 0);
+      });
+      $('showPruned').checked = state.showPruned;
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === state.preset);
+      });
+
+      // Stats
+      const top = res.sorted[0];
+      const second = res.sorted[1];
+      $('stat1Label').textContent = 'Peringkat #1 saat ini';
+      $('stat1Val').textContent = res.totalW > 0 ? top.mat.name : 'Tidak ada';
+      $('stat1Foot').textContent = res.totalW > 0
+        ? `Selisih +${fmt(top.score - second.score, 1)} poin dari ${second.mat.short}`
+        : 'Aktifkan minimal satu besaran fisis';
+
+      $('stat2Label').textContent = 'Skor komposit tertinggi';
+      $('stat2Val').innerHTML = res.totalW > 0 ? `${fmt(top.score, 1)} <small>/ 100</small>` : '—';
+      $('stat2Foot').textContent = `Total bobot aktif: ${res.totalW}% (dinormalisasi ke 100%)`;
+
+      $('stat3Label').textContent = 'Besaran terpangkas';
+      $('stat3Val').textContent = `${res.pruned.length} dari 4`;
+      $('stat3Foot').textContent = res.pruned.length > 0
+        ? `Diabaikan: ${res.pruned.map((p) => p.short).join(', ')}`
+        : 'Seluruh 4 besaran ikut diperhitungkan';
+
+      $('stat4Label').textContent = 'Status data fisis bahan';
+      $('stat4Val').textContent = 'Tetap (konstan)';
+      $('stat4Foot').textContent = 'Nilai σ, ρ, biaya, dan emisi tidak berubah sama sekali';
+
+      // Lower boxes
+      $('leftInfoTitle').textContent = 'Petunjuk eksplorasi · Mode 1';
+      $('leftChips').innerHTML = '<span class="chip">Praecisio = Memangkas</span><span class="chip warn">Data fisis konstan</span>';
+      $('instructionsList').innerHTML = `
+        <li>Pilih salah satu preset lensa (<strong>Seimbang</strong>, <strong>Kuat &amp; Ringan</strong>, <strong>Biaya Termurah</strong>, atau <strong>Ramah Lingkungan</strong>) dan catat bahan mana yang menempati peringkat #1.</li>
+        <li>Amati tabel besaran fisis di samping kanan untuk memastikan bahwa data fisis setiap bahan <strong>tidak berubah</strong> saat peringkat bergeser.</li>
+        <li>Geser satu atau dua slider bobot hingga <strong>0%</strong>, lalu perhatikan peringatan aspek yang <strong>terpangkas</strong> pada panel inspeksi.</li>
+        <li>Klik tiap bahan di diagram untuk melihat kekuatan dan kelemahan fisis bahan yang sedang menjadi juara.</li>
+      `;
+      $('keyNoteText').innerHTML = 'Dalam bahasa Latin, kata <em>precision</em> berakar dari <em>praecisio</em> (“memotong/memangkas”). Mengukur selalu berarti menyorot besaran tertentu dan menyisihkan aspek lain.';
+
+      $('rightInfoTitle').textContent = 'Data besaran fisis keempat bahan (tetap)';
+      $('rightInfoIntro').textContent = 'Nilai besaran fisis berikut bersifat tetap selama simulasi berlangsung. Kolom yang dicoret menandakan besaran tersebut sedang diberi bobot 0%.';
+      const w = state.weights;
+      $('rightExtraContent').innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Bahan</th>
+              <th class="${w.strength === 0 ? 'dimmed-col' : ''}">σ (MPa)</th>
+              <th class="${w.light === 0 ? 'dimmed-col' : ''}">ρ (kg/m³)</th>
+              <th class="${w.cost === 0 ? 'dimmed-col' : ''}">Biaya</th>
+              <th class="${w.eco === 0 ? 'dimmed-col' : ''}">Emisi CO₂</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${MATERIALS.map((m) => `
+              <tr class="${state.selectedMat === m.id ? 'selected-row' : ''}" data-matrow="${m.id}" style="cursor:pointer">
+                <td>${m.name}</td>
+                <td class="${w.strength === 0 ? 'dimmed-col' : ''}">${m.sigma}</td>
+                <td class="${w.light === 0 ? 'dimmed-col' : ''}">${m.rho.toLocaleString('id-ID')}</td>
+                <td class="${w.cost === 0 ? 'dimmed-col' : ''}">${fmt(m.costMult, 1)}×</td>
+                <td class="${w.eco === 0 ? 'dimmed-col' : ''}">${fmt(m.co2, 2)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      document.querySelectorAll('[data-matrow]').forEach((row) => {
+        row.addEventListener('click', () => {
+          state.selectedMat = row.dataset.matrow;
+          syncUI();
+          paint();
+        });
+      });
+
+    } else {
+      const { current } = calcMode2();
+      const sc = SCENARIOS[state.scenario];
+
+      $('stageTitle').innerHTML = '<span class="tiny-symbol">◉</span> Grafik perkembangan skor terukur vs. kualitas nyata';
+      $('diagramHelp').textContent = '🎚️ Naikkan "Tekanan pada angka tunggal", klik "▶ Jalankan", lalu aktifkan sakelar "Buka tirai" untuk melihat kualitas sesungguhnya';
+      $('legendBox').innerHTML = `
+        <span><i style="background:#2c7e6f"></i>${sc.metricLabel}</span>
+        ${state.revealCurtain ? `<span><i class="dashed"></i>${sc.realLabel}</span><span><i class="box-swatch" style="background:rgba(184,76,61,.18)"></i>Zona distorsi</span>` : ''}
+      `;
+      $('stageCaption').innerHTML = state.pressure <= 35
+        ? `Pada tekanan moderat (<strong>${state.pressure}%</strong>), angka pengukuran berfungsi sebagai <strong>umpan balik yang sehat</strong> untuk memperbaiki kinerja nyata.`
+        : `Pada tekanan tinggi (<strong>${state.pressure}%</strong>), sistem cenderung memaksimalkan <strong>angka yang diukur</strong> dengan mengorbankan kualitas di luar ruang lingkup pengukuran.`;
+
+      $('pressure').value = state.pressure;
+      $('pressureVal').textContent = `${state.pressure}%`;
+      $('cycle').value = Math.round(state.cycle);
+      $('cycleVal').textContent = `${Math.round(state.cycle)} / 20`;
+      $('revealCurtain').checked = state.revealCurtain;
+
+      document.querySelectorAll('[data-scenario]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.scenario === state.scenario);
+      });
+      document.querySelectorAll('[data-gpreset]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.gpreset === state.gpreset);
+      });
+
+      // Stats
+      $('stat1Label').textContent = 'Skor terukur (metrik)';
+      $('stat1Val').innerHTML = `${fmt(current.metric, 1)} <small>/ 100</small>`;
+      $('stat1Foot').textContent = `Nilai pada siklus evaluasi t = ${Math.round(state.cycle)}`;
+
+      $('stat2Label').textContent = 'Kualitas nyata (di balik tirai)';
+      $('stat2Val').innerHTML = state.revealCurtain ? `${fmt(current.real, 1)} <small>/ 100</small>` : 'Tertutup';
+      $('stat2Foot').textContent = state.revealCurtain
+        ? sc.realLabel
+        : 'Aktifkan sakelar "Buka tirai" untuk menyingkap';
+
+      $('stat3Label').textContent = 'Selisih distorsi';
+      $('stat3Val').textContent = state.revealCurtain ? `+${fmt(current.gap, 1)} poin` : 'Tertutup';
+      $('stat3Foot').textContent = state.revealCurtain
+        ? (current.gap < 5 ? 'Selaras — metrik mencerminkan realitas' : current.gap < 25 ? 'Mulai menyimpang dari kualitas nyata' : 'Distorsi kuat (Hukum Goodhart)')
+        : 'Selisih antara angka metrik dan kinerja nyata';
+
+      $('stat4Label').textContent = 'Kondisi pengukuran';
+      $('stat4Val').textContent = state.pressure <= 35 ? 'Sehat' : (state.pressure <= 65 ? 'Renggang' : 'Terdistorsi');
+      $('stat4Foot').textContent = state.pressure <= 35 ? sc.healthyDesc : sc.distortDesc;
+
+      // Lower boxes
+      $('leftInfoTitle').textContent = 'Petunjuk eksplorasi · Mode 2';
+      $('leftChips').innerHTML = '<span class="chip">Hukum Goodhart</span><span class="chip warn">Buka tirai realitas</span>';
+      $('instructionsList').innerHTML = `
+        <li>Pastikan sakelar <strong>Buka tirai</strong> dalam keadaan <strong>nonaktif</strong> terlebih dahulu.</li>
+        <li>Pilih preset <strong>Umpan Balik Sehat (20%)</strong> dan amati skor terukur pada tahap t = 20.</li>
+        <li>Ubah ke preset <strong>Target Tunggal Ekstrem (90%)</strong> lalu klik <strong>▶ Jalankan</strong>. Perhatikan bahwa angka metrik tetap tampak sangat tinggi.</li>
+        <li>Sekarang aktifkan <strong>Buka tirai: kualitas nyata</strong>, lalu bandingkan kedua skenario tekanan tersebut.</li>
+      `;
+      $('keyNoteText').innerHTML = '<strong>Hukum Goodhart:</strong> ketika suatu ukuran dijadikan target tunggal, ukuran tersebut berhenti menjadi ukuran yang baik.';
+
+      $('rightInfoTitle').textContent = `Konteks skenario: ${sc.name}`;
+      $('rightInfoIntro').textContent = sc.summary;
+      $('rightExtraContent').innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tingkat Tekanan</th>
+              <th>Skor Terukur (t=20)</th>
+              <th>Kualitas Nyata (t=20)</th>
+              <th>Distorsi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${[
+              ['Umpan Balik Sehat (20%)', goodhartPoint(20, 20)],
+              ['Ambang Distorsi (55%)', goodhartPoint(20, 55)],
+              ['Target Ekstrem (90%)', goodhartPoint(20, 90)]
+            ].map(([lbl, pt]) => `
+              <tr>
+                <td>${lbl}</td>
+                <td>${fmt(pt.metric, 1)}</td>
+                <td>${state.revealCurtain ? fmt(pt.real, 1) : '•••'}</td>
+                <td>${state.revealCurtain ? `+${fmt(pt.gap, 1)}` : '•••'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dimensions = { w: rect.width, h: rect.height, dpr };
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    paint();
+  }
+
+  function stepAnimation(ts) {
+    if (!anim.playing) {
+      // Smoothly ease Mode 1 bars toward target scores even when not in auto-play
+      if (state.mode === 1) {
+        const res = calcMode1();
+        let moving = false;
+        res.ranked.forEach((item) => {
+          const id = item.mat.id;
+          const cur = anim.displayScores[id] ?? item.score;
+          const diff = item.score - cur;
+          if (Math.abs(diff) > 0.08) {
+            anim.displayScores[id] = cur + diff * 0.22;
+            moving = true;
+          } else {
+            anim.displayScores[id] = item.score;
+          }
+        });
+        paint();
+        if (moving) requestAnimationFrame(stepAnimation);
+      }
+      return;
+    }
+
+    const dt = anim.lastTs ? Math.min(0.05, (ts - anim.lastTs) / 1000) : 0.016;
+    anim.lastTs = ts;
+
+    if (state.mode === 1) {
+      anim.phase += dt;
+      const keys = ['balanced', 'aero', 'cheap', 'eco'];
+      const idx = Math.floor(anim.phase / 2.6) % keys.length;
+      const nextKey = keys[idx];
+      if (state.preset !== nextKey) {
+        state.preset = nextKey;
+        state.weights = { ...LENS_PRESETS[nextKey].weights };
+        const res = calcMode1();
+        state.selectedMat = res.sorted[0].mat.id;
+        syncUI();
+      }
+      const res = calcMode1();
+      res.ranked.forEach((item) => {
+        const cur = anim.displayScores[item.mat.id] ?? item.score;
+        anim.displayScores[item.mat.id] = cur + (item.score - cur) * 0.16;
+      });
+      paint();
+    } else {
+      state.cycle += dt * 4.8;
+      if (state.cycle >= 20) {
+        state.cycle = 20;
+        anim.playing = false;
+      }
+      syncUI();
+      paint();
+    }
+
+    if (anim.playing) requestAnimationFrame(stepAnimation);
+  }
+
+  function triggerEase() {
+    if (!anim.playing) requestAnimationFrame(stepAnimation);
+  }
+
+  function setMode(m) {
+    if (state.mode === m) return;
+    anim.playing = false;
+    state.mode = m;
+    syncUI();
+    paint();
+  }
+
+  // Event bindings
+  $('tabMode1').addEventListener('click', () => setMode(1));
+  $('tabMode2').addEventListener('click', () => setMode(2));
+
+  [
+    ['wStrength', 'strength'],
+    ['wLight', 'light'],
+    ['wCost', 'cost'],
+    ['wEco', 'eco']
+  ].forEach(([id, key]) => {
+    $(id).addEventListener('input', (e) => {
+      anim.playing = false;
+      state.preset = '';
+      state.weights[key] = Number(e.target.value);
+      syncUI();
+      triggerEase();
+    });
+  });
+
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      anim.playing = false;
+      const p = btn.dataset.preset;
+      state.preset = p;
+      state.weights = { ...LENS_PRESETS[p].weights };
+      const res = calcMode1();
+      if (res.totalW > 0) state.selectedMat = res.sorted[0].mat.id;
+      syncUI();
+      triggerEase();
+    });
+  });
+
+  $('showPruned').addEventListener('change', (e) => {
+    state.showPruned = e.target.checked;
+    syncUI();
+    paint();
+  });
+
+  document.querySelectorAll('[data-scenario]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.scenario = btn.dataset.scenario;
+      syncUI();
+      paint();
+    });
+  });
+
+  $('pressure').addEventListener('input', (e) => {
+    state.gpreset = '';
+    state.pressure = Number(e.target.value);
+    syncUI();
+    paint();
+  });
+
+  $('cycle').addEventListener('input', (e) => {
+    anim.playing = false;
+    state.cycle = Number(e.target.value);
+    syncUI();
+    paint();
+  });
+
+  document.querySelectorAll('[data-gpreset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const gp = btn.dataset.gpreset;
+      state.gpreset = gp;
+      state.pressure = GOODHART_PRESETS[gp];
+      syncUI();
+      paint();
+    });
+  });
+
+  $('revealCurtain').addEventListener('change', (e) => {
+    state.revealCurtain = e.target.checked;
+    syncUI();
+    paint();
+  });
+
+  $('animateBtn').addEventListener('click', () => {
+    anim.playing = !anim.playing;
+    anim.lastTs = 0;
+    if (anim.playing && state.mode === 2 && state.cycle >= 20) {
+      state.cycle = 1;
+    }
+    syncUI();
+    if (anim.playing) requestAnimationFrame(stepAnimation);
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    anim.playing = false;
+    if (state.mode === 1) {
+      state.preset = 'balanced';
+      state.weights = { ...LENS_PRESETS.balanced.weights };
+      state.selectedMat = 'steel';
+      state.showPruned = true;
+    } else {
+      state.scenario = 'emission';
+      state.gpreset = 'healthy';
+      state.pressure = 20;
+      state.cycle = 20;
+      state.revealCurtain = false;
+    }
+    syncUI();
+    triggerEase();
+    paint();
+  });
+
+  $('saveBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = state.mode === 1 ? 'lensa-praecisio-bengkelmafia.png' : 'perangkap-angka-goodhart-bengkelmafia.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  // Canvas click to select material in Mode 1
+  canvas.addEventListener('click', (e) => {
+    if (state.mode !== 1) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    for (const box of hitBoxes) {
+      if (x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h) {
+        state.selectedMat = box.id;
+        syncUI();
+        paint();
+        break;
+      }
+    }
+  });
+
+  // Init
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas);
+  syncUI();
+  resize();
+})();
+</script>
+</body>
+</html>
