@@ -527,9 +527,9 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
   const SCENARIOS = {
     emission: {
       name: 'Uji Emisi Kendaraan',
-      metricLabel: 'Skor uji laboratorium (laju tetap 50 km/jam)',
+      metricLabel: 'Skor uji laboratorium (kelajuan tetap 50 km/jam)',
       realLabel: 'Kebersihan emisi & efisiensi nyata di jalan raya',
-      summary: 'Tolok ukur hanya mencatat kadar gas buang pada lintasan uji datar berkecepatan konstan 50 km/jam. Pada tekanan target ekstrem, setelan mesin dioptimalkan khusus untuk kondisi uji semata sambil mengorbankan kinerja jalan raya.',
+      summary: 'Tolok ukur hanya mencatat kadar gas buang pada lintasan uji datar berkelajuan tetap 50 km/jam. Pada tekanan target ekstrem, setelan mesin dioptimalkan khusus untuk kondisi uji semata sambil mengorbankan kinerja jalan raya.',
       healthyDesc: 'Angka uji digunakan sebagai umpan balik untuk memperbaiki efisiensi pembakaran mesin secara nyata.',
       distortDesc: 'Sistem mulai menyesuaikan setelan khusus saat mendeteksi kondisi uji laboratorium.'
     },
@@ -657,14 +657,10 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     c.fillStyle = '#fbfcf9';
     c.fillRect(0, 0, w, h);
 
-    // Soft grid backdrop
-    c.strokeStyle = 'rgba(205,219,210,0.45)';
-    c.lineWidth = 1;
     const padL = compact ? 18 : 26;
     const padR = compact ? 18 : 26;
     const splitX = compact ? w - padR : Math.round(w * 0.60);
 
-    // Header inside canvas
     c.fillStyle = '#2c453e';
     c.font = `750 ${compact ? 14 : 15.5}px "Segoe UI", system-ui, sans-serif`;
     c.textAlign = 'left';
@@ -680,14 +676,12 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       padL, 39
     );
 
-    // Bar chart area
     const chartTop = 70;
     const chartBottom = compact ? Math.round(h * 0.56) : h - 30;
     const chartLeft = padL + (compact ? 94 : 126);
     const chartRight = (compact ? w - padR - 46 : splitX - 44);
     const chartW = Math.max(120, chartRight - chartLeft);
 
-    // Vertical gridlines 0, 25, 50, 75, 100
     for (let g = 0; g <= 100; g += 25) {
       const gx = chartLeft + (g / 100) * chartW;
       c.beginPath();
@@ -700,6 +694,7 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       c.fillStyle = '#7b8d83';
       c.font = '600 11px "Segoe UI", system-ui, sans-serif';
       c.textAlign = 'center';
+      c.textBaseline = 'top';
       c.fillText(String(g), gx, chartBottom - 11);
     }
 
@@ -709,7 +704,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     const rowGap = availH / rowCount;
     const barH = Math.min(34, rowGap * 0.54);
 
-    // Rank map
     const rankMap = {};
     res.sorted.forEach((item, idx) => { rankMap[item.mat.id] = idx + 1; });
 
@@ -723,7 +717,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
 
       hitBoxes.push({ id: m.id, x: padL - 6, y: by - 10, w: (compact ? w - padL - padR + 12 : splitX - padL + 2), h: barH + 20 });
 
-      // Highlight selected row background
       if (isSelected) {
         roundRectPath(c, padL - 6, by - 9, (compact ? w - padL - padR + 12 : splitX - padL - 4), barH + 18, 10);
         c.fillStyle = 'rgba(225,241,232,0.72)';
@@ -733,7 +726,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
         c.stroke();
       }
 
-      // Rank badge + Material name
       const badgeX = padL + 11;
       c.beginPath();
       c.arc(badgeX, cy, 11, 0, Math.PI * 2);
@@ -750,12 +742,10 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       c.textAlign = 'left';
       c.fillText(compact ? m.short : m.name, padL + 29, cy);
 
-      // Bar track
       roundRectPath(c, chartLeft, by, chartW, barH, 8);
       c.fillStyle = '#eff4f0';
       c.fill();
 
-      // Stacked bar contributions
       if (res.totalW > 0) {
         const displayTotal = anim.displayScores[m.id] ?? item.score;
         const scaleRatio = item.score > 0.001 ? displayTotal / item.score : 0;
@@ -774,7 +764,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
         });
         c.restore();
 
-        // Score text at right of bar
         const endX = chartLeft + (displayTotal / 100) * chartW;
         c.fillStyle = isTop ? '#206356' : '#3c534b';
         c.font = `760 ${compact ? 12.5 : 13.5}px "Segoe UI", system-ui, sans-serif`;
@@ -783,7 +772,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       }
     });
 
-    // Inspector panel (right column on desktop, bottom half on mobile)
     const inspX = compact ? padL : splitX + 14;
     const inspY = compact ? chartBottom + 10 : 18;
     const inspW = compact ? w - padL - padR : w - splitX - padR - 14;
@@ -859,7 +847,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       }
     });
 
-    // Footer note inside inspector on desktop
     if (!compact && inspH > 310) {
       const noteY = inspY + inspH - 54;
       roundRectPath(c, ix, noteY, iw, 40, 9);
@@ -888,14 +875,13 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     c.fillStyle = '#fbfcf9';
     c.fillRect(0, 0, w, h);
 
-    const padL = compact ? 48 : 64;
+    const padL = compact ? 54 : 64;
     const padR = compact ? 22 : 34;
     const padT = 64;
     const padB = 54;
     const gw = w - padL - padR;
     const gh = h - padT - padB;
 
-    // Header
     c.fillStyle = '#2c453e';
     c.font = `750 ${compact ? 14 : 15.5}px "Segoe UI", system-ui, sans-serif`;
     c.textAlign = 'left';
@@ -914,7 +900,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     const xOf = (t) => padL + (t / 20) * gw;
     const yOf = (val) => padT + gh - (val / 100) * gh;
 
-    // Horizontal gridlines
     for (let yv = 0; yv <= 100; yv += 20) {
       const yy = yOf(yv);
       c.beginPath();
@@ -931,7 +916,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       c.fillText(String(yv), padL - 10, yy);
     }
 
-    // Vertical gridlines
     for (let t = 0; t <= 20; t += 5) {
       const xx = xOf(t);
       c.beginPath();
@@ -948,21 +932,20 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       c.fillText(`t=${t}`, xx, padT + gh + 10);
     }
 
-    // Axis titles
     c.fillStyle = '#4e685e';
     c.font = '680 12px "Segoe UI", system-ui, sans-serif';
     c.textAlign = 'center';
+    c.textBaseline = 'top';
     c.fillText('Siklus Evaluasi (t)', padL + gw / 2, h - 20);
 
     c.save();
-    c.translate(18, padT + gh / 2);
+    c.translate(14, padT + gh / 2);
     c.rotate(-Math.PI / 2);
     c.fillText('Indeks (0–100)', 0, 0);
     c.restore();
 
     const maxIdx = Math.round(clamp(state.cycle, 1, 20));
 
-    // Divergence zone (only when curtain revealed)
     if (state.revealCurtain) {
       c.save();
       c.beginPath();
@@ -981,7 +964,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       c.restore();
     }
 
-    // Metric curve (always visible)
     c.save();
     c.beginPath();
     for (let i = 0; i <= maxIdx; i++) {
@@ -996,7 +978,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     c.stroke();
     c.restore();
 
-    // Real quality curve (revealed behind curtain)
     if (state.revealCurtain) {
       c.save();
       c.beginPath();
@@ -1013,7 +994,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       c.restore();
     }
 
-    // Current vertical guide
     const cx = xOf(current.t);
     const my = yOf(current.metric);
     const ry = yOf(current.real);
@@ -1028,7 +1008,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     c.stroke();
     c.restore();
 
-    // Gap bracket when revealed & significant
     if (state.revealCurtain && current.gap > 6) {
       c.save();
       c.beginPath();
@@ -1055,13 +1034,11 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       c.restore();
     }
 
-    // Endpoint dots & pills
     drawPointLabel(c, cx, my, '#2c7e6f', `Metrik: ${fmt(current.metric, 1)}`, padL + gw, -16);
     if (state.revealCurtain) {
       const offsetY = Math.abs(ry - my) < 28 ? 20 : 16;
       drawPointLabel(c, cx, ry, '#b84c3d', `Nyata: ${fmt(current.real, 1)}`, padL + gw, offsetY);
     } else {
-      // Curtain badge
       const bw = compact ? 210 : 258, bh = 34;
       const bx = padL + gw - bw - 10;
       const by = padT + gh - bh - 12;
@@ -1137,7 +1114,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       ).join('');
       $('stageCaption').innerHTML = 'Keempat bahan memiliki <strong>data besaran fisis yang tetap</strong>. Mengubah bobot penilaian atau memangkas salah satu besaran hingga 0% (<em>praecisio</em>) langsung menggeser peringkat dan kesimpulan akhir.';
 
-      // Update slider readouts
       const mapIds = [
         ['strength', 'wStrength', 'wStrengthVal'],
         ['light', 'wLight', 'wLightVal'],
@@ -1156,7 +1132,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
         btn.classList.toggle('active', btn.dataset.preset === state.preset);
       });
 
-      // Stats
       const top = res.sorted[0];
       const second = res.sorted[1];
       $('stat1Label').textContent = 'Peringkat #1 saat ini';
@@ -1179,7 +1154,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       $('stat4Val').textContent = 'Tetap (konstan)';
       $('stat4Foot').textContent = 'Nilai σ, ρ, biaya, dan emisi tidak berubah sama sekali';
 
-      // Lower boxes
       $('leftInfoTitle').textContent = 'Petunjuk eksplorasi · Mode 1';
       $('leftChips').innerHTML = '<span class="chip">Praecisio = Memangkas</span><span class="chip warn">Data fisis konstan</span>';
       $('instructionsList').innerHTML = `
@@ -1201,7 +1175,7 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
               <th class="${w.strength === 0 ? 'dimmed-col' : ''}">σ (MPa)</th>
               <th class="${w.light === 0 ? 'dimmed-col' : ''}">ρ (kg/m³)</th>
               <th class="${w.cost === 0 ? 'dimmed-col' : ''}">Biaya</th>
-              <th class="${w.eco === 0 ? 'dimmed-col' : ''}">Emisi CO₂</th>
+              <th class="${w.eco === 0 ? 'dimmed-col' : ''}">Emisi CO₂ (kg/kg)</th>
             </tr>
           </thead>
           <tbody>
@@ -1252,7 +1226,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
         btn.classList.toggle('active', btn.dataset.gpreset === state.gpreset);
       });
 
-      // Stats
       $('stat1Label').textContent = 'Skor terukur (metrik)';
       $('stat1Val').innerHTML = `${fmt(current.metric, 1)} <small>/ 100</small>`;
       $('stat1Foot').textContent = `Nilai pada siklus evaluasi t = ${Math.round(state.cycle)}`;
@@ -1273,7 +1246,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       $('stat4Val').textContent = state.pressure <= 35 ? 'Sehat' : (state.pressure <= 65 ? 'Renggang' : 'Terdistorsi');
       $('stat4Foot').textContent = state.pressure <= 35 ? sc.healthyDesc : sc.distortDesc;
 
-      // Lower boxes
       $('leftInfoTitle').textContent = 'Petunjuk eksplorasi · Mode 2';
       $('leftChips').innerHTML = '<span class="chip">Hukum Goodhart</span><span class="chip warn">Buka tirai realitas</span>';
       $('instructionsList').innerHTML = `
@@ -1327,7 +1299,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
 
   function stepAnimation(ts) {
     if (!anim.playing) {
-      // Smoothly ease Mode 1 bars toward target scores even when not in auto-play
       if (state.mode === 1) {
         const res = calcMode1();
         let moving = false;
@@ -1394,7 +1365,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     paint();
   }
 
-  // Event bindings
   $('tabMode1').addEventListener('click', () => setMode(1));
   $('tabMode2').addEventListener('click', () => setMode(2));
 
@@ -1506,7 +1476,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     a.click();
   });
 
-  // Canvas click to select material in Mode 1
   canvas.addEventListener('click', (e) => {
     if (state.mode !== 1) return;
     const rect = canvas.getBoundingClientRect();
@@ -1522,7 +1491,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     }
   });
 
-  // Init
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
   syncUI();
