@@ -6,12 +6,13 @@ Laboratorium virtual dan ruang eksplorasi berbasis HTML, CSS, dan JavaScript unt
 
 ### 1. Lensa *Praecisio* & Perangkap Angka
 - File utama: [lensa-praecisio/index.html](lensa-praecisio/index.html)
+- Terhubung langsung ke **Subbab 1.1, 1.2, dan 1.3** buku *Unit 1 – Pengukuran dan Besaran*, dilengkapi **Misi Eksplorasi 3 langkah otomatis** di kedua mode untuk menguji dan membuka rangkuman kesimpulan Subbab 1.1 & 1.2.
 - **Mode 1 — Lensa *Praecisio*:** ilustrasi sederhana dan ramah pembaca non-sains atas empat bahan nyata (*Baja Karbon, Aluminium, Kayu Laminasi, Serat Karbon*) yang sifat nyatanya tetap sama. Geser **4 slider bobot nilai (`0%–100%`)** atau pilih **4 sudut pandang** (*Seimbang, Insinyur Pesawat, Kontraktor Hemat, Penjaga Lingkungan*) untuk melihat:
   - Visualisasi **Lensa *Praecisio*** yang secara langsung memangkas aspek bernilai `0%` sementara sifat nyata bahan tetap ada;
-  - **Grafik batang peringkat (`#1`–`#4`, skor `0–100`)** yang bergeser otomatis dari Baja → Serat Karbon → Kayu tanpa mengubah data bahan;
-  - **Kotak Inspeksi Bahan** yang menampilkan keempat sifat nyata bahan yang diklik dan memberi cap **`TERPANGKAS`** pada sifat berslider `0%`, disertai ringkasan kesimpulan langsung di bawah grafik.
-- **Mode 2 — Perangkap Angka (Hukum Goodhart):** perbandingan visual berdampingan antara **Hasil Pengukuran (Laporan)** dan **Kondisi Nyata (Lapangan)** pada dua cerita sehari-hari (**Uji Emisi Mobil** dan **Ujian Soal Fisika**). Geser tekanan mengejar angka tunggal (`0%–100%`) atau pilih **Sehat (20%)**, **Mulai Dikejar (55%)**, dan **Ekstrem (90%)**, lalu aktifkan **Tampilkan Kondisi Nyata** (atau klik panel penutup langsung di layar) untuk membandingkan skor laporan yang tampak sama-sama tinggi (`93–94`) dengan realitas sebenarnya di lapangan (`93` vs. `34`).
-- Dilengkapi putar otomatis / demo perbandingan, reset, inspeksi interaktif, dan ekspor gambar PNG.
+  - **Grafik batang peringkat pada acuan bersama (`#1`–`#4`, skor `0–100`)** yang bergeser otomatis dari Baja → Serat Karbon → Kayu tanpa mengubah data bahan;
+  - **Kotak Inspeksi Bahan** yang menampilkan keempat sifat nyata bahan yang diklik, memberi cap **`TERPANGKAS`** pada sifat berslider `0%`, serta menegaskan **batas bukti skor**.
+- **Mode 2 — Perangkap Angka (Hukum Goodhart):** perbandingan visual berdampingan antara **Hasil Pengukuran (Laporan)** dan **Kondisi Nyata (Lapangan)** pada tiga kasus nyata (**Uji Emisi Mobil**, **Ujian Fisika**, dan **Target Jumlah Buku**). Bandingkan **Tanpa Ukur (0%)**, **Umpan Balik Sehat (20%)**, **Dikejar Target (55%)**, dan **Target Ekstrem (90%)**, lalu aktifkan **Tampilkan Kondisi Nyata** (atau klik panel penutup langsung di layar) untuk membuktikan mengapa pengukuran jujur bermanfaat (`58 → 93`) sekaligus mengapa satu angka tunggal dapat menipu (`94` di laporan vs. `34` di lapangan).
+- Dilengkapi putar otomatis / demo perbandingan 5 tahap, reset, inspeksi interaktif, tautan cepat `?mode=2`, dan ekspor gambar PNG.
 
 ## Ruang Simulasi yang Direncanakan
 
@@ -19,7 +20,7 @@ Setiap simulasi ditempatkan pada subfolder tersendiri dan ditautkan pada [halama
 
 | No. | Modul Simulasi | Subfolder | Posisi Subbab | Status |
 | :-: | :--- | :--- | :--- | :--- |
-| 01 | **Lensa *Praecisio* & Perangkap Angka** | [lensa-praecisio/](lensa-praecisio/index.html) | 1.3.1 & 1.3.2 | **Tersedia** |
+| 01 | **Lensa *Praecisio* & Perangkap Angka** | [lensa-praecisio/](lensa-praecisio/index.html) | 1.1, 1.2 & 1.3 | **Tersedia** |
 | 02 | **Mikroskop Sehelai Rumput** | `mikroskop-rumput/` | 1.3.2 & 1.3.5 | Segera hadir |
 | 03 | **Pasar Renaisans vs. Kota Standar** | `pasar-renaisans/` | 1.3.3 | Segera hadir |
 | 04 | **Lab Termometer Hasok Chang** | `termometer-chang/` | 1.3.3 & 1.3.2 | Segera hadir |

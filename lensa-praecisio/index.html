@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f8f3">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%2326776a'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='20' font-weight='800' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="Ilustrasi interaktif Lensa Praecisio dan Perangkap Angka (Hukum Goodhart): lihat bagaimana memilih dan memangkas aspek mengubah kesimpulan, serta bagaimana mengejar satu angka saja dapat menipu kenyataan.">
+  <meta name="description" content="Ilustrasi interaktif Lensa Praecisio dan Perangkap Angka (Hukum Goodhart) untuk mendalami kesimpulan Subbab 1.1 dan 1.2 Pengukuran dan Besaran.">
   <title>Lensa Praecisio &amp; Perangkap Angka • Pengukuran dan Besaran | BengkelMaFiA</title>
   <style>
 :root {
@@ -313,8 +313,101 @@ canvas.mode2-canvas {
   min-height: 455px;
 }
 
+.mission-bar {
+  margin: 10px 12px 0;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid #d6e5dc;
+  background: #f8fbf9;
+}
+.mission-bar.is-complete {
+  border-color: #84bca7;
+  background: #edf8f3;
+}
+.mission-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.mission-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #2f5b4f;
+}
+.mission-count {
+  font-size: 11px;
+  font-weight: 760;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e5f1eb;
+  color: var(--aqua-deep);
+  font-variant-numeric: tabular-nums;
+}
+.mission-bar.is-complete .mission-count {
+  background: var(--aqua);
+  color: #ffffff;
+}
+.mission-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.mission-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #dde8e1;
+  background: #ffffff;
+  color: #3f5750;
+  font-size: 11.8px;
+  line-height: 1.35;
+  text-align: left;
+  transition: border-color .15s, background .15s;
+}
+.mission-step:hover { border-color: #9dc5b3; background: #f3faf6; }
+.mission-step.is-done {
+  border-color: #95cbb6;
+  background: #e9f6ef;
+  color: #185143;
+}
+.mission-dot {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  margin-top: 1px;
+  border: 1.5px solid #9cb8ac;
+  color: #5c756c;
+  background: #ffffff;
+}
+.mission-step.is-done .mission-dot {
+  background: var(--aqua);
+  border-color: var(--aqua);
+  color: #ffffff;
+}
+.mission-synth {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #9fcab9;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #194b3f;
+}
+
 .takeaway-box {
-  margin: 12px;
+  margin: 10px 12px 12px;
   padding: 12px 14px;
   border-radius: 11px;
   border: 1px solid #cfe3d7;
@@ -575,13 +668,13 @@ canvas.mode2-canvas {
 .reality-note.is-trimmed { background: var(--trim-soft); border-color: var(--trim-line); color: #7c241e; }
 .reality-note.is-amber { background: var(--amber-soft); border-color: var(--amber-line); color: #6e4212; }
 
-.story-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.story-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .story-btn {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 9px 11px;
+  padding: 8px 9px;
   border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--panel-soft);
@@ -595,8 +688,8 @@ canvas.mode2-canvas {
   border-color: var(--aqua);
   color: var(--aqua-deep);
 }
-.story-btn strong { font-size: 13px; }
-.story-btn small { font-size: 11.5px; color: var(--muted); }
+.story-btn strong { font-size: 12.2px; line-height: 1.25; }
+.story-btn small { font-size: 11px; color: var(--muted); line-height: 1.3; }
 .story-btn[aria-pressed="true"] small { color: #2b6257; }
 
 .curtain-panel {
@@ -722,6 +815,10 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
   .mode-bar { width: 100%; }
   .mode-btn { flex: 1; text-align: center; padding: 6px 8px; font-size: 12.5px; }
   .canvas-wrap { margin: 10px 8px 0; }
+  .mission-bar { margin: 10px 8px 0; }
+  .mission-steps { grid-template-columns: 1fr; }
+  .takeaway-box { margin: 10px 8px 10px; }
+  .story-row { grid-template-columns: 1fr; }
   canvas { aspect-ratio: 0.78; min-height: 470px; }
   canvas.mode2-canvas { aspect-ratio: 0.66; min-height: 520px; }
   .inspect-tabs { grid-template-columns: repeat(2, 1fr); }
@@ -738,7 +835,7 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
       <div class="brand"><span class="logo" aria-hidden="true">B</span> BengkelMaFiA <span style="color:#6e877a;font-weight:450">/ LAB</span></div>
       <div class="nav-links">
         <a class="back-link" href="../" aria-label="Kembali ke halaman utama">← Halaman utama</a>
-        <div class="topic">PENGUKURAN &amp; BESARAN</div>
+        <div class="topic">UNIT 1 · SUBBAB 1.1 &amp; 1.2 → 1.3</div>
       </div>
     </nav>
 
@@ -777,18 +874,22 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
 
     <nav id="roleStrip2" class="role-strip hidden" aria-label="Pilih cara memakai angka tolok ukur">
       <span class="role-label">Cara memakai angka:</span>
-      <div class="role-buttons cols-3" id="m2PresetStrip">
+      <div class="role-buttons" id="m2PresetStrip">
+        <button class="role-btn" type="button" data-gpreset="none" aria-pressed="false">
+          <span class="role-btn-title">1. Tanpa Ukur (0%)</span>
+          <span class="role-btn-sub">Belum ada evaluasi / umpan balik</span>
+        </button>
         <button class="role-btn" type="button" data-gpreset="healthy" aria-pressed="true">
-          <span class="role-btn-title">1. Umpan Balik Sehat (20%)</span>
-          <span class="role-btn-sub">Angka dipakai jujur untuk perbaikan nyata</span>
+          <span class="role-btn-title">2. Umpan Balik Sehat (20%)</span>
+          <span class="role-btn-sub">Angka dipakai jujur untuk perbaikan</span>
         </button>
         <button class="role-btn" type="button" data-gpreset="drift" aria-pressed="false">
-          <span class="role-btn-title">2. Mulai Dikejar Target (55%)</span>
-          <span class="role-btn-sub">Tekanan tinggi mulai memicu jalan pintas</span>
+          <span class="role-btn-title">3. Dikejar Target (55%)</span>
+          <span class="role-btn-sub">Tekanan mulai memicu jalan pintas</span>
         </button>
         <button class="role-btn" type="button" data-gpreset="extreme" aria-pressed="false">
-          <span class="role-btn-title">3. Target Tunggal Ekstrem (90%)</span>
-          <span class="role-btn-sub">Segala cara dipakai agar skor kertas tinggi</span>
+          <span class="role-btn-title">4. Target Ekstrem (90%)</span>
+          <span class="role-btn-sub">Segala cara agar skor laporan tinggi</span>
         </button>
       </div>
     </nav>
@@ -808,6 +909,7 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
           <canvas id="scene" role="application" tabindex="0" aria-label="Panggung visual simulasi interaktif Lensa Praecisio dan Perangkap Angka."></canvas>
         </div>
 
+        <div id="missionBar" class="mission-bar" aria-label="Misi eksplorasi Subbab 1.1 dan 1.2"></div>
         <div id="takeawayBox" class="takeaway-box" aria-live="polite"></div>
       </section>
 
@@ -843,23 +945,27 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
 
         <div id="ctrlMode2" class="right-col hidden" role="tabpanel" aria-labelledby="tabMode2">
           <section class="panel panel-pad" aria-label="Pilih cerita ilustrasi">
-            <h2 class="card-title">1. Pilih Cerita Nyata</h2>
-            <p class="card-sub">Pilih kasus untuk melihat bagaimana angka bisa jujur atau menipu.</p>
+            <h2 class="card-title">1. Pilih Kasus Nyata</h2>
+            <p class="card-sub">Uji pola yang sama pada kasus rekayasa maupun kasus di buku Unit 1.</p>
             <div class="story-row">
               <button class="story-btn" type="button" data-scenario="emission" aria-pressed="true">
                 <strong>Uji Emisi Mobil</strong>
-                <small>Ruang uji lab vs. jalan raya</small>
+                <small>Ruang lab vs. jalan raya</small>
               </button>
               <button class="story-btn" type="button" data-scenario="exam" aria-pressed="false">
-                <strong>Ujian Soal Fisika</strong>
-                <small>Skor kertas vs. paham nyata</small>
+                <strong>Ujian Fisika</strong>
+                <small>Skor soal vs. paham konsep</small>
+              </button>
+              <button class="story-btn" type="button" data-scenario="books" aria-pressed="false">
+                <strong>Jumlah Buku</strong>
+                <small>Target buku vs. ringkasan</small>
               </button>
             </div>
           </section>
 
           <section class="panel panel-pad" aria-label="Tekanan mengejar satu angka">
             <h2 class="card-title">2. Tekanan Mengejar Angka Tunggal</h2>
-            <p class="card-sub">Coba bandingkan <strong>20% (Sehat)</strong> dan <strong>90% (Ekstrem)</strong> saat kondisi nyata masih disembunyikan!</p>
+            <p class="card-sub">Bandingkan <strong>0% (Tanpa Ukur)</strong>, <strong>20% (Sehat)</strong>, dan <strong>90% (Ekstrem)</strong>—lalu periksa kondisi nyatanya!</p>
             <div id="pressureItem" class="slider-item">
               <div class="slider-top">
                 <label class="slider-label" for="pressureSlider">Tekanan mengejar skor</label>
@@ -1011,10 +1117,26 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
         drift:   'Tekanan nilai membuat waktu belajar bergeser ke menghafal pola soal; siswa mulai ragu saat menghadapi situasi baru.',
         extreme: 'Siswa hanya menghafal trik cepat demi nilai 94 di kertas ujian. Begitu bertemu masalah nyata baru, ia bingung total!'
       }
+    },
+    books: {
+      name: 'Target Jumlah Buku',
+      leftTitle: 'HASIL PENGUKURAN · CATATAN BUKU',
+      leftSub: 'Jumlah buku selesai dicatat sekolah',
+      rightTitle: 'KONDISI NYATA · MUTU RINGKASAN',
+      rightSub: 'Kedalaman pemahaman isi bacaan',
+      metricLabel: 'Skor Jumlah Buku',
+      realLabel: 'Mutu Ringkasan Nyata',
+      notes: {
+        none:    'Tanpa pencatatan kebiasaan membaca, murid membaca seadanya—pemahaman masih terbatas.',
+        healthy: 'Catatan buku dipakai sebagai dorongan ringan dan bahan diskusi. Jumlah bacaan meningkat sekaligus ringkasannya tajam!',
+        drift:   'Target jumlah buku membuat murid mulai memilih buku paling tipis dan membaca terburu-buru; mutu ringkasan menurun.',
+        extreme: 'Jumlah buku tercatat berlipat ganda demi mengejar target, tetapi buku hanya dibolak-balik cepat—ringkasan dangkal dan kosong!'
+      }
     }
   });
 
   const GOODHART_PRESETS = Object.freeze({
+    none:    { pressure: 0,  label: 'Tanpa ukur' },
     healthy: { pressure: 20, label: 'Sehat' },
     drift:   { pressure: 55, label: 'Mulai Dikejar' },
     extreme: { pressure: 90, label: 'Ekstrem' }
@@ -1090,6 +1212,17 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
     gpreset: 'healthy',
     pressure: 20,
     revealCurtain: false
+  };
+
+  const mission = {
+    m1WinnersSeen: new Set(['steel']),
+    m1TrimmedSeen: false,
+    m1Inspected: new Set(['steel']),
+    m2SeenHealthy: true,
+    m2SeenExtreme: false,
+    m2RevealedExtreme: false,
+    m2SeenZeroOpen: false,
+    m2SeenHealthyOpen: false
   };
 
   const initRes = evaluateMode1(state.weights);
@@ -1388,15 +1521,15 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
 
     const chartTop = lensBottom + 14;
     c.textAlign = 'left'; c.textBaseline = 'top'; c.fillStyle = '#24413b';
-    c.font = `760 ${compact ? 11 : 12.5}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText('Peringkat bahan terbaik (skor 0–100)', padX + 2, chartTop);
+    c.font = `760 ${compact ? 11 : 12.2}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText(compact ? 'Peringkat bersama (0–100)' : 'Peringkat pada acuan bersama (0–100) · sifat yang dipilih', padX + 2, chartTop);
     c.textAlign = 'right'; c.fillStyle = '#60776e';
-    c.font = `600 ${compact ? 9.5 : 11}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText(compact ? 'Ketuk untuk periksa' : 'Klik bahan untuk periksa sifat nyatanya', padX + innerW - 2, chartTop + 1);
+    c.font = `600 ${compact ? 9.5 : 10.8}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText(compact ? 'Ketuk bahan' : 'Klik bahan untuk periksa sifat nyatanya', padX + innerW - 2, chartTop + 1);
 
     const listTop = chartTop + 22, listBottom = h - 22;
     const rowStep = (listBottom - listTop) / MATERIALS.length, rowH = Math.max(46, rowStep - 8);
-    const labelW = compact ? 104 : 158, scoreW = compact ? 38 : 48;
+    const labelW = compact ? 104 : 168, scoreW = compact ? 38 : 48;
     const plotX = padX + labelW, plotW = Math.max(96, innerW - labelW - scoreW);
 
     c.save();
@@ -1797,6 +1930,169 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
     c.restore();
   }
 
+  function drawBooksLogScene(c, box, metricScore) {
+    const { x, y, w, h } = box;
+    c.save();
+    roundRectPath(c, x, y, w, h, 10); c.clip();
+
+    c.fillStyle = '#f3f7f4'; c.fillRect(x, y, w, h);
+
+    const passed = metricScore >= 75;
+    const bookCount = Math.max(3, Math.round(lerp(4, 12, clamp((metricScore - 50) / 46, 0, 1))));
+
+    const shelfY = y + h * 0.80;
+    c.fillStyle = '#d8c5aa'; c.fillRect(x + 12, shelfY, w - 24, 7);
+    c.strokeStyle = '#9a7e5c'; c.lineWidth = 1.2; c.strokeRect(x + 12, shelfY, w - 24, 7);
+
+    const stackX = x + Math.max(18, w * 0.14);
+    const maxStackH = h * 0.62;
+    const bh = Math.min(13, maxStackH / Math.max(bookCount, 6));
+    const palette = ['#3d7a6e', '#4b7aa1', '#c78a44', '#568d67', '#7f6c9e', '#b66953'];
+    for (let i = 0; i < bookCount; i++) {
+      const bw = 62 - (i % 3) * 5;
+      const bx = stackX + ((i % 2) * 3);
+      const by = shelfY - (i + 1) * bh;
+      roundRectPath(c, bx, by + 0.6, bw, bh - 1.2, 2.5);
+      c.fillStyle = palette[i % palette.length]; c.fill();
+      c.fillStyle = 'rgba(255,255,255,0.45)';
+      c.fillRect(bx + 6, by + 2.5, bw - 14, Math.max(1.5, bh * 0.22));
+    }
+
+    const cardX = x + Math.max(96, w * 0.46);
+    const cardW = Math.max(96, (x + w - 12) - cardX);
+    const cardY = y + 10;
+    const cardH = Math.max(74, Math.min(h - 20, shelfY - cardY - 4));
+    roundRectPath(c, cardX, cardY, cardW, cardH, 8);
+    c.fillStyle = '#ffffff'; c.fill();
+    c.strokeStyle = '#c8dbd0'; c.lineWidth = 1.4; c.stroke();
+
+    c.fillStyle = '#26463f'; c.font = '800 9.5px "Segoe UI", sans-serif';
+    c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillText('CATATAN BACA', cardX + 10, cardY + 8);
+
+    c.fillStyle = passed ? '#185e4e' : '#855a1c';
+    c.font = '800 21px "Segoe UI", sans-serif';
+    c.fillText(`${bookCount}`, cardX + 10, cardY + 22);
+    c.fillStyle = '#4e6760'; c.font = '700 10.5px "Segoe UI", sans-serif';
+    c.fillText('buku selesai', cardX + 41, cardY + 30);
+
+    const rowLimitY = cardY + cardH - 25;
+    for (let r = 0; r < 3; r++) {
+      const ry = cardY + 52 + r * 14;
+      if (ry + 11 > rowLimitY) break;
+      c.fillStyle = '#eef5f1';
+      roundRectPath(c, cardX + 10, ry, cardW - 20, 10, 3); c.fill();
+      c.fillStyle = passed ? '#248266' : '#96a9a1';
+      c.font = '800 9px "Segoe UI", sans-serif';
+      c.textAlign = 'right'; c.textBaseline = 'middle';
+      c.fillText(passed || r === 0 ? '✓' : '·', cardX + cardW - 14, ry + 5);
+    }
+
+    const stamp = passed ? '✓ TARGET TERCAPAI' : 'BELUM TERUKUR';
+    roundRectPath(c, cardX + 8, cardY + cardH - 21, cardW - 16, 16, 4);
+    c.fillStyle = passed ? '#dff4ea' : '#f7efe0'; c.fill();
+    c.fillStyle = passed ? '#195e4e' : '#7b5b2a';
+    c.font = '800 8.8px "Segoe UI", sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(stamp, cardX + cardW / 2, cardY + cardH - 13);
+
+    c.restore();
+  }
+
+  function drawBooksRealScene(c, box, m2, phase) {
+    const { x, y, w, h } = box;
+    const sev = m2.severity;
+    c.save();
+    roundRectPath(c, x, y, w, h, 10); c.clip();
+
+    c.fillStyle = lerpColor('#f1f8f5', '#f7f1ee', sev);
+    c.fillRect(x, y, w, h);
+
+    const nbW = w - 24;
+    const nbH = Math.max(82, h - 48);
+    const nbX = x + 12, nbY = y + 9;
+    roundRectPath(c, nbX, nbY, nbW, nbH, 9);
+    c.fillStyle = '#ffffff'; c.fill();
+    c.strokeStyle = sev < 0.25 ? '#7db8a2' : (sev < 0.58 ? '#d69c52' : '#d16056');
+    c.lineWidth = 1.5; c.stroke();
+
+    c.fillStyle = sev < 0.25 ? '#e6f5ee' : (sev < 0.58 ? '#fdf2df' : '#fde8e6');
+    c.fillRect(nbX + 1, nbY + 1, nbW - 2, 23);
+    c.fillStyle = sev < 0.25 ? '#185e4e' : (sev < 0.58 ? '#875114' : '#962018');
+    c.font = '800 9.2px "Segoe UI", sans-serif';
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.fillText('LEMBAR RINGKASAN & PEMAHAMAN MURID', nbX + 10, nbY + 12.5);
+
+    const summary = m2.zone === 'none'
+      ? '“Ringkasan cukup jujur, tetapi murid baru membaca sedikit karena belum ada umpan balik.”'
+      : (sev < 0.25
+        ? '“Gagasan utama jelas dan murid bisa menjelaskan isi buku dengan kalimat sendiri.”'
+        : (sev < 0.58
+          ? '“Ringkasan mulai pendek dan sekadar menyalin sinopsis sampul demi mengejar target…”'
+          : '“Memilih buku paling tipis & sekadar dibalik cepat supaya 12 buku tercatat—isinya tidak dipahami!”'));
+    c.font = '600 10.5px "Segoe UI", sans-serif';
+    c.fillStyle = sev < 0.25 ? '#1d4d42' : (sev < 0.58 ? '#6e4515' : '#7f1f19');
+    c.textAlign = 'left'; c.textBaseline = 'top';
+    const lines = wrapLines(c, summary, nbW - 20).slice(0, 3);
+    lines.forEach((ln, i) => c.fillText(ln, nbX + 10, nbY + 31 + i * 14));
+
+    const checksStart = nbY + 34 + lines.length * 14 + 8;
+    if (nbY + nbH - checksStart >= 64) {
+      const checks = m2.zone === 'none'
+        ? [
+            { ic: '·', txt: 'Gagasan utama: Cukup jujur', col: '#6e5a38', bg: '#f7f3ea' },
+            { ic: '·', txt: 'Kebiasaan baca: Masih jarang', col: '#6e5a38', bg: '#f7f3ea' },
+            { ic: '·', txt: 'Umpan balik: Belum dilakukan', col: '#6e5a38', bg: '#f7f3ea' }
+          ]
+        : (sev < 0.25
+          ? [
+              { ic: '✓', txt: 'Gagasan utama: Jelas & runtut', col: '#185e4e', bg: '#ebf7f1' },
+              { ic: '✓', txt: 'Bukti & contoh: Tepat dari buku', col: '#185e4e', bg: '#ebf7f1' },
+              { ic: '✓', txt: 'Diskusi lisan: Paham mendalam', col: '#185e4e', bg: '#ebf7f1' }
+            ]
+          : (sev < 0.58
+            ? [
+                { ic: '✓', txt: 'Gagasan utama: Masih garis besar', col: '#185e4e', bg: '#ebf7f1' },
+                { ic: '⚠', txt: 'Bukti & contoh: Dangkal / salin cepat', col: '#875114', bg: '#fdf4e4' },
+                { ic: '⚠', txt: 'Diskusi lisan: Ragu menjelaskan', col: '#875114', bg: '#fdf4e4' }
+              ]
+            : [
+                { ic: '✕', txt: 'Gagasan utama: Tidak bisa menjelaskan', col: '#962018', bg: '#fdeeed' },
+                { ic: '✕', txt: 'Cara baca: Pilih buku tipis / dibalik cepat', col: '#962018', bg: '#fdeeed' },
+                { ic: '✕', txt: 'Diskusi lisan: Kosong — kejar jumlah saja', col: '#962018', bg: '#fdeeed' }
+              ]));
+      const rowH = Math.min(24, (nbY + nbH - checksStart - 10) / checks.length);
+      checks.forEach((ch, idx) => {
+        const ry = checksStart + idx * (rowH + 4);
+        if (ry + rowH > nbY + nbH - 4) return;
+        roundRectPath(c, nbX + 10, ry, nbW - 20, rowH, 5);
+        c.fillStyle = ch.bg; c.fill();
+        c.fillStyle = ch.col;
+        c.font = '800 10.5px "Segoe UI", sans-serif';
+        c.textAlign = 'left'; c.textBaseline = 'middle';
+        c.fillText(ch.ic, nbX + 17, ry + rowH / 2 + 0.5);
+        c.font = '650 10px "Segoe UI", sans-serif';
+        c.fillText(ch.txt, nbX + 31, ry + rowH / 2 + 0.5);
+      });
+    }
+
+    const badgeY = nbY + nbH + 7;
+    const badgeTxt = m2.zone === 'none'
+      ? 'Kebiasaan baca belum terarah'
+      : (sev < 0.25 ? '✓ Mutu ringkasan mendalam & nyata' : (sev < 0.58 ? '⚠ Mulai tergesa demi target angka' : '✕ Ringkasan kosong · kejar jumlah saja!'));
+    c.font = '800 10px "Segoe UI", sans-serif';
+    const bw = Math.min(w - 20, Math.ceil(c.measureText(badgeTxt).width) + 20);
+    roundRectPath(c, x + (w - bw) / 2, badgeY, bw, 24, 6);
+    c.fillStyle = m2.zone === 'none' ? '#f4f0e6' : (sev < 0.25 ? '#dff4ea' : (sev < 0.58 ? '#fdf2df' : '#fde8e6')); c.fill();
+    c.strokeStyle = m2.zone === 'none' ? '#cbb896' : (sev < 0.25 ? '#4da386' : (sev < 0.58 ? '#d69c52' : '#c94c42'));
+    c.lineWidth = 1.2; c.stroke();
+    c.fillStyle = m2.zone === 'none' ? '#7b5f35' : (sev < 0.25 ? '#185e4e' : (sev < 0.58 ? '#875114' : '#962018'));
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(badgeTxt, x + w / 2, badgeY + 12.5);
+
+    c.restore();
+  }
+
   function drawMeterBlock(c, x, y, w, label, score, color, verdict) {
     c.save();
     c.textAlign = 'left'; c.textBaseline = 'top';
@@ -1917,9 +2213,10 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
     const meterAreaH = stacked ? 54 : 66;
     const sceneA = { x: leftRect.x + 10, y: leftRect.y + 44, w: leftRect.w - 20, h: Math.max(96, leftRect.h - 44 - meterAreaH - 12) };
     if (state.scenario === 'emission') drawEmissionLabScene(c, sceneA, anim.displayMetric, anim.pulsePhase);
-    else drawExamPaperScene(c, sceneA, anim.displayMetric);
+    else if (state.scenario === 'exam') drawExamPaperScene(c, sceneA, anim.displayMetric);
+    else drawBooksLogScene(c, sceneA, anim.displayMetric);
 
-    const reportVerdict = anim.displayMetric >= 85 ? 'Di kertas tampak sukses & gemilang' : 'Angka laporan biasa saja';
+    const reportVerdict = anim.displayMetric >= 85 ? 'Di laporan tampak sukses & tinggi' : 'Angka laporan dasar (belum tinggi)';
     drawMeterBlock(c, leftRect.x + 12, sceneA.y + sceneA.h + 10, leftRect.w - 24, story.metricLabel, anim.displayMetric, '#26776a', reportVerdict);
 
     const realCol = m2.severity < 0.25 ? '#26776a' : (m2.severity < 0.58 ? '#b86f23' : '#b42b23');
@@ -1938,7 +2235,8 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
 
     const sceneB = { x: rightRect.x + 10, y: rightRect.y + 44, w: rightRect.w - 20, h: Math.max(96, rightRect.h - 44 - meterAreaH - 12) };
     if (state.scenario === 'emission') drawEmissionRoadScene(c, sceneB, m2, anim.pulsePhase);
-    else drawExamRealScene(c, sceneB, m2, anim.pulsePhase);
+    else if (state.scenario === 'exam') drawExamRealScene(c, sceneB, m2, anim.pulsePhase);
+    else drawBooksRealScene(c, sceneB, m2, anim.pulsePhase);
 
     const gapNum = Math.round(anim.displayMetric - anim.displayReal);
     const realVerdict = gapNum <= 4
@@ -2008,10 +2306,74 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
   }
 
   function detectGoodhartPreset(p) {
+    if (p === 0) return 'none';
     if (p === 20) return 'healthy';
     if (p === 55) return 'drift';
     if (p === 90) return 'extreme';
     return '';
+  }
+
+  function updateMissionProgress() {
+    if (state.mode === 1) {
+      const res = evaluateMode1(state.weights);
+      if (res.totalW > 0) mission.m1WinnersSeen.add(res.sorted[0].mat.id);
+      if (res.trimmed.length > 0) mission.m1TrimmedSeen = true;
+      mission.m1Inspected.add(state.selectedId);
+    } else {
+      if (state.pressure >= 15 && state.pressure <= 30) mission.m2SeenHealthy = true;
+      if (state.pressure >= 70) mission.m2SeenExtreme = true;
+      if (state.revealCurtain && state.pressure >= 70) mission.m2RevealedExtreme = true;
+      if (state.revealCurtain && state.pressure <= 5) mission.m2SeenZeroOpen = true;
+      if (state.revealCurtain && state.pressure >= 15 && state.pressure <= 30) mission.m2SeenHealthyOpen = true;
+    }
+  }
+
+  function renderMissionBar() {
+    const bar = $('missionBar');
+    let steps, synth;
+    if (state.mode === 1) {
+      steps = [
+        { done: mission.m1WinnersSeen.size >= 2, label: 'Ubah sudut pandang hingga juara #1 berpindah', focus: '#roleButtons' },
+        { done: mission.m1TrimmedSeen, label: 'Geser satu slider ke 0% hingga muncul cap TERPANGKAS', focus: '#sliderControls' },
+        { done: mission.m1Inspected.size >= 2, label: 'Klik minimal 2 bahan untuk memeriksa sifat nyatanya', focus: '#inspectTabs' }
+      ];
+      synth = '<strong>Kesimpulan Subbab 1.1 &amp; 1.2 teruji:</strong> Pilihan besaran dan bobot bergantung pada tujuan keputusan serta perlu terbuka pada acuan bersama agar dapat diperiksa orang lain. Angka skor hanya mewakili sifat yang dipilih (<em>praecisio</em> = memangkas), sedangkan sifat yang dipangkas tetap nyata di dunia.';
+    } else {
+      steps = [
+        { done: mission.m2SeenHealthy && mission.m2SeenExtreme, label: 'Bandingkan skor 20% (Sehat) vs 90% (Ekstrem)', focus: '#m2PresetStrip' },
+        { done: mission.m2RevealedExtreme, label: 'Tampilkan Kondisi Nyata saat tekanan 90% (Ekstrem)', focus: '#curtainPanel' },
+        { done: mission.m2SeenZeroOpen && mission.m2SeenHealthyOpen, label: 'Bandingkan 0% (Tanpa Ukur) vs 20% saat nyata terbuka', focus: '#m2PresetStrip' }
+      ];
+      synth = '<strong>Kesimpulan Subbab 1.1 &amp; 1.2 teruji:</strong> Perbandingan 0% (58) → 20% (93) membuktikan mengapa pengukuran yang jujur sangat dibutuhkan. Namun perbandingan 20% (93 vs 93) dan 90% (94 vs 34) membuktikan bahwa satu angka memiliki <em>batas bukti</em> dan harus dapat diperiksa terhadap kondisi nyata di lapangan.';
+    }
+    const doneCount = steps.filter((s) => s.done).length;
+    const allDone = doneCount === steps.length;
+    bar.classList.toggle('is-complete', allDone);
+    bar.innerHTML = `
+      <div class="mission-head">
+        <span class="mission-title">Misi Eksplorasi · Pendalaman Subbab 1.1 &amp; 1.2</span>
+        <span class="mission-count">${allDone ? '✓ 3/3 Kesimpulan Teruji' : `${doneCount}/3 langkah selesai`}</span>
+      </div>
+      <div class="mission-steps">
+        ${steps.map((s, i) => `
+          <button type="button" class="mission-step ${s.done ? 'is-done' : ''}" data-focus-target="${s.focus}" aria-pressed="${s.done}">
+            <span class="mission-dot" aria-hidden="true">${s.done ? '✓' : i + 1}</span>
+            <span>${s.label}</span>
+          </button>
+        `).join('')}
+      </div>
+      ${allDone ? `<div class="mission-synth">${synth}</div>` : ''}
+    `;
+    bar.querySelectorAll('[data-focus-target]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const el = document.querySelector(btn.dataset.focusTarget);
+        if (el) {
+          el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+          const focusable = el.querySelector('button, input');
+          if (focusable) focusable.focus();
+        }
+      });
+    });
   }
 
   function selectMaterial(id) {
@@ -2046,16 +2408,18 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
     canvas.classList.toggle('mode2-canvas', !m1);
 
     $('pageLead').textContent = m1
-      ? 'Keempat bahan di bawah ini sifat nyatanya tetap sama. Menurutmu, mana yang paling baik?'
-      : 'Lihat apa yang terjadi ketika satu angka skor dijadikan tujuan tunggal: apakah nilai tinggi selalu berarti kualitasnya baik?';
+      ? 'Dari Subbab 1.1 & 1.2: Apa yang hendak diukur, dan sifat apa yang diwakili oleh angka? Sifat nyata keempat bahan ini tetap sama—uji bagaimana tujuan kita mengubah jawabannya.'
+      : 'Dari Subbab 1.1 & 1.2: Mengapa kita perlu pengukuran, dan apakah satu angka saja cukup sebagai bukti? Bandingkan hasil pengukuran dengan kondisi nyata di lapangan.';
 
     $('animateBtn').textContent = anim.playing
       ? '❚❚ Jeda'
       : (m1 ? '▶ Putar Otomatis' : '▶ Demo Perbandingan');
     $('animateBtn').setAttribute('aria-pressed', String(anim.playing));
 
+    updateMissionProgress();
     if (m1) syncMode1();
     else syncMode2();
+    renderMissionBar();
   }
 
   function syncMode1() {
@@ -2123,16 +2487,16 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
     if (res.trimmed.length > 0) {
       note.className = 'reality-note is-trimmed';
       const facts = joinList(res.trimmed.map((cr) => `<strong>${selMat.desc[cr.key].plain}</strong>`));
-      note.innerHTML = `Di dunia nyata, ${selMat.name} tetap ${facts}—sifat itu tetap ada, hanya saja sengaja dibuang (0%) dari perhitungan.`;
+      note.innerHTML = `<strong>Batas bukti skor ini:</strong> Di dunia nyata, ${selMat.name} tetap ${facts}—sifat itu tidak hilang, hanya saja sengaja dipangkas (0%) dari perhitungan.`;
     } else {
       note.className = 'reality-note';
-      note.innerHTML = `Semua sifat nyata ${selMat.name} sedang ikut dihitung. Geser slider mana pun ke <strong>0%</strong> untuk melihat cap <strong>TERPANGKAS</strong>.`;
+      note.innerHTML = `Semua sifat nyata ${selMat.name} sedang ikut dihitung pada acuan bersama 0–100. Geser slider mana pun ke <strong>0%</strong> untuk melihat sifat yang dipangkas (<strong>TERPANGKAS</strong>).`;
     }
 
-    $('footnoteTitle').innerHTML = 'Apa arti kata Latin <em>praecisio</em>?';
+    $('footnoteTitle').innerHTML = 'Kaitan dengan Subbab 1.1 &amp; 1.2 serta arti kata Latin <em>praecisio</em>';
     $('footnoteBody').innerHTML = `
-      <p>Kata <strong>presisi</strong> (<em>precision</em>) berasal dari bahasa Latin <strong><em>praecisio</em></strong> yang berarti “memangkas” atau “memotong” (dari kata kerja <em>praecidere</em>). Saat kita mengukur, kita tidak pernah menangkap seluruh kenyataan sekaligus—kita selalu memilih sebagian aspek yang dianggap penting dan memangkas sisanya dari perhitungan.</p>
-      <p>Nilai kekuatan tarik, massa jenis, perkiraan biaya, dan emisi karbon pada keempat bahan di atas merupakan angka tipikal dunia nyata yang dijaga tetap sama agar kita melihat bahwa perubahan “bahan terbaik” semata-mata berasal dari perubahan lensa nilai pengukurnya.</p>
+      <p>Pada <strong>Subbab 1.1 dan 1.2</strong>, kita belajar tiga pertanyaan kunci: <em>apa yang hendak diukur</em>, <em>cara apa yang sesuai (acuan bersama)</em>, dan <em>apakah bukti yang tersedia cukup</em>. Di Mode 1 ini, skala bersama 0–100 membuat penilaian dapat diperiksa orang lain, tetapi angka skornya hanya mewakili sifat yang kita pilih sesuai tujuan dan tanggung jawab kita.</p>
+      <p>Kata <strong>presisi</strong> (<em>precision</em>) berasal dari bahasa Latin <strong><em>praecisio</em></strong> yang berarti “memangkas” atau “memotong” (dibahas lanjut pada Subbab 1.3.2). Keempat bahan memakai data fisis dunia nyata yang dijaga tetap sama agar tampak bahwa perubahan “bahan terbaik” berasal dari pilihan lensa nilai pengukurnya.</p>
     `;
   }
 
@@ -2187,15 +2551,15 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
     if (!state.revealCurtain) {
       pill.textContent = `Hasil Ukur: ${mInt} / 100 · Kondisi Nyata Tersembunyi`;
       takeaway.className = 'takeaway-box is-amber';
-      takeaway.innerHTML = `<div class="takeaway-label">Coba Bandingkan Sebelum Melihat Kondisi Nyata</div><div>Pilih bergantian <strong>1. Umpan Balik Sehat (20%)</strong> dan <strong>3. Target Tunggal Ekstrem (90%)</strong>: hasil pengukuran di laporan sama-sama tinggi (<strong>93–94</strong>)! Sekarang aktifkan <strong>Tampilkan Kondisi Nyata</strong> untuk mengecek kualitas sebenarnya di lapangan.</div>`;
+      takeaway.innerHTML = `<div class="takeaway-label">Uji Batas Bukti (Subbab 1.1 &amp; 1.2)</div><div>Pilih bergantian <strong>2. Umpan Balik Sehat (20%)</strong> dan <strong>4. Target Ekstrem (90%)</strong>: hasil pengukuran di laporan sama-sama tinggi (<strong>93–94</strong>)! Sama seperti bacaan kasar di cerita kartu 1.1.1, angka saja belum cukup—aktifkan <strong>Tampilkan Kondisi Nyata</strong> untuk mengecek keadaan sebenarnya.</div>`;
     } else if (m2.zone === 'none') {
       pill.textContent = `Tanpa Pengukuran · Nyata ${rInt} / 100`;
       takeaway.className = 'takeaway-box';
-      takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan · Manfaat Pengukuran</div><div>Saat tekanan <strong>0%</strong> (tanpa umpan balik), kualitas nyata tertahan di <strong>${rInt}</strong>. Geser ke <strong>20% (Sehat)</strong> untuk melihat bagaimana pengukuran yang jujur justru mengangkat kualitas nyata hingga <strong>93</strong>!</div>`;
+      takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan 1.1 &amp; 1.2 · Mengapa Kita Perlu Pengukuran?</div><div>Saat tekanan <strong>0%</strong> (tanpa pengukuran &amp; umpan balik), kualitas nyata tertahan di <strong>${rInt}</strong>. Pilih <strong>2. Umpan Balik Sehat (20%)</strong> untuk melihat bagaimana pengukuran yang jujur langsung mengangkat kualitas nyata hingga <strong>93</strong>!</div>`;
     } else if (m2.zone === 'healthy') {
       pill.textContent = `Jujur & Selaras · Laporan ${mInt} = Nyata ${rInt}`;
       takeaway.className = 'takeaway-box';
-      takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan · Pengukuran yang Sehat</div><div>Pengukuran itu <strong>sangat baik bila dipakai pada tempatnya</strong>. Pada tekanan <strong>${state.pressure}%</strong>, angka dipakai jujur sebagai cermin perbaikan sehingga skor laporan (<strong>${mInt}</strong>) dan kualitas nyata (<strong>${rInt}</strong>) sama-sama tinggi.</div>`;
+      takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan 1.1 &amp; 1.2 · Pengukuran yang Sehat</div><div>Pengukuran itu <strong>sangat berguna bila dipakai pada tempatnya</strong>. Pada tekanan <strong>${state.pressure}%</strong>, angka dipakai jujur sebagai cermin perbaikan sehingga hasil laporan (<strong>${mInt}</strong>) selaras dengan kondisi nyata (<strong>${rInt}</strong>)—jauh lebih baik daripada tanpa pengukuran (58).</div>`;
     } else if (m2.zone === 'drift') {
       pill.classList.add('is-amber');
       pill.textContent = `Mulai Menipu · Laporan ${mInt} vs. Nyata ${rInt}`;
@@ -2205,13 +2569,13 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
       pill.classList.add('is-warn');
       pill.textContent = `Perangkap Angka! Laporan ${mInt} vs. Nyata ${rInt}`;
       takeaway.className = 'takeaway-box is-trimmed';
-      takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan · Hukum Goodhart (Perangkap Angka)</div><div>Ketika satu angka dijadikan <strong>tujuan akhir</strong> (<strong>${state.pressure}%</strong>), orang berhenti memperbaiki kenyataan dan mulai mengakali alat ukur. Di kertas nilainya gemilang (<strong>${mInt}</strong>), padahal realitas di baliknya rusak (<strong>${rInt}</strong>).</div>`;
+      takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan 1.1 &amp; 1.2 · Batas Bukti &amp; Hukum Goodhart</div><div>Ketika satu angka dijadikan <strong>tujuan tunggal</strong> (<strong>${state.pressure}%</strong>), energi dipakai untuk mengakali alat ukur. Di laporan angkanya gemilang (<strong>${mInt}</strong>), padahal kondisi nyata di lapangan anjlok (<strong>${rInt}</strong>)—bukti bahwa hasil ukur selalu perlu diperiksa bersama.</div>`;
     }
 
-    $('footnoteTitle').innerHTML = 'Apa itu Hukum Goodhart &amp; hubungannya dengan <em>cult → culture</em>?';
+    $('footnoteTitle').innerHTML = 'Kaitan dengan Subbab 1.1 &amp; 1.2, Hukum Goodhart, dan <em>cult → culture</em>';
     $('footnoteBody').innerHTML = `
-      <p><strong>Hukum Goodhart</strong> menyatakan: <em>“Ketika sebuah ukuran dijadikan target utama, ia berhenti menjadi ukuran yang baik.”</em> Pengukuran sejatinya adalah alat bantu yang sangat berharga untuk memperbaiki keadaan—tetapi begitu angkanya diberhalakan sebagai tujuan akhir, orang akan menempuh jalan pintas agar angkanya tampak indah meski kenyataannya memburuk.</p>
-      <p>Hal ini terhubung erat dengan gagasan <strong><em>cult → culture</em></strong>: apa yang paling kita agungkan sebagai tujuan tertinggi (<em>cult</em>—misalnya sekadar angka skor tinggi) akan perlahan membentuk kebiasaan, cara kerja, dan budaya kita sehari-hari (<em>culture</em>).</p>
+      <p>Pada <strong>Subbab 1.1 dan 1.2</strong>, kita diingatkan bahwa setiap keputusan berbasis data memiliki <strong>batas bukti</strong> dan hasilnya harus <strong>dapat diperiksa bersama</strong>. Membandingkan <strong>0% (58)</strong> dengan <strong>20% (93)</strong> membuktikan manfaat pengukuran yang sehat; sebaliknya, membandingkan <strong>20%</strong> dengan <strong>90%</strong> menunjukkan bahaya mengandalkan satu angka tanpa verifikasi lapangan.</p>
+      <p><strong>Hukum Goodhart</strong> menyatakan: <em>“Ketika sebuah ukuran dijadikan target utama, ia berhenti menjadi ukuran yang baik.”</em> Ini terhubung dengan gagasan <strong><em>cult → culture</em></strong> (Subbab 1.3.1): apa yang paling kita agungkan sebagai tujuan tertinggi—apakah kebenaran nyata atau sekadar angka skor—akan membentuk kebiasaan dan budaya kerja kita.</p>
     `;
   }
 
@@ -2281,12 +2645,13 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
     } else {
       if (anim.playing) {
         anim.tourElapsed += dt;
-        const beat = Math.floor(anim.tourElapsed / 2.8) % 4;
+        const beat = Math.floor(anim.tourElapsed / 2.8) % 5;
         if (beat !== anim.demoStep) {
           anim.demoStep = beat;
-          if (beat === 0) { state.pressure = 20; state.gpreset = 'healthy'; state.revealCurtain = false; }
-          else if (beat === 1) { state.pressure = 90; state.gpreset = 'extreme'; state.revealCurtain = false; }
-          else if (beat === 2) { state.pressure = 90; state.gpreset = 'extreme'; state.revealCurtain = true; }
+          if (beat === 0) { state.pressure = 0; state.gpreset = 'none'; state.revealCurtain = true; }
+          else if (beat === 1) { state.pressure = 20; state.gpreset = 'healthy'; state.revealCurtain = false; }
+          else if (beat === 2) { state.pressure = 90; state.gpreset = 'extreme'; state.revealCurtain = false; }
+          else if (beat === 3) { state.pressure = 90; state.gpreset = 'extreme'; state.revealCurtain = true; }
           else { state.pressure = 20; state.gpreset = 'healthy'; state.revealCurtain = true; }
           syncUI();
         }
@@ -2436,11 +2801,19 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
       state.preset = 'balanced';
       state.weights = { ...PRESETS.balanced.weights };
       state.selectedId = 'steel';
+      mission.m1WinnersSeen = new Set(['steel']);
+      mission.m1TrimmedSeen = false;
+      mission.m1Inspected = new Set(['steel']);
     } else {
       state.scenario = 'emission';
       state.gpreset = 'healthy';
       state.pressure = 20;
       state.revealCurtain = false;
+      mission.m2SeenHealthy = true;
+      mission.m2SeenExtreme = false;
+      mission.m2RevealedExtreme = false;
+      mission.m2SeenZeroOpen = false;
+      mission.m2SeenHealthyOpen = false;
     }
     syncUI(); scheduleFrame();
   });
@@ -2451,6 +2824,12 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: no
     a.href = canvas.toDataURL('image/png');
     a.click();
   });
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const hashMode = window.location.hash.toLowerCase();
+  if (urlParams.get('mode') === '2' || hashMode === '#mode2') state.mode = 2;
+  const reqStory = urlParams.get('story');
+  if (reqStory && STORIES[reqStory]) state.scenario = reqStory;
 
   buildControls();
   new ResizeObserver(resize).observe(canvas);
