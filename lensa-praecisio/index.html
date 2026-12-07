@@ -89,7 +89,7 @@ h1 span{color:var(--aqua)}
   box-shadow:0 2px 8px rgba(34,70,56,.07);
 }
 
-.workspace{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(305px,.86fr);gap:18px;align-items:stretch}
+.workspace{display:grid;grid-template-columns:minmax(0,1.76fr) minmax(305px,.84fr);gap:18px;align-items:stretch}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 .diagram-panel{overflow:hidden;display:flex;flex-direction:column}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px 14px;flex-wrap:wrap}
@@ -107,7 +107,8 @@ h1 span{color:var(--aqua)}
   margin:0 14px 4px;border:1px solid #dce6de;border-radius:14px;
   overflow:hidden;position:relative;background:#fbfcf9;
 }
-canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;touch-action:pan-y;cursor:pointer}
+canvas{width:100%;height:auto;aspect-ratio:1.56;min-height:440px;display:block;touch-action:pan-y;cursor:pointer}
+canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
 .diagram-help{
   display:flex;align-items:center;min-height:38px;
   margin:11px 18px 0;padding:8px 12px;
@@ -205,6 +206,10 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lower{grid-template-columns:1fr}
 }
+@media(max-width:680px){
+  canvas{aspect-ratio:.76;min-height:560px}
+  canvas.mode2-canvas{aspect-ratio:1.15;min-height:370px}
+}
 @media(max-width:570px){
   .shell{padding:17px 12px 31px}
   .topbar{margin-bottom:24px;gap:12px;flex-wrap:wrap;padding-bottom:18px}
@@ -216,7 +221,6 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
   .panel{border-radius:15px}
   .panel-head{padding:14px 12px 12px}
   .canvas-wrap{margin:0 8px}
-  canvas{aspect-ratio:1.18;min-height:370px}
   .diagram-help{margin:10px 10px 0;font-size:12.5px}
   .legend{gap:8px 14px;padding:12px;font-size:12.5px}
   .caption{padding:0 12px 15px;font-size:13.5px}
@@ -463,50 +467,50 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     {
       id: 'steel',
       name: 'Baja Karbon',
+      chartName: 'Baja Karbon',
       short: 'Baja',
       color: '#4d77a2',
-      rho: 7850,        // kg/m³
-      sigma: 450,       // MPa
-      costMult: 1.0,    // biaya relatif per kg
-      co2: 1.85,        // kg CO₂/kg
-      scores: { strength: 75, light: 16, cost: 96, eco: 78 },
-      note: 'Kuat dan ekonomis, tetapi bermassa jenis besar sehingga struktur menjadi berat.'
+      rho: 7850,
+      sigma: 450,
+      costMult: 1.0,
+      co2: 1.85,
+      scores: { strength: 75, light: 16, cost: 96, eco: 78 }
     },
     {
       id: 'alu',
       name: 'Paduan Aluminium',
+      chartName: 'Aluminium',
       short: 'Aluminium',
       color: '#35796e',
       rho: 2700,
       sigma: 310,
       costMult: 2.6,
       co2: 8.20,
-      scores: { strength: 52, light: 58, cost: 66, eco: 42 },
-      note: 'Ringan dan cukup kuat, tetapi proses peleburannya mengonsumsi energi listrik dan emisi karbon tinggi.'
+      scores: { strength: 52, light: 58, cost: 66, eco: 42 }
     },
     {
       id: 'wood',
       name: 'Kayu Laminasi',
+      chartName: 'Kayu Laminasi',
       short: 'Kayu',
       color: '#ad6f39',
       rho: 520,
       sigma: 45,
       costMult: 1.8,
       co2: 0.35,
-      scores: { strength: 12, light: 96, cost: 80, eco: 98 },
-      note: 'Sangat ringan dan berjejak karbon paling rendah, namun tegangan tarik maksimumnya paling kecil.'
+      scores: { strength: 12, light: 96, cost: 80, eco: 98 }
     },
     {
       id: 'carbon',
       name: 'Serat Karbon',
+      chartName: 'Serat Karbon',
       short: 'Serat Karbon',
       color: '#86639e',
       rho: 1550,
       sigma: 600,
       costMult: 18.0,
       co2: 24.0,
-      scores: { strength: 100, light: 76, cost: 8, eco: 6 },
-      note: 'Rasio kekuatan terhadap massa paling unggul, tetapi biaya dan emisi produksinya sangat tinggi.'
+      scores: { strength: 100, light: 76, cost: 8, eco: 6 }
     }
   ];
 
@@ -569,7 +573,7 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     displayScores: { steel: 65.1, alu: 54.3, wood: 63.8, carbon: 56.8 }
   };
 
-  let dimensions = { w: 800, h: 476, dpr: 1 };
+  let dimensions = { w: 800, h: 512, dpr: 1 };
   let hitBoxes = [];
 
   const $ = (id) => document.getElementById(id);
@@ -586,7 +590,7 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
   }
 
   function roundRectPath(c, x, y, w, h, r) {
-    const rr = Math.min(r, w / 2, h / 2);
+    const rr = Math.max(0, Math.min(r, w / 2, h / 2));
     c.beginPath();
     c.moveTo(x + rr, y);
     c.arcTo(x + w, y, x + w, y + h, rr);
@@ -594,6 +598,47 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     c.arcTo(x, y + h, x, y, rr);
     c.arcTo(x, y, x + w, y, rr);
     c.closePath();
+  }
+
+  function wrapLines(c, text, maxWidth) {
+    const words = String(text).split(/\s+/);
+    const lines = [];
+    let cur = '';
+    for (const word of words) {
+      const test = cur ? `${cur} ${word}` : word;
+      if (c.measureText(test).width <= maxWidth || !cur) {
+        cur = test;
+      } else {
+        lines.push(cur);
+        cur = word;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawPillRight(c, text, rightX, centerY, bg, border, fg, fontSize = 10.5) {
+    c.save();
+    c.font = `750 ${fontSize}px "Segoe UI", system-ui, sans-serif`;
+    const padX = 8;
+    const pw = Math.ceil(c.measureText(text).width) + padX * 2;
+    const ph = Math.round(fontSize + 9);
+    const px = rightX - pw;
+    const py = centerY - ph / 2;
+    roundRectPath(c, px, py, pw, ph, ph / 2);
+    c.fillStyle = bg;
+    c.fill();
+    if (border) {
+      c.strokeStyle = border;
+      c.lineWidth = 1;
+      c.stroke();
+    }
+    c.fillStyle = fg;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(text, px + pw / 2, centerY + 0.5);
+    c.restore();
+    return pw;
   }
 
   function calcMode1() {
@@ -652,57 +697,67 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
 
   function paintMode1(c, w, h) {
     const res = calcMode1();
-    const compact = w < 640;
+    const stacked = w < 660;
 
     c.fillStyle = '#fbfcf9';
     c.fillRect(0, 0, w, h);
 
-    const padL = compact ? 18 : 26;
-    const padR = compact ? 18 : 26;
-    const splitX = compact ? w - padR : Math.round(w * 0.60);
+    const padL = stacked ? 16 : 22;
+    const padR = stacked ? 16 : 22;
+    const splitX = stacked ? w - padR : Math.round(w * 0.52);
+    const leftAvailW = (stacked ? w - padL - padR : splitX - padL - 14);
 
+    // Header inside left section (wrapped cleanly)
     c.fillStyle = '#2c453e';
-    c.font = `750 ${compact ? 14 : 15.5}px "Segoe UI", system-ui, sans-serif`;
+    c.font = `750 ${stacked ? 14 : 15}px "Segoe UI", system-ui, sans-serif`;
     c.textAlign = 'left';
     c.textBaseline = 'top';
-    c.fillText('Peringkat Skor Komposit (skala 0–100)', padL, 18);
+    c.fillText('Peringkat Skor Komposit (0–100)', padL, 16);
 
     c.fillStyle = '#6b7e75';
-    c.font = `500 ${compact ? 11.5 : 12.5}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText(
-      res.totalW > 0
-        ? 'Setiap batang tersusun dari kontribusi bobot besaran yang disorot'
-        : 'Semua bobot bernilai 0% — pilih minimal satu besaran fisis',
-      padL, 39
+    c.font = `500 ${stacked ? 11.5 : 12}px "Segoe UI", system-ui, sans-serif`;
+    const subText = res.totalW > 0
+      ? 'Tiap batang menunjukkan kontribusi bobot besaran fisis yang aktif.'
+      : 'Semua bobot bernilai 0% — aktifkan minimal satu besaran fisis.';
+    const subLines = wrapLines(c, subText, leftAvailW);
+    subLines.forEach((ln, idx) => c.fillText(ln, padL, 37 + idx * 15));
+
+    // Dynamically measure widest material label so bar never touches label
+    const nameFontSize = stacked ? 12 : 13;
+    c.font = `750 ${nameFontSize}px "Segoe UI", system-ui, sans-serif`;
+    const maxNameW = Math.max(
+      ...MATERIALS.map((m) => c.measureText(stacked ? m.short : m.chartName).width)
     );
 
-    const chartTop = 70;
-    const chartBottom = compact ? Math.round(h * 0.56) : h - 30;
-    const chartLeft = padL + (compact ? 94 : 126);
-    const chartRight = (compact ? w - padR - 46 : splitX - 44);
-    const chartW = Math.max(120, chartRight - chartLeft);
+    const chartTop = 44 + subLines.length * 15 + 12;
+    const chartBottom = stacked ? Math.round(h * 0.44) : h - 24;
+    const chartLeft = Math.round(padL + 28 + maxNameW + 12);
+    const scoreColW = 46;
+    const chartRight = (stacked ? w - padR - scoreColW : splitX - 10 - scoreColW);
+    const chartW = Math.max(96, chartRight - chartLeft);
 
+    // Vertical gridlines 0, 25, 50, 75, 100
     for (let g = 0; g <= 100; g += 25) {
       const gx = chartLeft + (g / 100) * chartW;
       c.beginPath();
-      c.moveTo(gx, chartTop - 6);
-      c.lineTo(gx, chartBottom - 16);
+      c.moveTo(gx, chartTop - 4);
+      c.lineTo(gx, chartBottom - 18);
       c.strokeStyle = g === 0 ? '#bfd0c6' : 'rgba(204,218,210,0.65)';
       c.lineWidth = g === 0 ? 1.5 : 1;
       c.stroke();
 
       c.fillStyle = '#7b8d83';
-      c.font = '600 11px "Segoe UI", system-ui, sans-serif';
+      c.font = '600 10.5px "Segoe UI", system-ui, sans-serif';
       c.textAlign = 'center';
       c.textBaseline = 'top';
-      c.fillText(String(g), gx, chartBottom - 11);
+      c.fillText(String(g), gx, chartBottom - 13);
     }
 
     hitBoxes = [];
     const rowCount = MATERIALS.length;
     const availH = (chartBottom - 22) - chartTop;
     const rowGap = availH / rowCount;
-    const barH = Math.min(34, rowGap * 0.54);
+    const barH = Math.min(30, Math.max(18, rowGap * 0.50));
 
     const rankMap = {};
     res.sorted.forEach((item, idx) => { rankMap[item.mat.id] = idx + 1; });
@@ -710,15 +765,16 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     res.ranked.forEach((item, i) => {
       const m = item.mat;
       const rank = rankMap[m.id];
-      const cy = chartTop + i * rowGap + rowGap * 0.48;
+      const cy = chartTop + i * rowGap + rowGap * 0.50;
       const by = cy - barH / 2;
       const isSelected = state.selectedMat === m.id;
       const isTop = res.totalW > 0 && rank === 1;
+      const rowBoxW = stacked ? (w - padL - padR + 10) : (splitX - padL - 2);
 
-      hitBoxes.push({ id: m.id, x: padL - 6, y: by - 10, w: (compact ? w - padL - padR + 12 : splitX - padL + 2), h: barH + 20 });
+      hitBoxes.push({ id: m.id, x: padL - 5, y: by - 8, w: rowBoxW, h: barH + 16 });
 
       if (isSelected) {
-        roundRectPath(c, padL - 6, by - 9, (compact ? w - padL - padR + 12 : splitX - padL - 4), barH + 18, 10);
+        roundRectPath(c, padL - 5, by - 7, rowBoxW, barH + 14, 10);
         c.fillStyle = 'rgba(225,241,232,0.72)';
         c.fill();
         c.strokeStyle = '#9ec6b2';
@@ -728,21 +784,21 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
 
       const badgeX = padL + 11;
       c.beginPath();
-      c.arc(badgeX, cy, 11, 0, Math.PI * 2);
+      c.arc(badgeX, cy, 10.5, 0, Math.PI * 2);
       c.fillStyle = isTop ? '#35796e' : '#e7efe9';
       c.fill();
       c.fillStyle = isTop ? '#ffffff' : '#4a685e';
-      c.font = '750 11px "Segoe UI", system-ui, sans-serif';
+      c.font = '750 10.5px "Segoe UI", system-ui, sans-serif';
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.fillText(res.totalW > 0 ? `#${rank}` : '–', badgeX, cy + 0.5);
 
       c.fillStyle = isSelected ? '#1d453b' : '#314740';
-      c.font = `${isSelected || isTop ? 750 : 650} ${compact ? 12 : 13.5}px "Segoe UI", system-ui, sans-serif`;
+      c.font = `${isSelected || isTop ? 750 : 650} ${nameFontSize}px "Segoe UI", system-ui, sans-serif`;
       c.textAlign = 'left';
-      c.fillText(compact ? m.short : m.name, padL + 29, cy);
+      c.fillText(stacked ? m.short : m.chartName, padL + 27, cy);
 
-      roundRectPath(c, chartLeft, by, chartW, barH, 8);
+      roundRectPath(c, chartLeft, by, chartW, barH, 7);
       c.fillStyle = '#eff4f0';
       c.fill();
 
@@ -751,7 +807,7 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
         const scaleRatio = item.score > 0.001 ? displayTotal / item.score : 0;
         let curX = chartLeft;
         c.save();
-        roundRectPath(c, chartLeft, by, Math.max(2, (displayTotal / 100) * chartW), barH, 8);
+        roundRectPath(c, chartLeft, by, Math.max(2, (displayTotal / 100) * chartW), barH, 7);
         c.clip();
         CRITERIA.forEach((cr) => {
           const segScore = item.parts[cr.key] * scaleRatio;
@@ -766,16 +822,17 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
 
         const endX = chartLeft + (displayTotal / 100) * chartW;
         c.fillStyle = isTop ? '#206356' : '#3c534b';
-        c.font = `760 ${compact ? 12.5 : 13.5}px "Segoe UI", system-ui, sans-serif`;
+        c.font = `760 ${stacked ? 12 : 13}px "Segoe UI", system-ui, sans-serif`;
         c.textAlign = 'left';
-        c.fillText(fmt(displayTotal, 1), endX + 8, cy);
+        c.fillText(fmt(displayTotal, 1), endX + 7, cy);
       }
     });
 
-    const inspX = compact ? padL : splitX + 14;
-    const inspY = compact ? chartBottom + 10 : 18;
-    const inspW = compact ? w - padL - padR : w - splitX - padR - 14;
-    const inspH = compact ? h - inspY - 14 : h - 36;
+    // Inspector panel
+    const inspX = stacked ? padL : splitX + 10;
+    const inspY = stacked ? chartBottom + 8 : 16;
+    const inspW = stacked ? (w - padL - padR) : (w - inspX - padR);
+    const inspH = stacked ? (h - inspY - 14) : (h - 32);
 
     roundRectPath(c, inspX, inspY, inspW, inspH, 14);
     c.fillStyle = '#ffffff';
@@ -790,15 +847,27 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     const iw = inspW - 32;
 
     c.fillStyle = '#35796e';
-    c.font = '760 11px "Segoe UI", system-ui, sans-serif';
+    c.font = '760 10.5px "Segoe UI", system-ui, sans-serif';
     c.textAlign = 'left';
     c.textBaseline = 'top';
-    c.fillText('INSPEKSI PROFIL FISIS BAHAN', ix, inspY + 14);
+    c.fillText('INSPEKSI PROFIL FISIS BAHAN', ix, inspY + 13);
 
     c.fillStyle = '#253935';
-    c.font = `760 ${compact ? 15 : 17}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText(`${sel.name}${res.totalW > 0 ? `  (#${selRank})` : ''}`, ix, inspY + 31);
+    c.font = `760 ${stacked ? 15 : 16.5}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText(`${sel.name}${res.totalW > 0 ? `  (#${selRank})` : ''}`, ix, inspY + 29);
 
+    // Measure wrapped footer box FIRST so rows and footer never collide or overflow
+    const hasPruned = res.pruned.length > 0 && state.showPruned;
+    const noteMsg = hasPruned
+      ? `Praecisio aktif: ${res.pruned.length} besaran fisis dipangkas (bobot 0%) dari penilaian.`
+      : 'Semua 4 besaran fisis diperhitungkan dalam lensa pengukuran ini.';
+    c.font = '620 11.5px "Segoe UI", system-ui, sans-serif';
+    const noteLines = wrapLines(c, noteMsg, iw - 24);
+    const noteLineH = 16;
+    const noteH = noteLines.length * noteLineH + 16;
+    const noteY = inspY + inspH - noteH - 12;
+
+    // Draw 4 attribute rows cleanly between title and footer box
     const rows = [
       { key: 'strength', label: 'Kekuatan tarik (σ)', raw: `${sel.sigma} MPa`, score: sel.scores.strength, color: '#4d77a2' },
       { key: 'light',    label: 'Massa jenis (ρ)', raw: `${sel.rho.toLocaleString('id-ID')} kg/m³`, score: sel.scores.light, color: '#35796e' },
@@ -806,65 +875,79 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       { key: 'eco',      label: 'Emisi karbon', raw: `${fmt(sel.co2, 2)} kg CO₂/kg`, score: sel.scores.eco, color: '#4e8a59' }
     ];
 
-    const listStart = inspY + (compact ? 58 : 68);
-    const stepY = compact ? Math.max(30, (inspH - 72) / 4) : Math.min(62, (inspH - 130) / 4);
+    const listStart = inspY + 58;
+    const listEnd = noteY - 10;
+    const stepY = (listEnd - listStart) / rows.length;
 
     rows.forEach((r, idx) => {
       const y = listStart + idx * stepY;
       const wVal = state.weights[r.key];
       const isPruned = wVal === 0 && state.showPruned;
 
-      c.fillStyle = isPruned ? '#9aa7a0' : '#314740';
-      c.font = `680 ${compact ? 11.5 : 12.5}px "Segoe UI", system-ui, sans-serif`;
+      // Line 1: Attribute label (left) + Status pill badge (right) — never overlaps
+      const pillText = isPruned ? 'TERPANGKAS' : `Bobot ${wVal}%`;
+      const pillBg = isPruned ? '#fbf0e3' : '#ecf6ef';
+      const pillBorder = isPruned ? '#e0bd96' : '#cbe2d3';
+      const pillFg = isPruned ? '#9a5820' : '#256b5d';
+      drawPillRight(c, pillText, ix + iw, y + 8, pillBg, pillBorder, pillFg, 10);
+
+      c.fillStyle = isPruned ? '#8f9d96' : '#2e453e';
+      c.font = '700 12.5px "Segoe UI", system-ui, sans-serif';
       c.textAlign = 'left';
-      c.textBaseline = 'top';
-      c.fillText(r.label, ix, y);
+      c.textBaseline = 'middle';
+      c.fillText(r.label, ix, y + 8);
 
-      c.textAlign = 'right';
-      c.fillStyle = isPruned ? '#ad6f39' : '#256c60';
-      c.font = `740 ${compact ? 11.5 : 12.5}px "Segoe UI", system-ui, sans-serif`;
-      c.fillText(isPruned ? `${r.raw} · TERPANGKAS` : `${r.raw} (${wVal}%)`, ix + iw, y);
-
-      const barY = y + (compact ? 16 : 20);
-      const bh = compact ? 7 : 9;
-      roundRectPath(c, ix, barY, iw, bh, 5);
+      // Line 2: Progress bar
+      const barY = y + 23;
+      const bh = 8;
+      roundRectPath(c, ix, barY, iw, bh, 4);
       c.fillStyle = isPruned ? '#f7f1e8' : '#eef4ef';
       c.fill();
 
       const fillW = Math.max(3, (r.score / 100) * iw);
-      roundRectPath(c, ix, barY, fillW, bh, 5);
-      c.fillStyle = isPruned ? 'rgba(184,145,104,0.35)' : r.color;
+      roundRectPath(c, ix, barY, fillW, bh, 4);
+      c.fillStyle = isPruned ? 'rgba(184,145,104,0.34)' : r.color;
       c.fill();
 
       if (isPruned) {
         c.save();
         c.setLineDash([4, 3]);
-        roundRectPath(c, ix, barY, iw, bh, 5);
+        roundRectPath(c, ix, barY, iw, bh, 4);
         c.strokeStyle = '#c89b6e';
         c.lineWidth = 1;
         c.stroke();
         c.restore();
       }
+
+      // Line 3: Raw physical value (left) + Normalized sub-score (right)
+      const valY = barY + bh + 6;
+      c.font = '600 11.5px "Segoe UI", system-ui, sans-serif';
+      c.textBaseline = 'top';
+      c.textAlign = 'left';
+      c.fillStyle = isPruned ? '#9a7a5a' : '#4a645b';
+      c.fillText(r.raw, ix, valY);
+
+      c.textAlign = 'right';
+      c.fillStyle = isPruned ? '#a69686' : '#6c8076';
+      c.fillText(`Skor ${r.score}/100`, ix + iw, valY);
     });
 
-    if (!compact && inspH > 310) {
-      const noteY = inspY + inspH - 54;
-      roundRectPath(c, ix, noteY, iw, 40, 9);
-      c.fillStyle = res.pruned.length > 0 && state.showPruned ? '#fbf4eb' : '#f1f7f2';
-      c.fill();
-      c.strokeStyle = res.pruned.length > 0 && state.showPruned ? '#e8d4bc' : '#d6e6db';
-      c.lineWidth = 1;
-      c.stroke();
+    // Footer note box (strictly wrapped inside box bounds)
+    roundRectPath(c, ix, noteY, iw, noteH, 10);
+    c.fillStyle = hasPruned ? '#fbf4eb' : '#f1f7f2';
+    c.fill();
+    c.strokeStyle = hasPruned ? '#e8d4bc' : '#d6e6db';
+    c.lineWidth = 1;
+    c.stroke();
 
-      c.fillStyle = res.pruned.length > 0 && state.showPruned ? '#8e5726' : '#3a6657';
-      c.font = '620 11.5px "Segoe UI", system-ui, sans-serif';
-      c.textAlign = 'left';
-      c.textBaseline = 'middle';
-      const msg = res.pruned.length > 0 && state.showPruned
-        ? `Praecisio aktif: ${res.pruned.length} besaran fisis dipangkas dari penilaian.`
-        : 'Semua 4 besaran fisis diperhitungkan dalam lensa saat ini.';
-      c.fillText(msg, ix + 11, noteY + 20);
-    }
+    c.fillStyle = hasPruned ? '#8e5726' : '#3a6657';
+    c.font = '620 11.5px "Segoe UI", system-ui, sans-serif';
+    c.textAlign = 'left';
+    c.textBaseline = 'top';
+    const textTop = noteY + 8;
+    noteLines.forEach((ln, idx) => {
+      c.fillText(ln, ix + 12, textTop + idx * noteLineH);
+    });
   }
 
   function paintMode2(c, w, h) {
@@ -876,26 +959,26 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     c.fillRect(0, 0, w, h);
 
     const padL = compact ? 54 : 64;
-    const padR = compact ? 22 : 34;
-    const padT = 64;
-    const padB = 54;
-    const gw = w - padL - padR;
-    const gh = h - padT - padB;
+    const padR = compact ? 20 : 34;
 
     c.fillStyle = '#2c453e';
     c.font = `750 ${compact ? 14 : 15.5}px "Segoe UI", system-ui, sans-serif`;
     c.textAlign = 'left';
     c.textBaseline = 'top';
-    c.fillText(`Dinamika Tolok Ukur: ${sc.name}`, padL, 16);
+    c.fillText(`Dinamika Tolok Ukur: ${sc.name}`, padL, 14);
 
     c.fillStyle = '#6b7e75';
     c.font = `500 ${compact ? 11.5 : 12.5}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText(
-      state.revealCurtain
-        ? 'Tirai terbuka — bandingkan skor terukur (hijau) dengan kualitas nyata (merah bata)'
-        : 'Tirai tertutup — hanya angka tolok ukur (metrik) yang tampak oleh pengamat',
-      padL, 38
-    );
+    const subMsg = state.revealCurtain
+      ? 'Tirai terbuka — bandingkan skor terukur (hijau) dengan kualitas nyata (merah bata).'
+      : 'Tirai tertutup — hanya angka tolok ukur (metrik) yang tampak oleh pengamat.';
+    const subLines = wrapLines(c, subMsg, w - padL - padR);
+    subLines.forEach((ln, idx) => c.fillText(ln, padL, 35 + idx * 15));
+
+    const padT = 40 + subLines.length * 15 + 14;
+    const padB = 52;
+    const gw = w - padL - padR;
+    const gh = Math.max(140, h - padT - padB);
 
     const xOf = (t) => padL + (t / 20) * gw;
     const yOf = (val) => padT + gh - (val / 100) * gh;
@@ -1008,6 +1091,18 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     c.stroke();
     c.restore();
 
+    // Non-overlapping label Y positions
+    const minPillY = padT + 14;
+    const maxPillY = padT + gh - 14;
+    let mLabelY = clamp(my - (state.revealCurtain ? 16 : 0), minPillY, maxPillY);
+    let rLabelY = clamp(ry + 16, minPillY, maxPillY);
+    if (state.revealCurtain && rLabelY - mLabelY < 28) {
+      const mid = (mLabelY + rLabelY) / 2;
+      mLabelY = clamp(mid - 15, minPillY, maxPillY - 28);
+      rLabelY = clamp(mLabelY + 30, minPillY + 28, maxPillY);
+    }
+
+    // Distortion bracket & pill only when vertical space permits no overlap
     if (state.revealCurtain && current.gap > 6) {
       c.save();
       c.beginPath();
@@ -1018,45 +1113,54 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       c.stroke();
 
       const midY = (my + ry) / 2;
-      const boxW = 114, boxH = 26;
-      const bx = cx > padL + gw * 0.65 ? cx - boxW - 12 : cx + 12;
-      roundRectPath(c, bx, midY - boxH / 2, boxW, boxH, 8);
-      c.fillStyle = '#fdf1ee';
-      c.fill();
-      c.strokeStyle = '#e5b8b0';
-      c.lineWidth = 1;
-      c.stroke();
-      c.fillStyle = '#9e382a';
-      c.font = '740 11.5px "Segoe UI", system-ui, sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText(`Distorsi +${fmt(current.gap, 1)}`, bx + boxW / 2, midY);
+      if (Math.abs(ry - my) >= 56) {
+        const dText = `Distorsi +${fmt(current.gap, 1)}`;
+        c.font = '740 11.5px "Segoe UI", system-ui, sans-serif';
+        const boxW = Math.ceil(c.measureText(dText).width) + 20;
+        const boxH = 24;
+        const bx = cx > padL + gw * 0.62 ? cx - boxW - 12 : cx + 12;
+        roundRectPath(c, bx, midY - boxH / 2, boxW, boxH, 8);
+        c.fillStyle = '#fdf1ee';
+        c.fill();
+        c.strokeStyle = '#e5b8b0';
+        c.lineWidth = 1;
+        c.stroke();
+        c.fillStyle = '#9e382a';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(dText, bx + boxW / 2, midY + 0.5);
+      }
       c.restore();
     }
 
-    drawPointLabel(c, cx, my, '#2c7e6f', `Metrik: ${fmt(current.metric, 1)}`, padL + gw, -16);
+    drawPointLabel(c, cx, my, '#2c7e6f', `Metrik: ${fmt(current.metric, 1)}`, padL, padL + gw, mLabelY);
     if (state.revealCurtain) {
-      const offsetY = Math.abs(ry - my) < 28 ? 20 : 16;
-      drawPointLabel(c, cx, ry, '#b84c3d', `Nyata: ${fmt(current.real, 1)}`, padL + gw, offsetY);
+      drawPointLabel(c, cx, ry, '#b84c3d', `Nyata: ${fmt(current.real, 1)}`, padL, padL + gw, rLabelY);
     } else {
-      const bw = compact ? 210 : 258, bh = 34;
+      const hintText = 'Aktifkan "Buka tirai" untuk melihat kualitas nyata';
+      c.font = `680 ${compact ? 11 : 12}px "Segoe UI", system-ui, sans-serif`;
+      const maxHintW = Math.min(280, gw - 20);
+      const hintLines = wrapLines(c, hintText, maxHintW - 22);
+      const bw = Math.min(maxHintW, Math.ceil(Math.max(...hintLines.map((l) => c.measureText(l).width))) + 24);
+      const bh = hintLines.length * 15 + 16;
       const bx = padL + gw - bw - 10;
-      const by = padT + gh - bh - 12;
+      const by = padT + gh - bh - 10;
       roundRectPath(c, bx, by, bw, bh, 10);
-      c.fillStyle = 'rgba(249, 243, 232, 0.94)';
+      c.fillStyle = 'rgba(249, 243, 232, 0.95)';
       c.fill();
       c.strokeStyle = '#dfc8a8';
       c.lineWidth = 1.2;
       c.stroke();
       c.fillStyle = '#8b5c2b';
-      c.font = `680 ${compact ? 11 : 12}px "Segoe UI", system-ui, sans-serif`;
       c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText('Aktifkan "Buka tirai" untuk melihat kualitas nyata', bx + bw / 2, by + bh / 2);
+      c.textBaseline = 'top';
+      hintLines.forEach((ln, idx) => {
+        c.fillText(ln, bx + bw / 2, by + 8 + idx * 15);
+      });
     }
   }
 
-  function drawPointLabel(c, x, y, color, text, maxX, yOffset) {
+  function drawPointLabel(c, x, y, color, text, minX, maxX, pillCenterY) {
     c.save();
     c.beginPath();
     c.arc(x, y, 6, 0, Math.PI * 2);
@@ -1067,11 +1171,11 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     c.stroke();
 
     c.font = '740 12px "Segoe UI", system-ui, sans-serif';
-    const tw = c.measureText(text).width + 16;
-    const lx = x + tw + 12 > maxX ? x - tw - 10 : x + 10;
-    const ly = clamp(y + yOffset - 12, 66, dimensions.h - 82);
+    const tw = Math.ceil(c.measureText(text).width) + 18;
+    const lx = x + tw + 12 > maxX ? Math.max(minX + 4, x - tw - 10) : x + 10;
+    const ly = pillCenterY - 12;
     roundRectPath(c, lx, ly, tw, 24, 7);
-    c.fillStyle = 'rgba(255,255,255,0.95)';
+    c.fillStyle = 'rgba(255,255,255,0.96)';
     c.fill();
     c.strokeStyle = color;
     c.lineWidth = 1.2;
@@ -1080,7 +1184,7 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     c.fillStyle = color;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.fillText(text, lx + tw / 2, ly + 12);
+    c.fillText(text, lx + tw / 2, pillCenterY + 0.5);
     c.restore();
   }
 
@@ -1099,6 +1203,7 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     $('tabMode2').setAttribute('aria-selected', String(!m1));
     $('ctrlMode1').classList.toggle('hidden', !m1);
     $('ctrlMode2').classList.toggle('hidden', m1);
+    canvas.classList.toggle('mode2-canvas', !m1);
 
     $('animateBtn').textContent = anim.playing
       ? '❚❚ Jeda'
@@ -1159,7 +1264,7 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
       $('instructionsList').innerHTML = `
         <li>Pilih salah satu preset lensa (<strong>Seimbang</strong>, <strong>Kuat &amp; Ringan</strong>, <strong>Biaya Termurah</strong>, atau <strong>Ramah Lingkungan</strong>) dan catat bahan mana yang menempati peringkat #1.</li>
         <li>Amati tabel besaran fisis di samping kanan untuk memastikan bahwa data fisis setiap bahan <strong>tidak berubah</strong> saat peringkat bergeser.</li>
-        <li>Geser satu atau dua slider bobot hingga <strong>0%</strong>, lalu perhatikan peringatan aspek yang <strong>terpangkas</strong> pada panel inspeksi.</li>
+        <li>Geser satu atau dua slider bobot hingga <strong>0%</strong>, lalu perhatikan penanda aspek yang <strong>terpangkas</strong> pada panel inspeksi.</li>
         <li>Klik tiap bahan di diagram untuk melihat kekuatan dan kelemahan fisis bahan yang sedang menjadi juara.</li>
       `;
       $('keyNoteText').innerHTML = 'Dalam bahasa Latin, kata <em>precision</em> berakar dari <em>praecisio</em> (“memotong/memangkas”). Mengukur selalu berarti menyorot besaran tertentu dan menyisihkan aspek lain.';
@@ -1362,7 +1467,7 @@ canvas{width:100%;height:auto;aspect-ratio:1.68;min-height:390px;display:block;t
     anim.playing = false;
     state.mode = m;
     syncUI();
-    paint();
+    requestAnimationFrame(resize);
   }
 
   $('tabMode1').addEventListener('click', () => setMode(1));
