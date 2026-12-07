@@ -6,9 +6,14 @@ Laboratorium virtual dan ruang eksplorasi berbasis HTML, CSS, dan JavaScript unt
 
 ### 1. Lensa *Praecisio* & Perangkap Angka
 - File utama: [lensa-praecisio/index.html](lensa-praecisio/index.html)
-- **Mode 1 — Memilih Bahan (Lensa *Praecisio*):** pilih peran pengambil keputusan atau tentukan tingkat kepentingan tiap faktor (`Tidak dinilai`, `Sedikit penting`, `Penting`, `Sangat penting`) atas empat bahan nyata yang sifat fisisnya tetap (`σ`, `ρ`, biaya produksi, dan emisi karbon). Batang peringkat otomatis tersusun dari `#1` (tertinggi) di baris paling atas hingga `#4` di bawah.
+- **Mode 1 — Lensa *Praecisio*:** bandingkan empat bahan nyata (*Baja Karbon, Aluminium, Kayu Laminasi, Serat Karbon*) yang sifat fisis objektifnya tetap (`σ`, `ρ`, biaya relatif, dan emisi karbon produksi). Geser **4 slider bobot nilai (`0%–100%`)** atau pilih **5 lensa peran** untuk mengamati:
+  - **Mekanisme optik Lensa *Praecisio*** (diafragma buka-tutup yang memangkas sinar sifat fisis bernilai `0%` sementara realitas fisis di kiri tetap tak berubah);
+  - **Grafik batang peringkat skor total (`0–100`)** yang mengurutkan `#1`–`#4` secara langsung dengan segmen kontribusi tiap kriteria;
+  - **Kotak Inspeksi Bahan** interaktif yang menampilkan keempat sifat fisis bahan yang diklik dan memberi cap **`TERPANGKAS`** pada setiap sifat berslider `0%`;
+  - **Peta Realitas Fisis Tetap (Diagram Ashby)** (`σ vs. ρ` linear dan `CO₂ vs. Biaya` logaritmik) yang membuktikan posisi fisis keempat bahan tidak pernah berpindah;
+  - Panel ekspansi berisi model matematis/normalisasi, tabel rujukan data, dan **verifikasi analitis otomatis (Self-Check)**.
 - **Mode 2 — Perangkap Angka (Hukum Goodhart):** bandingkan 3 cara memakai angka tolok ukur (umpan balik sehat, mulai dikejar target, hingga dijadikan tujuan tunggal) pada dua kasus (Uji Emisi Kendaraan dan Ujian Soal Rutin Fisika), lalu aktifkan sakelar **Buka tirai** untuk membandingkan angka laporan dengan kualitas sesungguhnya.
-- Dilengkapi mode otomatis/putar ulang, reset, inspeksi bahan interaktif, dan ekspor gambar PNG.
+- Dilengkapi tur peran otomatis, reset, inspeksi bahan klik/keyboard, dan ekspor gambar PNG.
 
 ## Ruang Simulasi yang Direncanakan
 
