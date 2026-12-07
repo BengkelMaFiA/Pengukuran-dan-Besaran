@@ -207,7 +207,7 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
   .lower{grid-template-columns:1fr}
 }
 @media(max-width:680px){
-  canvas{aspect-ratio:.76;min-height:560px}
+  canvas{aspect-ratio:.58;min-height:660px}
   canvas.mode2-canvas{aspect-ratio:1.15;min-height:370px}
 }
 @media(max-width:570px){
@@ -707,7 +707,6 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     const splitX = stacked ? w - padR : Math.round(w * 0.52);
     const leftAvailW = (stacked ? w - padL - padR : splitX - padL - 14);
 
-    // Header inside left section (wrapped cleanly)
     c.fillStyle = '#2c453e';
     c.font = `750 ${stacked ? 14 : 15}px "Segoe UI", system-ui, sans-serif`;
     c.textAlign = 'left';
@@ -722,7 +721,6 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     const subLines = wrapLines(c, subText, leftAvailW);
     subLines.forEach((ln, idx) => c.fillText(ln, padL, 37 + idx * 15));
 
-    // Dynamically measure widest material label so bar never touches label
     const nameFontSize = stacked ? 12 : 13;
     c.font = `750 ${nameFontSize}px "Segoe UI", system-ui, sans-serif`;
     const maxNameW = Math.max(
@@ -730,13 +728,12 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     );
 
     const chartTop = 44 + subLines.length * 15 + 12;
-    const chartBottom = stacked ? Math.round(h * 0.44) : h - 24;
+    const chartBottom = stacked ? Math.round(h * 0.40) : h - 24;
     const chartLeft = Math.round(padL + 28 + maxNameW + 12);
     const scoreColW = 46;
     const chartRight = (stacked ? w - padR - scoreColW : splitX - 10 - scoreColW);
     const chartW = Math.max(96, chartRight - chartLeft);
 
-    // Vertical gridlines 0, 25, 50, 75, 100
     for (let g = 0; g <= 100; g += 25) {
       const gx = chartLeft + (g / 100) * chartW;
       c.beginPath();
@@ -867,7 +864,6 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     const noteH = noteLines.length * noteLineH + 16;
     const noteY = inspY + inspH - noteH - 12;
 
-    // Draw 4 attribute rows cleanly between title and footer box
     const rows = [
       { key: 'strength', label: 'Kekuatan tarik (σ)', raw: `${sel.sigma} MPa`, score: sel.scores.strength, color: '#4d77a2' },
       { key: 'light',    label: 'Massa jenis (ρ)', raw: `${sel.rho.toLocaleString('id-ID')} kg/m³`, score: sel.scores.light, color: '#35796e' },
@@ -884,7 +880,6 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
       const wVal = state.weights[r.key];
       const isPruned = wVal === 0 && state.showPruned;
 
-      // Line 1: Attribute label (left) + Status pill badge (right) — never overlaps
       const pillText = isPruned ? 'TERPANGKAS' : `Bobot ${wVal}%`;
       const pillBg = isPruned ? '#fbf0e3' : '#ecf6ef';
       const pillBorder = isPruned ? '#e0bd96' : '#cbe2d3';
@@ -897,7 +892,6 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
       c.textBaseline = 'middle';
       c.fillText(r.label, ix, y + 8);
 
-      // Line 2: Progress bar
       const barY = y + 23;
       const bh = 8;
       roundRectPath(c, ix, barY, iw, bh, 4);
@@ -919,7 +913,6 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
         c.restore();
       }
 
-      // Line 3: Raw physical value (left) + Normalized sub-score (right)
       const valY = barY + bh + 6;
       c.font = '600 11.5px "Segoe UI", system-ui, sans-serif';
       c.textBaseline = 'top';
@@ -932,7 +925,6 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
       c.fillText(`Skor ${r.score}/100`, ix + iw, valY);
     });
 
-    // Footer note box (strictly wrapped inside box bounds)
     roundRectPath(c, ix, noteY, iw, noteH, 10);
     c.fillStyle = hasPruned ? '#fbf4eb' : '#f1f7f2';
     c.fill();
@@ -1091,7 +1083,6 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     c.stroke();
     c.restore();
 
-    // Non-overlapping label Y positions
     const minPillY = padT + 14;
     const maxPillY = padT + gh - 14;
     let mLabelY = clamp(my - (state.revealCurtain ? 16 : 0), minPillY, maxPillY);
@@ -1102,7 +1093,6 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
       rLabelY = clamp(mLabelY + 30, minPillY + 28, maxPillY);
     }
 
-    // Distortion bracket & pill only when vertical space permits no overlap
     if (state.revealCurtain && current.gap > 6) {
       c.save();
       c.beginPath();
