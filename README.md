@@ -6,7 +6,7 @@ Laboratorium virtual dan ruang eksplorasi berbasis HTML, CSS, dan JavaScript unt
 
 ### 1. Lensa *Praecisio* & Perangkap Angka
 - File utama: [lensa-praecisio/index.html](lensa-praecisio/index.html)
-- **Mode 1 — Memilih Bahan (Lensa *Praecisio*):** pilih peran pengambil keputusan atau atur tingkat prioritas tiap besaran (`Abaikan`, `Rendah`, `Sedang`, `Utama`) atas empat bahan nyata yang sifat fisisnya tetap (`σ`, `ρ`, biaya produksi, dan emisi karbon). Amati bagaimana bahan terbaik (#1) berubah meski data fisisnya sama sekali tidak berubah.
+- **Mode 1 — Memilih Bahan (Lensa *Praecisio*):** pilih peran pengambil keputusan atau tentukan tingkat kepentingan tiap faktor (`Tidak dinilai`, `Sedikit penting`, `Penting`, `Sangat penting`) atas empat bahan nyata yang sifat fisisnya tetap (`σ`, `ρ`, biaya produksi, dan emisi karbon). Batang peringkat otomatis tersusun dari `#1` (tertinggi) di baris paling atas hingga `#4` di bawah.
 - **Mode 2 — Perangkap Angka (Hukum Goodhart):** bandingkan 3 cara memakai angka tolok ukur (umpan balik sehat, mulai dikejar target, hingga dijadikan tujuan tunggal) pada dua kasus (Uji Emisi Kendaraan dan Ujian Soal Rutin Fisika), lalu aktifkan sakelar **Buka tirai** untuk membandingkan angka laporan dengan kualitas sesungguhnya.
 - Dilengkapi mode otomatis/putar ulang, reset, inspeksi bahan interaktif, dan ekspor gambar PNG.
 

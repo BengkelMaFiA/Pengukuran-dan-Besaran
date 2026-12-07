@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f8f3">
-  <meta name="description" content="Laboratorium virtual Fisika SMA Kelas X — Lensa Praecisio dan Perangkap Angka: pahami bagaimana pilihan prioritas pengukur dan target tunggal memengaruhi kesimpulan dari data fisis yang sama.">
+  <meta name="description" content="Laboratorium virtual Fisika SMA Kelas X — Lensa Praecisio dan Perangkap Angka: pahami bagaimana pilihan kriteria penilaian pengukur dan target tunggal memengaruhi kesimpulan dari data fisis yang sama.">
   <title>Lensa Praecisio &amp; Perangkap Angka • Pengukuran dan Besaran | BengkelMaFiA</title>
   <style>
 :root {
@@ -99,7 +99,7 @@ h1 span{color:var(--aqua)}
   margin-top:2px;
 }
 
-.workspace{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(320px,.92fr);gap:18px;align-items:stretch}
+.workspace{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(340px,.96fr);gap:18px;align-items:stretch}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 .diagram-panel{overflow:hidden;display:flex;flex-direction:column}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px 14px;flex-wrap:wrap}
@@ -117,7 +117,7 @@ h1 span{color:var(--aqua)}
   margin:0 14px 4px;border:1px solid #dce6de;border-radius:14px;
   overflow:hidden;position:relative;background:#fbfcf9;
 }
-canvas{width:100%;height:auto;aspect-ratio:1.56;min-height:440px;display:block;touch-action:pan-y;cursor:pointer}
+canvas{width:100%;height:auto;aspect-ratio:1.50;min-height:460px;display:block;touch-action:pan-y;cursor:pointer}
 canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
 .diagram-help{
   display:flex;align-items:center;min-height:38px;
@@ -135,11 +135,16 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
 
 .control-panel{padding:20px 20px 22px;display:flex;flex-direction:column;gap:16px}
 .control-intro{font-size:13.5px;color:var(--muted);line-height:1.7;margin:6px 0 0}
-.control-group{display:flex;flex-direction:column;gap:16px}
+.control-group{display:flex;flex-direction:column;gap:15px}
 .hidden{display:none!important}
 .divider{border:0;border-top:1px solid #e4ebe5;margin:0}
 
 .preset-label{font-size:12px;font-weight:760;letter-spacing:.08em;text-transform:uppercase;color:#557267;margin:0 0 8px}
+.question-note{
+  margin:0 0 11px;padding:8px 11px;border-radius:9px;
+  background:#f2f7f3;border:1px solid #d9e7dd;color:#35594d;
+  font-size:12.5px;line-height:1.5;font-weight:620;
+}
 .preset-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pill{
   min-height:42px;font-size:13px;line-height:1.35;font-weight:730;color:#45685c;
@@ -152,16 +157,17 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
 .pill.full-span small{display:block;font-weight:500;font-size:12px;color:#6a7e75;margin-top:2px}
 .pill.full-span.active small{color:#35695b}
 
-/* Priority segmented selector (replaces confusing % sliders) */
-.prio-item{display:flex;flex-direction:column;gap:6px}
-.prio-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.prio-name{font-size:14px;font-weight:720;color:#2e463f}
-.prio-unit{font-size:12px;color:#74867d}
-.seg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:3px;border-radius:10px;background:#f2f6f2;border:1px solid #dce6de}
+/* Clear priority selector */
+.prio-item{display:flex;flex-direction:column;gap:5px}
+.prio-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.prio-name{font-size:13.5px;font-weight:730;color:#2c453e}
+.prio-unit{font-size:11.5px;color:#74867d}
+.seg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:3px;border-radius:10px;background:#f2f6f2;border:1px solid #dce6de}
 .seg-btn{
-  min-height:34px;padding:5px 4px;border:1px solid transparent;border-radius:8px;
-  background:transparent;color:#586e65;font-size:12px;font-weight:700;
+  min-height:40px;padding:5px 3px;border:1px solid transparent;border-radius:8px;
+  background:transparent;color:#586e65;font-size:11.5px;line-height:1.22;font-weight:700;
   transition:background .18s,color .18s,border-color .18s;
+  display:flex;align-items:center;justify-content:center;text-align:center;
 }
 .seg-btn:hover{background:#e7f1ea;color:#265448}
 .seg-btn.active{background:#ffffff;color:#1e6253;border-color:#9fc6b3;box-shadow:0 1px 4px rgba(30,72,58,.08)}
@@ -225,13 +231,13 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
 .social-links{display:inline-flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
 .social-links a{font-size:13px;line-height:1.6;font-weight:700;text-underline-offset:3px;overflow-wrap:anywhere}
 
-@media(max-width:940px){
+@media(max-width:980px){
   .workspace{grid-template-columns:1fr;align-items:start}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lower{grid-template-columns:1fr}
 }
 @media(max-width:680px){
-  canvas{aspect-ratio:.58;min-height:660px}
+  canvas{aspect-ratio:.55;min-height:690px}
   canvas.mode2-canvas{aspect-ratio:1.15;min-height:370px}
 }
 @media(max-width:570px){
@@ -275,7 +281,7 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
       <div>
         <div class="eyebrow">Laboratorium Virtual 01 · Wawasan Dunia &amp; Pengukuran</div>
         <h1>Lensa <span>Praecisio</span> &amp; Perangkap Angka</h1>
-        <p class="lead">Uji bagaimana pilihan besaran fisis yang diutamakan mengubah kesimpulan dari data yang sama, lalu amati apa yang terjadi ketika satu angka tolok ukur dijadikan tujuan tunggal.</p>
+        <p class="lead">Uji bagaimana pilihan besaran fisis yang dianggap penting mengubah peringkat dan kesimpulan dari data yang sama, lalu amati distorsi ketika satu angka tolok ukur dijadikan tujuan tunggal.</p>
       </div>
       <div class="status"><span class="status-dot"></span> SIMULASI AKTIF</div>
     </header>
@@ -294,7 +300,7 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
       <section class="workspace" aria-label="Laboratorium interaktif pengukuran">
         <div class="panel diagram-panel">
           <div class="panel-head">
-            <div class="panel-title" id="stageTitle"><span class="tiny-symbol">◉</span> Peringkat 4 bahan berdasarkan prioritas pengukur</div>
+            <div class="panel-title" id="stageTitle"><span class="tiny-symbol">◉</span> Peringkat 4 bahan (tertinggi di atas)</div>
             <div class="small-actions">
               <button id="animateBtn" class="ghost-btn" title="Jalankan simulasi secara otomatis" aria-pressed="false">▶ Otomatis</button>
               <button id="resetBtn" class="ghost-btn" title="Kembalikan pengaturan awal">↺ Reset</button>
@@ -310,11 +316,11 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
         </div>
 
         <aside class="panel control-panel" aria-label="Panel pengaturan simulasi">
-          <!-- MODE 1 CONTROLS (SIMPLIFIED & UNMISTAKABLE) -->
+          <!-- MODE 1 CONTROLS -->
           <div id="ctrlMode1" class="control-group" role="tabpanel" aria-labelledby="tabMode1">
             <div>
-              <div class="panel-title"><span class="tiny-symbol">⚙</span> Prioritas pengukur</div>
-              <p class="control-intro">Tombol di bawah <strong>tidak mengubah sifat bahan</strong>. Kamu hanya memilih seberapa penting tiap besaran fisis dalam keputusanmu.</p>
+              <div class="panel-title"><span class="tiny-symbol">⚙</span> Kriteria penilaian pengukur</div>
+              <p class="control-intro">Tombol di bawah <strong>tidak mengubah sifat bahan</strong>. Kamu hanya memilih faktor apa yang <strong>ikut dinilai</strong> dan seberapa penting faktor itu bagimu.</p>
             </div>
 
             <div>
@@ -330,12 +336,13 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
             <hr class="divider">
 
             <div>
-              <div class="preset-label">2. Atau atur sendiri prioritas tiap besaran</div>
-              <div style="display:flex;flex-direction:column;gap:13px" id="prioControls"></div>
+              <div class="preset-label">2. Atur sendiri kriteria penilaianmu</div>
+              <p class="question-note">Seberapa penting faktor berikut dalam menentukan bahan terbaik?</p>
+              <div style="display:flex;flex-direction:column;gap:12px" id="prioControls"></div>
             </div>
           </div>
 
-          <!-- MODE 2 CONTROLS (SIMPLIFIED) -->
+          <!-- MODE 2 CONTROLS -->
           <div id="ctrlMode2" class="control-group hidden" role="tabpanel" aria-labelledby="tabMode2">
             <div>
               <div class="panel-title"><span class="tiny-symbol">⚙</span> Pengaturan kasus tolok ukur</div>
@@ -388,17 +395,17 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
 
       <section class="stats" aria-label="Ringkasan hasil simulasi">
         <div class="stat accent">
-          <div class="stat-label" id="stat1Label">Bahan terbaik (#1)</div>
+          <div class="stat-label" id="stat1Label">Peringkat #1 (terpilih)</div>
           <div class="stat-value" id="stat1Val">—</div>
           <div class="stat-foot" id="stat1Foot">—</div>
         </div>
         <div class="stat">
-          <div class="stat-label" id="stat2Label">Skor tertinggi</div>
+          <div class="stat-label" id="stat2Label">Skor peringkat #1</div>
           <div class="stat-value" id="stat2Val">—</div>
           <div class="stat-foot" id="stat2Foot">—</div>
         </div>
         <div class="stat warn">
-          <div class="stat-label" id="stat3Label">Besaran diabaikan</div>
+          <div class="stat-label" id="stat3Label">Faktor tidak dinilai</div>
           <div class="stat-value" id="stat3Val">—</div>
           <div class="stat-foot" id="stat3Foot">—</div>
         </div>
@@ -490,20 +497,32 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
   ];
 
   const CRITERIA = [
-    { key: 'strength', label: 'Kekuatan tarik (σ)', unit: 'MPa · makin besar makin kuat', short: 'Kekuatan', color: '#4d77a2' },
-    { key: 'light',    label: 'Keringanan (ρ rendah)', unit: 'kg/m³ · makin kecil makin ringan', short: 'Keringanan', color: '#35796e' },
-    { key: 'cost',     label: 'Biaya terjangkau', unit: 'relatif per kg · makin murah makin baik', short: 'Biaya', color: '#ad6f39' },
-    { key: 'eco',      label: 'Ramah lingkungan', unit: 'kg CO₂/kg · makin kecil makin bersih', short: 'Lingkungan', color: '#4e8a59' }
+    { key: 'strength', label: 'Kekuatan bahan (σ besar)', unit: 'Tegangan tarik (MPa)', short: 'Kekuatan', color: '#4d77a2' },
+    { key: 'light',    label: 'Massa jenis ringan (ρ kecil)', unit: 'Massa jenis (kg/m³)', short: 'Ringan', color: '#35796e' },
+    { key: 'cost',     label: 'Biaya produksi murah', unit: 'Harga relatif per kg', short: 'Biaya murah', color: '#ad6f39' },
+    { key: 'eco',      label: 'Emisi karbon rendah', unit: 'kg CO₂/kg produksi', short: 'Emisi rendah', color: '#4e8a59' }
   ];
 
   const LEVELS = [
-    { val: 0, label: 'Abaikan' },
-    { val: 1, label: 'Rendah' },
-    { val: 2, label: 'Sedang' },
-    { val: 3, label: 'Utama' }
+    { val: 0, label: 'Tidak<br>dinilai' },
+    { val: 1, label: 'Sedikit<br>penting' },
+    { val: 2, label: 'Penting' },
+    { val: 3, label: 'Sangat<br>penting' }
   ];
 
-  const LEVEL_NAME = { 0: 'DIABAIKAN', 1: 'Rendah', 2: 'Sedang', 3: 'Utama' };
+  const LEVEL_TEXT = {
+    0: 'Tidak dinilai',
+    1: 'Sedikit penting',
+    2: 'Penting',
+    3: 'Sangat penting'
+  };
+
+  const LEVEL_PILL = {
+    0: 'TIDAK DINILAI',
+    1: 'Sedikit penting',
+    2: 'Penting',
+    3: 'Sangat penting'
+  };
 
   const LENS_PRESETS = {
     balanced: { name: 'Perencana Seimbang', levels: { strength: 3, light: 2, cost: 2, eco: 2 } },
@@ -555,10 +574,11 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     playing: false,
     lastTs: 0,
     phase: 0,
-    displayScores: { steel: 67.2, alu: 54.2, wood: 64.9, carbon: 53.3 }
+    displayScores: { steel: 67.2, wood: 64.9, alu: 54.2, carbon: 53.3 },
+    displayRow:    { steel: 0,    wood: 1,    alu: 2,    carbon: 3 }
   };
 
-  let dimensions = { w: 800, h: 512, dpr: 1 };
+  let dimensions = { w: 800, h: 530, dpr: 1 };
   let hitBoxes = [];
 
   const $ = (id) => document.getElementById(id);
@@ -688,7 +708,7 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
           <span class="prio-name">${cr.label}</span>
           <span class="prio-unit">${cr.unit}</span>
         </div>
-        <div class="seg-row" role="group" aria-label="Prioritas ${cr.label}">
+        <div class="seg-row" role="group" aria-label="Kepentingan ${cr.label}">
           ${LEVELS.map((lv) => `
             <button type="button" class="seg-btn ${lv.val === 0 ? 'is-ignore' : ''}" data-crit="${cr.key}" data-val="${lv.val}">${lv.label}</button>
           `).join('')}
@@ -701,6 +721,8 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
         anim.playing = false;
         state.preset = '';
         state.levels[btn.dataset.crit] = Number(btn.dataset.val);
+        const res = calcMode1();
+        if (res.total > 0) state.selectedMat = res.sorted[0].mat.id;
         syncUI();
         triggerEase();
       });
@@ -714,38 +736,63 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     c.fillStyle = '#fbfcf9';
     c.fillRect(0, 0, w, h);
 
-    const padL = stacked ? 16 : 22;
-    const padR = stacked ? 16 : 22;
-    const splitX = stacked ? w - padR : Math.round(w * 0.52);
-    const leftAvailW = (stacked ? w - padL - padR : splitX - padL - 14);
+    const padL = stacked ? 16 : 20;
+    const padR = stacked ? 16 : 20;
+    const splitX = stacked ? w - padR : Math.round(w * 0.53);
+    const leftAvailW = (stacked ? w - padL - padR : splitX - padL - 12);
 
+    // Header
     c.fillStyle = '#2c453e';
     c.font = `750 ${stacked ? 14 : 15}px "Segoe UI", system-ui, sans-serif`;
     c.textAlign = 'left';
     c.textBaseline = 'top';
-    c.fillText('Hasil Peringkat 4 Bahan (Skor 0–100)', padL, 16);
+    c.fillText('Urutan Peringkat 4 Bahan (#1 di Atas)', padL, 14);
 
-    c.fillStyle = '#6b7e75';
-    c.font = `500 ${stacked ? 11.5 : 12}px "Segoe UI", system-ui, sans-serif`;
-    const subText = res.total > 0
-      ? 'Sifat fisis bahan tetap sama — peringkat berubah mengikuti prioritasmu.'
-      : 'Semua besaran diabaikan — pilih minimal satu besaran di panel kanan.';
-    const subLines = wrapLines(c, subText, leftAvailW);
-    subLines.forEach((ln, idx) => c.fillText(ln, padL, 37 + idx * 15));
+    // Clear Winner Summary Banner right inside left chart header
+    const topItem = res.sorted[0];
+    const bannerY = 38;
+    const bannerH = 44;
+    roundRectPath(c, padL, bannerY, leftAvailW, bannerH, 10);
+    c.fillStyle = res.total > 0 ? '#e7f4ec' : '#fbf2e6';
+    c.fill();
+    c.strokeStyle = res.total > 0 ? '#a8d0ba' : '#e4c9a8';
+    c.lineWidth = 1.2;
+    c.stroke();
 
+    c.textAlign = 'left';
+    c.textBaseline = 'top';
+    if (res.total > 0) {
+      c.fillStyle = '#1f5e50';
+      c.font = `760 ${stacked ? 12.5 : 13.5}px "Segoe UI", system-ui, sans-serif`;
+      c.fillText(`#1 Terpilih: ${topItem.mat.name}  (${fmt(topItem.score, 1)} / 100)`, padL + 12, bannerY + 7);
+      c.fillStyle = '#4c6d61';
+      c.font = '500 11px "Segoe UI", system-ui, sans-serif';
+      const roleInfo = state.preset ? `Peran: ${LENS_PRESETS[state.preset].name}` : 'Kriteria kustom pengukur';
+      c.fillText(`${roleInfo} · Data fisis keempat bahan tetap sama`, padL + 12, bannerY + 25);
+    } else {
+      c.fillStyle = '#99551e';
+      c.font = '740 12.5px "Segoe UI", system-ui, sans-serif';
+      c.fillText('Belum ada faktor yang dinilai', padL + 12, bannerY + 7);
+      c.fillStyle = '#8b6844';
+      c.font = '500 11px "Segoe UI", system-ui, sans-serif';
+      c.fillText('Pilih minimal satu faktor selain "Tidak dinilai" di kanan.', padL + 12, bannerY + 25);
+    }
+
+    // Measure widest material label dynamically
     const nameFontSize = stacked ? 12 : 13;
     c.font = `750 ${nameFontSize}px "Segoe UI", system-ui, sans-serif`;
     const maxNameW = Math.max(
       ...MATERIALS.map((m) => c.measureText(stacked ? m.short : m.chartName).width)
     );
 
-    const chartTop = 44 + subLines.length * 15 + 12;
-    const chartBottom = stacked ? Math.round(h * 0.40) : h - 24;
-    const chartLeft = Math.round(padL + 28 + maxNameW + 12);
+    const chartTop = bannerY + bannerH + 16;
+    const chartBottom = stacked ? Math.round(h * 0.44) : h - 22;
+    const chartLeft = Math.round(padL + 30 + maxNameW + 10);
     const scoreColW = 46;
     const chartRight = (stacked ? w - padR - scoreColW : splitX - 10 - scoreColW);
-    const chartW = Math.max(96, chartRight - chartLeft);
+    const chartW = Math.max(90, chartRight - chartLeft);
 
+    // Gridlines 0..100
     for (let g = 0; g <= 100; g += 25) {
       const gx = chartLeft + (g / 100) * chartW;
       c.beginPath();
@@ -766,51 +813,58 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     const rowCount = MATERIALS.length;
     const availH = (chartBottom - 22) - chartTop;
     const rowGap = availH / rowCount;
-    const barH = Math.min(30, Math.max(18, rowGap * 0.50));
+    const barH = Math.min(30, Math.max(18, rowGap * 0.48));
 
     const rankMap = {};
     res.sorted.forEach((item, idx) => { rankMap[item.mat.id] = idx + 1; });
 
-    res.ranked.forEach((item, i) => {
+    // Draw bars in sorted visual order (#1 at top, #4 at bottom) with smooth vertical glide
+    res.ranked.forEach((item) => {
       const m = item.mat;
       const rank = rankMap[m.id];
-      const cy = chartTop + i * rowGap + rowGap * 0.50;
+      const visualPos = anim.displayRow[m.id] ?? (rank - 1);
+      const cy = chartTop + visualPos * rowGap + rowGap * 0.50;
       const by = cy - barH / 2;
       const isSelected = state.selectedMat === m.id;
       const isTop = res.total > 0 && rank === 1;
-      const rowBoxW = stacked ? (w - padL - padR + 10) : (splitX - padL - 2);
+      const rowBoxW = leftAvailW + 6;
 
-      hitBoxes.push({ id: m.id, x: padL - 5, y: by - 8, w: rowBoxW, h: barH + 16 });
+      hitBoxes.push({ id: m.id, x: padL - 3, y: by - 8, w: rowBoxW, h: barH + 16 });
 
-      if (isSelected) {
-        roundRectPath(c, padL - 5, by - 7, rowBoxW, barH + 14, 10);
-        c.fillStyle = 'rgba(225,241,232,0.72)';
+      // Row card backdrop: distinct highlight for #1 winner and for clicked/selected row
+      if (isTop || isSelected) {
+        roundRectPath(c, padL - 3, by - 8, rowBoxW, barH + 16, 10);
+        c.fillStyle = isTop ? 'rgba(222, 242, 231, 0.85)' : 'rgba(238, 245, 241, 0.72)';
         c.fill();
-        c.strokeStyle = '#9ec6b2';
-        c.lineWidth = 1.2;
+        c.strokeStyle = isSelected ? '#35796e' : '#9ec6b2';
+        c.lineWidth = isSelected ? 1.6 : 1.1;
         c.stroke();
       }
 
-      const badgeX = padL + 11;
+      // Rank circle badge (#1..#4)
+      const badgeX = padL + 12;
       c.beginPath();
-      c.arc(badgeX, cy, 10.5, 0, Math.PI * 2);
-      c.fillStyle = isTop ? '#35796e' : '#e7efe9';
+      c.arc(badgeX, cy, 11.5, 0, Math.PI * 2);
+      c.fillStyle = isTop ? '#2a7265' : (rank === 2 && res.total > 0 ? '#5c8a7e' : '#e6eee8');
       c.fill();
-      c.fillStyle = isTop ? '#ffffff' : '#4a685e';
-      c.font = '750 10.5px "Segoe UI", system-ui, sans-serif';
+      c.fillStyle = (isTop || (rank === 2 && res.total > 0)) ? '#ffffff' : '#536d64';
+      c.font = '760 11px "Segoe UI", system-ui, sans-serif';
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.fillText(res.total > 0 ? `#${rank}` : '–', badgeX, cy + 0.5);
 
-      c.fillStyle = isSelected ? '#1d453b' : '#314740';
-      c.font = `${isSelected || isTop ? 750 : 650} ${nameFontSize}px "Segoe UI", system-ui, sans-serif`;
+      // Material name
+      c.fillStyle = isTop ? '#194a3f' : (isSelected ? '#1f4d43' : '#334a43');
+      c.font = `${isTop || isSelected ? 760 : 640} ${nameFontSize}px "Segoe UI", system-ui, sans-serif`;
       c.textAlign = 'left';
-      c.fillText(stacked ? m.short : m.chartName, padL + 27, cy);
+      c.fillText(stacked ? m.short : m.chartName, padL + 29, cy);
 
+      // Bar background track
       roundRectPath(c, chartLeft, by, chartW, barH, 7);
-      c.fillStyle = '#eff4f0';
+      c.fillStyle = isTop ? '#d9ebe1' : '#eff4f0';
       c.fill();
 
+      // Stacked colored bar
       if (res.total > 0) {
         const displayTotal = anim.displayScores[m.id] ?? item.score;
         const scaleRatio = item.score > 0.001 ? displayTotal / item.score : 0;
@@ -830,18 +884,18 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
         c.restore();
 
         const endX = chartLeft + (displayTotal / 100) * chartW;
-        c.fillStyle = isTop ? '#206356' : '#3c534b';
+        c.fillStyle = isTop ? '#1b5e50' : '#40574f';
         c.font = `760 ${stacked ? 12 : 13}px "Segoe UI", system-ui, sans-serif`;
         c.textAlign = 'left';
         c.fillText(fmt(displayTotal, 1), endX + 7, cy);
       }
     });
 
-    // Inspector panel
+    // Inspector panel (right column on desktop, bottom half on mobile)
     const inspX = stacked ? padL : splitX + 10;
-    const inspY = stacked ? chartBottom + 8 : 16;
+    const inspY = stacked ? chartBottom + 8 : 14;
     const inspW = stacked ? (w - padL - padR) : (w - inspX - padR);
-    const inspH = stacked ? (h - inspY - 14) : (h - 32);
+    const inspH = stacked ? (h - inspY - 14) : (h - 28);
 
     roundRectPath(c, inspX, inspY, inspW, inspH, 14);
     c.fillStyle = '#ffffff';
@@ -859,16 +913,16 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     c.font = '760 10.5px "Segoe UI", system-ui, sans-serif';
     c.textAlign = 'left';
     c.textBaseline = 'top';
-    c.fillText('SIFAT FISIS BAHAN (TETAP)', ix, inspY + 13);
+    c.fillText('SIFAT FISIS BAHAN (TIDAK BERUBAH)', ix, inspY + 13);
 
     c.fillStyle = '#253935';
     c.font = `760 ${stacked ? 15 : 16.5}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText(`${sel.name}${res.total > 0 ? `  (#${selRank})` : ''}`, ix, inspY + 29);
+    c.fillText(`${sel.name}${res.total > 0 ? `  (Peringkat #${selRank})` : ''}`, ix, inspY + 29);
 
     const hasIgnored = res.ignored.length > 0;
     const noteMsg = hasIgnored
-      ? `Praecisio aktif: ${res.ignored.length} besaran fisis sedang diabaikan dari penilaian.`
-      : 'Semua 4 besaran fisis ikut dinilai dalam keputusan saat ini.';
+      ? `Praecisio aktif: ${res.ignored.map((p) => p.short).join(' & ')} tidak dimasukkan dalam penilaian.`
+      : 'Semua 4 faktor fisis ikut dimasukkan dalam penilaian saat ini.';
     c.font = '620 11.5px "Segoe UI", system-ui, sans-serif';
     const noteLines = wrapLines(c, noteMsg, iw - 24);
     const noteLineH = 16;
@@ -876,7 +930,7 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     const noteY = inspY + inspH - noteH - 12;
 
     const rows = [
-      { key: 'strength', label: 'Kekuatan tarik (σ)', raw: `${sel.sigma} MPa`, score: sel.scores.strength, color: '#4d77a2' },
+      { key: 'strength', label: 'Kekuatan bahan (σ)', raw: `${sel.sigma} MPa`, score: sel.scores.strength, color: '#4d77a2' },
       { key: 'light',    label: 'Massa jenis (ρ)', raw: `${sel.rho.toLocaleString('id-ID')} kg/m³`, score: sel.scores.light, color: '#35796e' },
       { key: 'cost',     label: 'Biaya produksi', raw: `${fmt(sel.costMult, 1)}× standar`, score: sel.scores.cost, color: '#ad6f39' },
       { key: 'eco',      label: 'Emisi karbon', raw: `${fmt(sel.co2, 2)} kg CO₂/kg`, score: sel.scores.eco, color: '#4e8a59' }
@@ -891,14 +945,14 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
       const lv = state.levels[r.key];
       const isIgnored = lv === 0;
 
-      const pillText = LEVEL_NAME[lv];
+      const pillText = LEVEL_PILL[lv];
       const pillBg = isIgnored ? '#fbf0e3' : '#ecf6ef';
       const pillBorder = isIgnored ? '#e0bd96' : '#cbe2d3';
       const pillFg = isIgnored ? '#9a5820' : '#256b5d';
-      drawPillRight(c, pillText, ix + iw, y + 8, pillBg, pillBorder, pillFg, 10);
+      drawPillRight(c, pillText, ix + iw, y + 8, pillBg, pillBorder, pillFg, 9.8);
 
       c.fillStyle = isIgnored ? '#8f9d96' : '#2e453e';
-      c.font = '700 12.5px "Segoe UI", system-ui, sans-serif';
+      c.font = '700 12.2px "Segoe UI", system-ui, sans-serif';
       c.textAlign = 'left';
       c.textBaseline = 'middle';
       c.fillText(r.label, ix, y + 8);
@@ -933,7 +987,7 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
 
       c.textAlign = 'right';
       c.fillStyle = isIgnored ? '#a69686' : '#6c8076';
-      c.fillText(`Nilai ${r.score}/100`, ix + iw, valY);
+      c.fillText(`Skor sifat ${r.score}/100`, ix + iw, valY);
     });
 
     roundRectPath(c, ix, noteY, iw, noteH, 10);
@@ -1214,14 +1268,14 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     if (m1) {
       const res = calcMode1();
       $('missionBadge').textContent = 'Tugas · Mode 1';
-      $('missionText').innerHTML = 'Pilih <strong>1 bahan terbaik</strong> dari 4 bahan nyata berikut. <strong>Sifat fisis keempat bahan tetap sama</strong>—coba ganti peran atau atur prioritas besaran di panel kanan, lalu amati bahan mana yang menjadi #1.';
+      $('missionText').innerHTML = 'Pilih <strong>1 bahan terbaik</strong> dari 4 bahan nyata berikut. <strong>Sifat fisis keempat bahan tetap sama</strong>—ubah peran atau kriteria penilaian di kanan, lalu amati urutan <strong>peringkat #1 hingga #4</strong> yang langsung bergeser di grafik.';
 
-      $('stageTitle').innerHTML = '<span class="tiny-symbol">◉</span> Peringkat 4 bahan berdasarkan prioritas pengukur';
-      $('diagramHelp').textContent = '👆 Klik salah satu bahan pada grafik atau tabel untuk melihat 4 sifat fisis lengkapnya';
+      $('stageTitle').innerHTML = '<span class="tiny-symbol">◉</span> Peringkat 4 bahan (tertinggi di atas)';
+      $('diagramHelp').textContent = '👆 Bahan peringkat #1 otomatis naik ke baris paling atas · Klik bahan mana pun untuk melihat 4 sifat fisis lengkapnya';
       $('legendBox').innerHTML = CRITERIA.map((cr) =>
-        `<span><i style="background:${cr.color}"></i>${cr.short}: <strong>${LEVEL_NAME[state.levels[cr.key]]}</strong></span>`
+        `<span><i style="background:${cr.color}"></i>${cr.short}: <strong>${LEVEL_TEXT[state.levels[cr.key]]}</strong></span>`
       ).join('');
-      $('stageCaption').innerHTML = 'Sifat fisis keempat bahan <strong>tidak berubah</strong>. Saat satu besaran dipilih <strong>Abaikan</strong> (<em>praecisio</em>), besaran tersebut tidak ikut dihitung dalam menentukan bahan terbaik.';
+      $('stageCaption').innerHTML = 'Data fisis keempat bahan <strong>tidak pernah berubah</strong>. Saat sebuah faktor dipilih <strong>Tidak dinilai</strong> (<em>praecisio</em>), faktor tersebut tidak dihitung dalam penentuan peringkat—bukan berarti sifat itu hilang di dunia nyata.';
 
       document.querySelectorAll('[data-preset]').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.preset === state.preset);
@@ -1232,23 +1286,23 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
 
       const top = res.sorted[0];
       const second = res.sorted[1];
-      $('stat1Label').textContent = 'Bahan terbaik (#1)';
+      $('stat1Label').textContent = 'Peringkat #1 (terpilih)';
       $('stat1Val').textContent = res.total > 0 ? top.mat.name : 'Tidak ada';
       $('stat1Foot').textContent = res.total > 0
-        ? `Unggul +${fmt(top.score - second.score, 1)} poin dari ${second.mat.short}`
-        : 'Pilih minimal satu besaran selain Abaikan';
+        ? `Unggul +${fmt(top.score - second.score, 1)} poin dari #2 (${second.mat.short})`
+        : 'Pilih minimal satu faktor selain Tidak dinilai';
 
-      $('stat2Label').textContent = 'Skor tertinggi';
+      $('stat2Label').textContent = 'Skor peringkat #1';
       $('stat2Val').innerHTML = res.total > 0 ? `${fmt(top.score, 1)} <small>/ 100</small>` : '—';
       $('stat2Foot').textContent = state.preset
         ? `Peran aktif: ${LENS_PRESETS[state.preset].name}`
-        : 'Prioritas kustom pengukur';
+        : 'Kriteria kustom pengukur';
 
-      $('stat3Label').textContent = 'Besaran diabaikan';
+      $('stat3Label').textContent = 'Faktor tidak dinilai';
       $('stat3Val').textContent = `${res.ignored.length} dari 4`;
       $('stat3Foot').textContent = res.ignored.length > 0
-        ? `Tidak dihitung: ${res.ignored.map((p) => p.short).join(', ')}`
-        : 'Seluruh 4 besaran ikut dinilai';
+        ? `Tidak masuk hitungan: ${res.ignored.map((p) => p.short).join(', ')}`
+        : 'Seluruh 4 faktor ikut dinilai';
 
       $('stat4Label').textContent = 'Data fisis keempat bahan';
       $('stat4Val').textContent = 'Tetap sama';
@@ -1257,14 +1311,14 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
       $('leftInfoTitle').textContent = 'Petunjuk singkat · Mode 1';
       $('leftChips').innerHTML = '<span class="chip">Praecisio = Memangkas</span><span class="chip warn">Sifat bahan tetap</span>';
       $('instructionsList').innerHTML = `
-        <li>Klik bergantian 4 tombol peran di panel kanan (<strong>Perencana Seimbang</strong>, <strong>Insinyur Pesawat</strong>, <strong>Kontraktor Hemat</strong>, <strong>Penjaga Lingkungan</strong>) dan lihat perubahan peringkat #1.</li>
+        <li>Klik bergantian 4 tombol peran di panel kanan (<strong>Perencana Seimbang</strong>, <strong>Insinyur Pesawat</strong>, <strong>Kontraktor Hemat</strong>, <strong>Penjaga Lingkungan</strong>) dan amati bahan mana yang naik ke <strong>peringkat #1 (paling atas)</strong>.</li>
         <li>Cek tabel data fisis di kanan: pastikan nilai σ, ρ, biaya, dan emisi <strong>tidak pernah berubah</strong>.</li>
-        <li>Klik tombol <strong>Abaikan</strong> pada satu atau dua besaran, lalu lihat tanda <strong>DIABAIKAN</strong> pada panel sifat fisis bahan.</li>
+        <li>Ubah salah satu faktor menjadi <strong>Tidak dinilai</strong>—artinya faktor itu tidak ikut kamu hitung—lalu lihat penanda <strong>TIDAK DINILAI</strong> di kotak sifat fisis bahan.</li>
       `;
-      $('keyNoteText').innerHTML = 'Dalam bahasa Latin, <em>precision</em> berakar dari <em>praecisio</em> (“memotong/memangkas”). Sebelum mengukur, kita sudah memilih besaran apa yang disorot dan apa yang diabaikan.';
+      $('keyNoteText').innerHTML = 'Dalam bahasa Latin, <em>precision</em> berakar dari <em>praecisio</em> (“memotong/memangkas”). Sebelum mengukur, kita sudah menentukan faktor apa yang ikut dinilai dan apa yang tidak dinilai.';
 
       $('rightInfoTitle').textContent = 'Data besaran fisis keempat bahan (tetap)';
-      $('rightInfoIntro').textContent = 'Klik baris bahan untuk memeriksanya di diagram. Kolom yang dicoret menandakan besaran tersebut sedang diabaikan.';
+      $('rightInfoIntro').textContent = 'Klik baris bahan untuk memeriksanya. Kolom yang dicoret berarti faktor tersebut sedang tidak dimasukkan dalam perhitungan peringkat.';
       const lv = state.levels;
       $('rightExtraContent').innerHTML = `
         <table class="data-table">
@@ -1393,22 +1447,37 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     paint();
   }
 
+  function easeMode1Bars() {
+    const res = calcMode1();
+    const targetRow = {};
+    res.sorted.forEach((item, idx) => { targetRow[item.mat.id] = idx; });
+    let moving = false;
+    res.ranked.forEach((item) => {
+      const id = item.mat.id;
+      const curS = anim.displayScores[id] ?? item.score;
+      const diffS = item.score - curS;
+      if (Math.abs(diffS) > 0.08) {
+        anim.displayScores[id] = curS + diffS * 0.22;
+        moving = true;
+      } else {
+        anim.displayScores[id] = item.score;
+      }
+      const curR = anim.displayRow[id] ?? targetRow[id];
+      const diffR = targetRow[id] - curR;
+      if (Math.abs(diffR) > 0.01) {
+        anim.displayRow[id] = curR + diffR * 0.22;
+        moving = true;
+      } else {
+        anim.displayRow[id] = targetRow[id];
+      }
+    });
+    return moving;
+  }
+
   function stepAnimation(ts) {
     if (!anim.playing) {
       if (state.mode === 1) {
-        const res = calcMode1();
-        let moving = false;
-        res.ranked.forEach((item) => {
-          const id = item.mat.id;
-          const cur = anim.displayScores[id] ?? item.score;
-          const diff = item.score - cur;
-          if (Math.abs(diff) > 0.08) {
-            anim.displayScores[id] = cur + diff * 0.22;
-            moving = true;
-          } else {
-            anim.displayScores[id] = item.score;
-          }
-        });
+        const moving = easeMode1Bars();
         paint();
         if (moving) requestAnimationFrame(stepAnimation);
       }
@@ -1421,7 +1490,7 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
     if (state.mode === 1) {
       anim.phase += dt;
       const keys = ['balanced', 'aero', 'cheap', 'eco'];
-      const idx = Math.floor(anim.phase / 2.6) % keys.length;
+      const idx = Math.floor(anim.phase / 2.8) % keys.length;
       const nextKey = keys[idx];
       if (state.preset !== nextKey) {
         state.preset = nextKey;
@@ -1430,11 +1499,7 @@ canvas.mode2-canvas{aspect-ratio:1.68;min-height:400px;cursor:default}
         state.selectedMat = res.sorted[0].mat.id;
         syncUI();
       }
-      const res = calcMode1();
-      res.ranked.forEach((item) => {
-        const cur = anim.displayScores[item.mat.id] ?? item.score;
-        anim.displayScores[item.mat.id] = cur + (item.score - cur) * 0.16;
-      });
+      easeMode1Bars();
       paint();
     } else {
       state.cycle += dt * 6.0;
