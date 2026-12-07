@@ -5,41 +5,35 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f8f3">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%2326776a'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='20' font-weight='800' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="Laboratorium virtual Fisika SMA Kelas X — Lensa Praecisio dan Perangkap Angka: uji bagaimana perubahan bobot nilai dan pemangkasan besaran (0%) mengubah peringkat bahan pada data fisis yang tetap objektif, serta amati distorsi Hukum Goodhart.">
+  <meta name="description" content="Ilustrasi interaktif Lensa Praecisio dan Perangkap Angka: lihat bagaimana memilih apa yang dinilai dan mengabaikan sifat lainnya (0%) langsung mengubah kesimpulan, meski sifat nyata bahan tidak berubah.">
   <title>Lensa Praecisio &amp; Perangkap Angka • Pengukuran dan Besaran | BengkelMaFiA</title>
   <style>
 :root {
   color-scheme: light;
-  --bg: #f6f8f3;
-  --bg-subtle: #edf3ee;
+  --bg: #f7f8f3;
+  --bg-soft: #eef3ee;
   --panel: #ffffff;
-  --panel-alt: #f9fbf9;
-  --line: #d7e2da;
-  --line-strong: #b9ccc0;
+  --panel-soft: #f9fbf9;
+  --line: #dbe5dd;
+  --line-strong: #bfd0c5;
   --fg: #1f332f;
-  --fg-soft: #3a514b;
-  --muted: #5c7068;
+  --fg-soft: #3c534d;
+  --muted: #60746c;
   --aqua: #26776a;
-  --aqua-deep: #1b5c52;
-  --aqua-soft: #e6f3ee;
-  --strength: #2f6699;
-  --strength-soft: #eaf2fa;
+  --aqua-deep: #1a5a50;
+  --aqua-soft: #e7f4ee;
+  --strength: #356a9c;
   --light: #267a6e;
-  --light-soft: #e6f4f1;
   --cost: #b66c24;
-  --cost-soft: #fdf2e6;
-  --eco: #35804c;
-  --eco-soft: #eaf5ed;
+  --eco: #39824f;
   --trim: #b42b23;
-  --trim-deep: #8d1f19;
-  --trim-soft: #fdf1ef;
-  --trim-line: #e7b5b0;
+  --trim-deep: #851e18;
+  --trim-soft: #fdf2f0;
+  --trim-line: #e7bab5;
   --radius-lg: 16px;
   --radius-md: 11px;
-  --radius-sm: 8px;
-  --shadow: 0 2px 10px rgba(27, 54, 44, .035), 0 12px 32px rgba(27, 54, 44, .045);
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, monospace;
+  --shadow: 0 2px 10px rgba(27, 54, 44, .03), 0 12px 32px rgba(27, 54, 44, .045);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -48,40 +42,33 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--fg);
-  font-family: var(--font-sans);
-  font-size: 14.5px;
+  font-family: var(--font);
+  font-size: 15px;
   line-height: 1.55;
   background:
-    radial-gradient(ellipse 62% 34% at 96% 0%, rgba(188, 217, 196, .34), transparent 86%),
-    radial-gradient(ellipse 40% 30% at 3% 100%, rgba(232, 220, 195, .24), transparent 88%),
+    radial-gradient(ellipse 60% 34% at 96% 0%, rgba(190, 218, 198, .32), transparent 86%),
+    radial-gradient(ellipse 38% 30% at 3% 100%, rgba(232, 220, 195, .22), transparent 88%),
     var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
-button, input, select { font: inherit; }
+button, input { font: inherit; }
 button { cursor: pointer; }
-button:focus-visible,
-input:focus-visible,
-canvas:focus-visible,
-summary:focus-visible,
-a:focus-visible,
-[tabindex]:focus-visible {
+button:focus-visible, input:focus-visible, canvas:focus-visible, summary:focus-visible, a:focus-visible {
   outline: 2.5px solid var(--aqua);
   outline-offset: 2.5px;
 }
-
 .hidden { display: none !important; }
 
 .shell {
-  max-width: 1400px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 12px clamp(14px, 2.4vw, 28px) 34px;
+  padding: 14px clamp(14px, 2.8vw, 32px) 34px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
-/* Top navigation */
 .topbar {
   display: flex;
   align-items: center;
@@ -111,7 +98,6 @@ a:focus-visible,
   color: #fff;
   font-size: 17px;
   font-weight: 850;
-  box-shadow: 0 4px 12px rgba(42, 99, 82, .18);
 }
 .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .back-link {
@@ -124,12 +110,11 @@ a:focus-visible,
   border: 1px solid #cde2d4;
   padding: 6px 12px;
   border-radius: 9px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   min-height: 36px;
-  transition: background .16s, border-color .16s;
 }
-.back-link:hover { background: #dff0e5; border-color: #9ec8b2; }
+.back-link:hover { background: #dff0e5; }
 .topic {
   font-size: 11.5px;
   color: #4b6c61;
@@ -141,50 +126,38 @@ a:focus-visible,
   letter-spacing: .03em;
 }
 
-/* Compact Scientific Header */
 .app-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 18px;
+  gap: 12px 20px;
   flex-wrap: wrap;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 11px 16px;
+  padding: 14px 18px;
   box-shadow: var(--shadow);
 }
-.header-copy { min-width: 0; flex: 1 1 460px; }
-.eyebrow {
-  color: var(--aqua);
-  font-size: 11px;
-  letter-spacing: .11em;
-  font-weight: 760;
-  text-transform: uppercase;
-  margin-bottom: 3px;
-}
+.header-copy { min-width: 0; flex: 1 1 420px; }
 h1 {
   margin: 0;
-  font-size: clamp(1.25rem, 2.2vw, 1.62rem);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
   font-weight: 780;
   letter-spacing: -.03em;
   line-height: 1.2;
-  color: var(--fg);
 }
 h1 span { color: var(--aqua); }
 .lead {
   margin: 4px 0 0;
-  font-size: 0.87rem;
+  font-size: 0.92rem;
   color: var(--muted);
-  max-width: 760px;
-  line-height: 1.5;
+  max-width: 680px;
 }
-
 .mode-bar {
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  background: var(--bg-subtle);
+  background: var(--bg-soft);
   border: 1px solid var(--line);
   border-radius: 11px;
   flex-shrink: 0;
@@ -196,9 +169,8 @@ h1 span { color: var(--aqua); }
   border: 1px solid transparent;
   background: transparent;
   color: #45655b;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
-  transition: background .16s, color .16s, border-color .16s;
 }
 .mode-btn:hover { background: #e1eee5; color: #1d4d42; }
 .mode-btn[aria-selected="true"] {
@@ -208,87 +180,63 @@ h1 span { color: var(--aqua); }
   box-shadow: 0 1px 6px rgba(27, 64, 52, .08);
 }
 
-/* Guided Worldview Lens Strip (Mode 1) */
-.lens-strip {
+.role-strip {
   display: flex;
   align-items: center;
   gap: 10px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 8px 12px;
+  padding: 10px 14px;
   box-shadow: var(--shadow);
   flex-wrap: wrap;
 }
-.lens-strip-label {
-  font-size: 11px;
-  font-weight: 780;
-  text-transform: uppercase;
-  letter-spacing: .07em;
+.role-label {
+  font-size: 12px;
+  font-weight: 760;
   color: var(--muted);
   white-space: nowrap;
-  padding-right: 4px;
 }
-.lens-buttons {
+.role-buttons {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 7px;
-  flex: 1 1 640px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1 1 560px;
 }
-.lens-btn {
+.role-btn {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
   gap: 2px;
-  padding: 7px 10px;
+  padding: 8px 11px;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: var(--panel-alt);
+  background: var(--panel-soft);
   color: var(--fg);
-  transition: background .15s, border-color .15s, box-shadow .15s;
+  transition: background .15s, border-color .15s;
 }
-.lens-btn:hover { background: #edf6f1; border-color: #9dc5b3; }
-.lens-btn[aria-pressed="true"] {
+.role-btn:hover { background: #edf6f1; border-color: #9dc5b3; }
+.role-btn[aria-pressed="true"] {
   background: var(--aqua-soft);
   border-color: var(--aqua);
-  box-shadow: 0 0 0 1px rgba(38, 119, 106, .16);
+  box-shadow: 0 0 0 1px rgba(38, 119, 106, .15);
 }
-.lens-btn-title {
-  font-size: 12.5px;
-  font-weight: 740;
-  line-height: 1.25;
-  color: var(--fg);
-}
-.lens-btn[aria-pressed="true"] .lens-btn-title { color: var(--aqua-deep); }
-.lens-btn-sub {
-  font-size: 11px;
-  line-height: 1.3;
-  color: var(--muted);
-}
-.lens-btn[aria-pressed="true"] .lens-btn-sub { color: #2b6257; }
-.custom-lens-pill {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #fef6e7;
-  border: 1px solid #e7cca0;
-  color: #8f5416;
-  white-space: nowrap;
-}
+.role-btn-title { font-size: 13px; font-weight: 750; color: var(--fg); }
+.role-btn[aria-pressed="true"] .role-btn-title { color: var(--aqua-deep); }
+.role-btn-sub { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+.role-btn[aria-pressed="true"] .role-btn-sub { color: #2b6257; }
 
-/* Main Workspace Grid */
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.46fr) minmax(350px, 1fr);
+  grid-template-columns: minmax(0, 1.38fr) minmax(340px, 1fr);
   gap: 16px;
   align-items: start;
 }
 .left-col, .right-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
 }
 .panel {
@@ -299,83 +247,32 @@ h1 span { color: var(--aqua); }
   overflow: hidden;
 }
 
-/* Causal Banner */
-.causal-banner {
+.stage-head {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 11px 16px;
-  background: #f3f9f6;
-  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #ebf1ec;
   flex-wrap: wrap;
 }
-.causal-banner.has-trimmed { background: #fcf6f3; border-bottom-color: #ebd4ce; }
-.causal-banner.all-trimmed { background: var(--trim-soft); border-bottom-color: var(--trim-line); }
-.regime-badge {
+.winner-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
+  gap: 7px;
+  padding: 5px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 780;
-  white-space: nowrap;
   background: var(--aqua);
   color: #ffffff;
   font-variant-numeric: tabular-nums;
 }
-.regime-badge.is-warn { background: var(--trim); }
-.causal-text {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--fg-soft);
-  flex: 1 1 280px;
-}
-
-/* Main Canvas Stage */
-.canvas-wrap {
-  position: relative;
-  margin: 12px 12px 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fbfcf9;
-}
-canvas {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.30;
-  min-height: 495px;
-  display: block;
-}
-canvas.mode2-canvas {
-  aspect-ratio: 1.56;
-  min-height: 390px;
-}
-
-/* Playback & Material Selector Toolbar */
-.stage-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  padding: 10px 14px;
-  flex-wrap: wrap;
-  border-top: 1px solid #ebf1ec;
-  margin-top: 10px;
-  background: #fafcfa;
-}
-.toolbar-group {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
+.winner-pill.is-warn { background: var(--trim); }
+.stage-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 5px;
   min-height: 34px;
   padding: 5px 11px;
@@ -385,152 +282,86 @@ canvas.mode2-canvas {
   color: var(--fg-soft);
   font-size: 12.5px;
   font-weight: 700;
-  transition: background .15s, border-color .15s, color .15s;
 }
 .btn:hover { background: #edf6f0; border-color: var(--aqua); color: var(--aqua-deep); }
-.btn-primary {
-  background: var(--aqua);
-  border-color: var(--aqua);
-  color: #ffffff;
-}
+.btn-primary { background: var(--aqua); border-color: var(--aqua); color: #ffffff; }
 .btn-primary:hover { background: var(--aqua-deep); border-color: var(--aqua-deep); color: #ffffff; }
-.btn[aria-pressed="true"].btn-primary { background: #1e4f46; border-color: #1e4f46; }
 
-.mat-pick-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px 10px;
-  border-top: 1px solid #eef3ef;
-  flex-wrap: wrap;
-  background: #ffffff;
-}
-.mat-pick-label {
-  font-size: 11.5px;
-  font-weight: 740;
-  color: var(--muted);
-  margin-right: 2px;
-}
-.mat-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 31px;
-  padding: 4px 10px;
-  border-radius: 999px;
+.canvas-wrap {
+  margin: 12px 12px 0;
   border: 1px solid var(--line);
-  background: var(--panel-alt);
-  color: var(--fg-soft);
-  font-size: 12px;
-  font-weight: 680;
-  transition: background .15s, border-color .15s, color .15s;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fbfcf9;
 }
-.mat-chip:hover { border-color: var(--aqua); background: #eef7f3; }
-.mat-chip[aria-pressed="true"] {
-  background: var(--aqua-soft);
-  border-color: var(--aqua);
-  color: var(--aqua-deep);
-  font-weight: 760;
+canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.32;
+  min-height: 460px;
+  display: block;
 }
-.mat-chip .rank-mini {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+canvas.mode2-canvas { aspect-ratio: 1.56; min-height: 390px; }
+
+.takeaway-box {
+  margin: 12px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid #cfe3d7;
+  background: #eef7f2;
+  color: #1f4c41;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.takeaway-box.is-trimmed {
+  background: var(--trim-soft);
+  border-color: var(--trim-line);
+  color: #6d1f19;
+}
+.takeaway-label {
+  display: inline-block;
+  font-size: 11px;
   font-weight: 800;
-  padding: 1px 5px;
-  border-radius: 999px;
-  background: #e4ede8;
-  color: #3a564e;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+  color: var(--aqua-deep);
 }
-.mat-chip.is-winner .rank-mini { background: var(--aqua); color: #fff; }
+.takeaway-box.is-trimmed .takeaway-label { color: var(--trim); }
 
 .legend {
   display: flex;
-  gap: 6px 16px;
+  gap: 8px 16px;
   flex-wrap: wrap;
-  padding: 9px 14px 12px;
-  border-top: 1px solid #eef3ef;
-  font-size: 12px;
-  color: #4c645b;
-  background: #fcfdfb;
+  padding: 0 16px 13px;
+  font-size: 12.5px;
+  color: #4f665d;
 }
-.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { display: inline-block; width: 13px; height: 4px; border-radius: 4px; }
 .legend .dashed { border-top: 2px dashed #b84c3d; height: 0; }
 .legend .box-swatch { width: 12px; height: 10px; border-radius: 3px; border: 1px solid rgba(184,76,61,.45); }
-.legend .trimmed-leg { color: var(--trim); text-decoration: line-through; opacity: .82; }
 
-/* Synchronized Fixed-Reality Ashby Plots */
-.plots-panel { padding: 14px 16px 15px; }
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-  flex-wrap: wrap;
-}
-.section-head h2 {
-  margin: 0;
-  font-size: 0.94rem;
-  font-weight: 760;
+.panel-pad { padding: 14px 16px 15px; }
+.card-title {
+  margin: 0 0 3px;
+  font-size: 0.98rem;
+  font-weight: 780;
   color: var(--fg);
-  letter-spacing: -.01em;
 }
-.section-sub {
-  font-size: 11.5px;
+.card-sub {
+  margin: 0 0 11px;
+  font-size: 12.5px;
   color: var(--muted);
 }
-.plots-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.plot-card {
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: #fbfcf9;
-  padding: 8px 9px 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.plot-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
-  font-weight: 740;
-  color: var(--fg-soft);
-}
-.plot-card-tag {
-  font-size: 10px;
-  font-weight: 720;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: #eaf3ee;
-  color: #296558;
-}
-.plot-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.plot-point { cursor: pointer; }
 
-/* Right Column — Panel 1: 4 Sliders (Lensa Nilai) */
-.panel-pad { padding: 12px 14px 13px; }
-.slider-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.slider-list { display: flex; flex-direction: column; gap: 9px; }
 .slider-item {
-  padding: 7px 10px;
-  border-radius: 9px;
+  padding: 8px 11px;
+  border-radius: 10px;
   border: 1px solid #e2ebe5;
   background: #fafcfa;
-  transition: border-color .16s, background .16s;
+  transition: background .15s, border-color .15s;
 }
 .slider-item.is-trimmed {
   background: var(--trim-soft);
@@ -543,53 +374,24 @@ canvas.mode2-canvas {
   gap: 8px;
   margin-bottom: 6px;
 }
-.slider-label-group {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-}
-.crit-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  flex-shrink: 0;
-}
-.slider-label {
-  font-size: 13px;
-  font-weight: 740;
-  color: var(--fg);
-  cursor: pointer;
-}
-.slider-sym {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 600;
-}
-.slider-val-badge {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+.slider-label-wrap { display: flex; align-items: center; gap: 7px; }
+.dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.slider-label { font-size: 13.5px; font-weight: 740; color: var(--fg); cursor: pointer; }
+.slider-badge {
+  font-size: 12px;
   font-weight: 760;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
-  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   background: #edf4f0;
   color: var(--aqua-deep);
-  border: 1px solid #cfe0d6;
 }
-.slider-item.is-trimmed .slider-val-badge {
+.slider-item.is-trimmed .slider-badge {
   background: var(--trim);
   color: #ffffff;
-  border-color: var(--trim);
   letter-spacing: .03em;
 }
-.slider-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+.slider-row { display: flex; align-items: center; gap: 8px; }
 .weight-range {
   -webkit-appearance: none;
   appearance: none;
@@ -603,157 +405,54 @@ canvas.mode2-canvas {
 .weight-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
   border-radius: 50%;
   background: #ffffff;
   border: 2.5px solid var(--thumb-color, var(--aqua));
   box-shadow: 0 1px 4px rgba(15, 35, 28, .22);
   cursor: grab;
-  transition: transform .12s;
 }
-.weight-range:active::-webkit-slider-thumb { transform: scale(1.12); cursor: grabbing; }
 .weight-range::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
   border-radius: 50%;
   background: #ffffff;
   border: 2.5px solid var(--thumb-color, var(--aqua));
   box-shadow: 0 1px 4px rgba(15, 35, 28, .22);
   cursor: grab;
 }
-.quick-trim-btn {
+.trim-toggle {
   flex-shrink: 0;
   min-width: 56px;
-  min-height: 26px;
-  padding: 2px 7px;
-  border-radius: 6px;
+  min-height: 27px;
+  padding: 2px 8px;
+  border-radius: 7px;
   border: 1px solid #d4dfd8;
   background: #ffffff;
   color: #546b62;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 720;
-  transition: background .14s, color .14s, border-color .14s;
 }
-.quick-trim-btn:hover { border-color: var(--trim); color: var(--trim); background: #fff7f6; }
-.slider-item.is-trimmed .quick-trim-btn {
-  border-color: #c8ddd1;
-  color: var(--aqua-deep);
-  background: #ffffff;
-}
-.slider-item.is-trimmed .quick-trim-btn:hover { background: var(--aqua-soft); border-color: var(--aqua); }
-
-/* Normalized Weight Bar */
-.weight-dist-box {
-  margin-top: 9px;
-  padding-top: 8px;
-  border-top: 1px solid #e7efe9;
-}
-.weight-dist-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-bottom: 5px;
-}
-.weight-dist-head strong { color: var(--fg); font-family: var(--font-mono); }
-.weight-dist-bar {
-  display: flex;
-  height: 10px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: #e7eeea;
-  border: 1px solid #d4e0d8;
-}
-.weight-dist-seg { height: 100%; transition: width .16s ease; }
-.weight-dist-note {
-  margin-top: 5px;
-  font-size: 11.5px;
-  color: var(--muted);
-}
-.weight-dist-note.has-trim { color: var(--trim-deep); font-weight: 650; }
-
-/* Right Column — Panel 2: Kotak Inspeksi Bahan */
-.inspect-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid #e6eee8;
-}
-.inspect-id {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-.specimen-thumb {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: #f5f9f6;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-}
-.inspect-name {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 780;
-  color: var(--fg);
-  line-height: 1.2;
-}
-.inspect-grade {
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-top: 2px;
-}
-.inspect-score-box {
-  text-align: right;
-  flex-shrink: 0;
-}
-.inspect-rank-pill {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #e6eee9;
-  color: #36544b;
-}
-.inspect-rank-pill.is-top { background: var(--aqua); color: #ffffff; }
-.inspect-score-num {
-  font-family: var(--font-mono);
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--fg);
-  margin-top: 2px;
-  font-variant-numeric: tabular-nums;
-}
-.inspect-score-num small { font-size: 11px; font-weight: 600; color: var(--muted); }
+.trim-toggle:hover { border-color: var(--trim); color: var(--trim); background: #fff7f6; }
+.slider-item.is-trimmed .trim-toggle { border-color: #c8ddd1; color: var(--aqua-deep); }
+.slider-item.is-trimmed .trim-toggle:hover { background: var(--aqua-soft); border-color: var(--aqua); }
 
 .inspect-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 5px;
-  margin-bottom: 11px;
+  margin-bottom: 10px;
 }
 .inspect-tab {
-  min-height: 30px;
+  min-height: 31px;
   padding: 4px 5px;
-  border-radius: 7px;
+  border-radius: 8px;
   border: 1px solid var(--line);
-  background: var(--panel-alt);
+  background: var(--panel-soft);
   color: var(--fg-soft);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  text-align: center;
-  transition: background .14s, border-color .14s, color .14s;
 }
 .inspect-tab:hover { background: #edf6f1; border-color: #9dc5b3; }
 .inspect-tab[aria-selected="true"] {
@@ -761,22 +460,52 @@ canvas.mode2-canvas {
   border-color: var(--aqua);
   color: #ffffff;
 }
-
-.prop-list {
+.inspect-head {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 9px;
+  margin-bottom: 9px;
+  border-bottom: 1px solid #e8efe9;
 }
-.prop-card {
-  position: relative;
-  padding: 7px 10px;
-  border-radius: 9px;
-  border: 1px solid #e1ebe4;
+.inspect-id { display: flex; align-items: center; gap: 10px; }
+.specimen-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #f5f9f6;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.inspect-name { margin: 0; font-size: 1rem; font-weight: 780; color: var(--fg); line-height: 1.2; }
+.inspect-fixed-tag { font-size: 11.5px; color: var(--muted); }
+.inspect-rank {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e6eee9;
+  color: #36544b;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.inspect-rank.is-top { background: var(--aqua); color: #ffffff; }
+
+.prop-list { display: flex; flex-direction: column; gap: 7px; }
+.prop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid #e2ebe5;
   background: #fbfdfb;
-  overflow: hidden;
-  transition: background .18s, border-color .18s;
 }
-.prop-card.is-trimmed {
+.prop-row.is-trimmed {
   background:
     repeating-linear-gradient(
       -45deg,
@@ -786,101 +515,104 @@ canvas.mode2-canvas {
       rgba(255, 255, 255, 0) 14px
     ),
     #fdf6f5;
-  border-color: #e4b6b1;
+  border-color: var(--trim-line);
 }
-.prop-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
+.prop-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .prop-name {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--fg-soft);
+  color: var(--muted);
 }
-.prop-value-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 3px;
-}
-.prop-value {
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 800;
+.prop-val {
+  font-size: 14px;
+  font-weight: 760;
   color: var(--fg);
   font-variant-numeric: tabular-nums;
 }
-.prop-card.is-trimmed .prop-value { color: #522d2a; }
-.prop-contrib {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--aqua-deep);
-  font-variant-numeric: tabular-nums;
+.prop-val span {
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-left: 4px;
 }
-.prop-card.is-trimmed .prop-contrib { color: var(--trim); }
-
-.prop-meter {
-  margin-top: 6px;
-  height: 5px;
-  border-radius: 999px;
-  background: #e6eee9;
-  overflow: hidden;
-}
-.prop-meter-fill {
-  height: 100%;
-  border-radius: 999px;
-  transition: width .2s ease;
-}
-.prop-card.is-trimmed .prop-meter-fill { opacity: .28; }
+.prop-row.is-trimmed .prop-val { color: #5b2723; }
+.prop-row.is-trimmed .prop-val span { color: #8c4b45; }
 
 .stamp-trimmed {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
+  flex-shrink: 0;
+  padding: 3px 8px;
   border: 1.8px solid var(--trim);
   border-radius: 5px;
   background: #ffffff;
   color: var(--trim);
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 850;
-  letter-spacing: .09em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   transform: rotate(-2.5deg);
-  box-shadow: 0 1px 3px rgba(180, 43, 35, .14);
 }
-.stamp-active {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+.status-counted {
+  flex-shrink: 0;
+  font-size: 11px;
   font-weight: 700;
-  color: var(--muted);
+  color: #2f7567;
+  background: #ebf5f0;
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
-.reality-callout {
+.reality-note {
   margin-top: 10px;
   padding: 9px 11px;
   border-radius: 9px;
   border: 1px solid #d5e6dc;
-  background: #f1f8f4;
+  background: #f2f8f4;
   color: #2b594d;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.5;
 }
-.reality-callout.is-trimmed {
-  background: #fdf2f0;
-  border-color: #e6bab5;
+.reality-note.is-trimmed {
+  background: var(--trim-soft);
+  border-color: var(--trim-line);
   color: #7c241e;
 }
 
-/* Mode 2 Controls (Preserved cleanly) */
+details.simple-note {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+details.simple-note summary {
+  padding: 11px 16px;
+  font-size: 13.5px;
+  font-weight: 720;
+  color: var(--fg-soft);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #fafcfa;
+}
+details.simple-note summary::-webkit-details-marker { display: none; }
+details.simple-note summary::after { content: "Baca ▾"; font-size: 12px; color: var(--aqua); }
+details.simple-note[open] summary { border-bottom: 1px solid var(--line); }
+details.simple-note[open] summary::after { content: "Tutup ▴"; }
+.simple-note-body {
+  padding: 13px 16px;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.simple-note-body p { margin: 0; }
+.simple-note-body p + p { margin-top: 8px; }
+
 .control-group { display: flex; flex-direction: column; gap: 13px; }
 .divider { border: 0; border-top: 1px solid #e4ebe5; margin: 0; }
 .preset-label {
@@ -902,7 +634,6 @@ canvas.mode2-canvas {
   border: 1px solid #d6e5da;
   padding: 8px 10px;
   border-radius: 10px;
-  transition: background .16s, border-color .16s, color .16s;
   text-align: center;
 }
 .pill:hover { border-color: #8cb9a3; background: #ecf5ee; }
@@ -942,12 +673,7 @@ canvas.mode2-canvas {
 .switch input:checked + span:after { transform: translateX(20px); }
 .switch input:focus-visible + span { outline: 2.5px solid var(--aqua); outline-offset: 3px; }
 
-/* Mode 2 Lower Info Panels */
-.lower-mode2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
+.lower-mode2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .info-box { padding: 18px 20px; }
 .h2 { margin: 0 0 8px; font-size: 16px; font-weight: 760; color: var(--fg); }
 .steps-list { margin: 0; padding-left: 18px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.7; }
@@ -966,121 +692,14 @@ canvas.mode2-canvas {
   line-height: 1.6;
   color: #365c4e;
 }
+.data-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 7px 8px; border-bottom: 1px solid #e4ece6; text-align: left; }
+.data-table th { color: #4d685e; font-weight: 740; background: #f5f9f6; font-size: 12px; }
 
-/* Expandable Scientific Accordions (scientific-engineering-sim standard) */
-.accordion-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-details.ref-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-details.ref-card summary {
-  padding: 13px 18px;
-  font-size: 0.92rem;
-  font-weight: 740;
-  color: var(--fg);
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: #fafcfa;
-}
-details.ref-card summary::-webkit-details-marker { display: none; }
-details.ref-card summary::after {
-  content: "Buka ▾";
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--aqua);
-  white-space: nowrap;
-}
-details.ref-card[open] summary { border-bottom: 1px solid var(--line); }
-details.ref-card[open] summary::after { content: "Tutup ▴"; }
-.ref-body {
-  padding: 16px 18px;
-  color: var(--fg-soft);
-  font-size: 13.5px;
-  line-height: 1.65;
-}
-.eq-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 12px;
-  margin-top: 10px;
-}
-.eq-box {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 11px 13px;
-  background: #f9fbf9;
-}
-.eq-box h3 { margin: 0 0 6px; font-size: 13.5px; color: var(--fg); }
-.eq-formula {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  background: #ffffff;
-  border: 1px solid #dbe5de;
-  border-radius: 7px;
-  padding: 7px 9px;
-  margin: 6px 0;
-  color: var(--fg);
-  overflow-x: auto;
-}
-.eq-box p { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-
-.table-scroll { overflow-x: auto; }
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 8px;
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-}
-.data-table th, .data-table td {
-  padding: 7px 9px;
-  border-bottom: 1px solid #e4ece6;
-  text-align: left;
-  vertical-align: top;
-}
-.data-table th {
-  color: #425f55;
-  font-weight: 760;
-  background: #f4f8f5;
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: .03em;
-}
-.data-table tr.top-row td { background: #edf7f1; color: #1a493e; font-weight: 680; }
-.data-table .dimmed-col { color: var(--trim); background: #fdf4f3; text-decoration: line-through; }
-
-.tag-pill {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 760;
-  text-transform: uppercase;
-  letter-spacing: .03em;
-  white-space: nowrap;
-}
-.tag-sourced { background: #ddf3e6; color: #1b603b; }
-.tag-assumed { background: #fef3da; color: #8c5311; }
-.tag-computed { background: #e3f0fb; color: #1c5588; }
-.tag-pass { background: #ddf3e6; color: #1b603b; }
-.tag-fail { background: #fde2e0; color: #9c221b; }
-
-/* Footer */
 .footer {
-  margin-top: 12px;
+  margin-top: 8px;
   border-top: 1px solid var(--line);
-  padding-top: 16px;
+  padding-top: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1090,26 +709,21 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
   font-size: 12.5px;
 }
 .footer a { color: #266457; text-underline-offset: 3px; font-weight: 700; }
-.footer a:hover { color: #19483e; }
 .social-links { display: inline-flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
 
-@media (max-width: 1040px) {
+@media (max-width: 980px) {
   .workspace { grid-template-columns: 1fr; }
-  .lens-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .role-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lower-mode2 { grid-template-columns: 1fr; }
 }
-@media (max-width: 680px) {
-  .shell { padding: 12px 10px 28px; gap: 11px; }
+@media (max-width: 600px) {
+  .shell { padding: 12px 10px 26px; gap: 10px; }
   .app-header { padding: 12px 14px; }
   .mode-bar { width: 100%; }
   .mode-btn { flex: 1; text-align: center; padding: 6px 8px; font-size: 12.5px; }
-  .lens-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plots-grid { grid-template-columns: 1fr; }
-  .canvas-wrap { margin: 8px 8px 0; }
-  canvas { aspect-ratio: 0.72; min-height: 520px; }
+  .canvas-wrap { margin: 10px 8px 0; }
+  canvas { aspect-ratio: 0.78; min-height: 470px; }
   canvas.mode2-canvas { aspect-ratio: 1.12; min-height: 340px; }
-  .stage-toolbar, .mat-pick-bar, .legend { padding-left: 10px; padding-right: 10px; }
-  .panel-pad { padding: 13px 12px 14px; }
   .inspect-tabs { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1121,21 +735,17 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
 <body>
   <div class="shell">
     <nav class="topbar" aria-label="Navigasi utama">
-      <div class="brand">
-        <span class="logo" aria-hidden="true">B</span>
-        BengkelMaFiA <span style="color:#6e877a;font-weight:450">/ LAB</span>
-      </div>
+      <div class="brand"><span class="logo" aria-hidden="true">B</span> BengkelMaFiA <span style="color:#6e877a;font-weight:450">/ LAB</span></div>
       <div class="nav-links">
         <a class="back-link" href="../" aria-label="Kembali ke halaman utama">← Halaman utama</a>
-        <div class="topic">FISIKA SMA · PENGUKURAN &amp; BESARAN</div>
+        <div class="topic">PENGUKURAN &amp; BESARAN</div>
       </div>
     </nav>
 
     <header class="app-header">
       <div class="header-copy">
-        <div class="eyebrow">Laboratorium Virtual 01 · Wawasan Dunia &amp; Pengukuran</div>
         <h1>Lensa <span>Praecisio</span> &amp; Perangkap Angka</h1>
-        <p class="lead">Uji bagaimana perubahan bobot nilai dan pemangkasan besaran (<code>0%</code>) menggeser bahan “terbaik” (#1) meski data fisis objektif tetap 100% sama, lalu telisik distorsi Hukum Goodhart.</p>
+        <p class="lead" id="pageLead">Keempat bahan di bawah ini sifat nyatanya tetap sama. Menurutmu, mana yang paling baik?</p>
       </div>
       <div class="mode-bar" role="tablist" aria-label="Pilih mode simulasi">
         <button id="tabMode1" class="mode-btn" type="button" role="tab" aria-selected="true" aria-controls="ctrlMode1">Mode 1 · Lensa <em>Praecisio</em></button>
@@ -1143,142 +753,77 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
       </div>
     </header>
 
-    <!-- Mode 1 Guided Value Lenses Strip -->
-    <nav id="lensStrip" class="lens-strip" aria-label="Lensa nilai pengambil keputusan">
-      <span class="lens-strip-label">Lensa Nilai</span>
-      <div class="lens-buttons" id="lensButtons">
-        <button class="lens-btn" type="button" data-preset="balanced" aria-pressed="true">
-          <span class="lens-btn-title">1. Perencana Seimbang</span>
-          <span class="lens-btn-sub">Semua 4 faktor aktif → Baja #1</span>
+    <nav id="roleStrip" class="role-strip" aria-label="Coba sudut pandang berbeda">
+      <span class="role-label">Coba sudut pandang:</span>
+      <div class="role-buttons" id="roleButtons">
+        <button class="role-btn" type="button" data-preset="balanced" aria-pressed="true">
+          <span class="role-btn-title">1. Seimbang</span>
+          <span class="role-btn-sub">Semua aspek dilihat</span>
         </button>
-        <button class="lens-btn" type="button" data-preset="aero" aria-pressed="false">
-          <span class="lens-btn-title">2. Insinyur Pesawat</span>
-          <span class="lens-btn-sub">Biaya &amp; CO₂ 0% → Serat Karbon #1</span>
+        <button class="role-btn" type="button" data-preset="aero" aria-pressed="false">
+          <span class="role-btn-title">2. Insinyur Pesawat</span>
+          <span class="role-btn-sub">Abaikan biaya &amp; lingkungan</span>
         </button>
-        <button class="lens-btn" type="button" data-preset="vehicle" aria-pressed="false">
-          <span class="lens-btn-title">3. Insinyur Kendaraan</span>
-          <span class="lens-btn-sub">CO₂ 0% → Aluminium #1</span>
+        <button class="role-btn" type="button" data-preset="cheap" aria-pressed="false">
+          <span class="role-btn-title">3. Kontraktor Hemat</span>
+          <span class="role-btn-sub">Abaikan ringan &amp; lingkungan</span>
         </button>
-        <button class="lens-btn" type="button" data-preset="cheap" aria-pressed="false">
-          <span class="lens-btn-title">4. Kontraktor Hemat</span>
-          <span class="lens-btn-sub">Ringan &amp; CO₂ 0% → Baja #1</span>
-        </button>
-        <button class="lens-btn" type="button" data-preset="eco" aria-pressed="false">
-          <span class="lens-btn-title">5. Penjaga Lingkungan</span>
-          <span class="lens-btn-sub">Prioritas CO₂ rendah → Kayu #1</span>
+        <button class="role-btn" type="button" data-preset="eco" aria-pressed="false">
+          <span class="role-btn-title">4. Penjaga Lingkungan</span>
+          <span class="role-btn-sub">Utamakan ramah lingkungan</span>
         </button>
       </div>
-      <span id="customLensBadge" class="custom-lens-pill hidden">Lensa Kustom</span>
     </nav>
 
-    <main class="workspace" aria-label="Ruang simulasi interaktif">
-      <!-- LEFT COLUMN: Main Visual Stage + Synchronized Fixed-Reality Plots -->
-      <div class="left-col">
-        <section class="panel" aria-label="Visualisasi Lensa Praecisio dan grafik peringkat">
-          <div id="causalBanner" class="causal-banner">
-            <span id="regimeBadge" class="regime-badge">#1 Baja Karbon · 66,3 / 100</span>
-            <p id="causalText" class="causal-text"></p>
+    <main class="workspace" aria-label="Simulasi interaktif">
+      <section class="panel left-col" aria-label="Visualisasi Lensa Praecisio dan grafik peringkat">
+        <div class="stage-head">
+          <span id="winnerPill" class="winner-pill">#1 Baja Karbon</span>
+          <div class="stage-actions">
+            <button id="animateBtn" class="btn btn-primary" type="button" aria-pressed="false">▶ Putar Otomatis</button>
+            <button id="resetBtn" class="btn" type="button">↺ Reset</button>
+            <button id="saveBtn" class="btn" type="button">↓ PNG</button>
           </div>
+        </div>
 
-          <div class="canvas-wrap">
-            <canvas id="scene" role="application" tabindex="0" aria-label="Diagram interaktif Lensa Praecisio dan grafik batang peringkat 4 bahan. Klik batang atau tekan tombol panah atas dan bawah untuk memilih bahan yang diinspeksi."></canvas>
-          </div>
+        <div class="canvas-wrap">
+          <canvas id="scene" role="application" tabindex="0" aria-label="Visualisasi Lensa Praecisio dan grafik batang peringkat keempat bahan. Klik salah satu bahan atau gunakan tombol panah atas dan bawah untuk memeriksanya."></canvas>
+        </div>
 
-          <div class="stage-toolbar" role="toolbar" aria-label="Kontrol pemutaran dan ekspor">
-            <div class="toolbar-group">
-              <button id="animateBtn" class="btn btn-primary" type="button" aria-pressed="false">▶ Tur Peran</button>
-              <button id="nextPresetBtn" class="btn" type="button">Peran Berikutnya →</button>
-              <button id="resetBtn" class="btn" type="button">↺ Reset</button>
-            </div>
-            <div class="toolbar-group">
-              <button id="saveBtn" class="btn" type="button">↓ Ekspor PNG</button>
-            </div>
-          </div>
+        <div id="takeawayBox" class="takeaway-box" aria-live="polite"></div>
+        <div id="legendBox" class="legend hidden" aria-label="Keterangan grafik"></div>
+      </section>
 
-          <div id="matPickBar" class="mat-pick-bar" role="group" aria-label="Pilih bahan untuk diinspeksi">
-            <span class="mat-pick-label">Klik bahan untuk inspeksi:</span>
-            <div id="matPickButtons" class="toolbar-group"></div>
-          </div>
-
-          <div class="legend" id="legendBox" aria-label="Keterangan warna"></div>
-        </section>
-
-        <!-- Mode 1 Synchronized Fixed-Reality Ashby Plots -->
-        <section id="ashbySection" class="panel plots-panel" aria-label="Peta sifat fisis tetap keempat bahan">
-          <div class="section-head">
-            <h2>Peta Realitas Fisis Tetap (Diagram Ashby)</h2>
-            <span class="section-sub">Geser slider apa pun: titik keempat bahan <strong>tidak pernah berpindah</strong> — hanya mahkota #1 &amp; pemangkasan sumbu yang berubah. Klik titik untuk inspeksi.</span>
-          </div>
-          <div class="plots-grid">
-            <div class="plot-card">
-              <div class="plot-card-head">
-                <span>Performa Mekanik: σ vs. ρ</span>
-                <span class="plot-card-tag">Data Tetap · Linear</span>
-              </div>
-              <svg id="ashbyMechSvg" class="plot-svg" viewBox="0 0 360 226" role="img" aria-label="Diagram sebar tetap kekuatan tarik sigma terhadap massa jenis rho keempat bahan"></svg>
-            </div>
-            <div class="plot-card">
-              <div class="plot-card-head">
-                <span>Dampak Biaya &amp; Emisi: CO₂ vs. Biaya</span>
-                <span class="plot-card-tag">Data Tetap · Skala Log</span>
-              </div>
-              <svg id="ashbyEcoSvg" class="plot-svg" viewBox="0 0 360 226" role="img" aria-label="Diagram sebar tetap emisi karbon terhadap biaya relatif keempat bahan pada skala logaritmik"></svg>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- RIGHT COLUMN: Mode 1 Sliders + Kotak Inspeksi OR Mode 2 Controls -->
-      <aside class="right-col" aria-label="Panel kontrol dan kotak inspeksi">
-        <!-- MODE 1 CONTROLS -->
+      <aside class="right-col" aria-label="Panel pengaturan dan inspeksi">
         <div id="ctrlMode1" class="right-col" role="tabpanel" aria-labelledby="tabMode1">
-          <!-- R1: 4 Sliders (Lensa Nilai) -->
-          <section class="panel panel-pad" aria-label="Empat slider lensa nilai">
-            <div class="section-head">
-              <h2>1. Lensa Nilai — Bobot Kriteria</h2>
-              <span class="section-sub">Geser ke 0% untuk memangkas</span>
-            </div>
+          <section class="panel panel-pad" aria-label="Lensa nilai empat slider">
+            <h2 class="card-title">Lensa Nilai — Apa yang penting bagimu?</h2>
+            <p class="card-sub">Geser slider untuk mengubah prioritas, atau geser ke <strong>0%</strong> untuk mengabaikannya.</p>
             <div id="sliderControls" class="slider-list"></div>
-            <div class="weight-dist-box">
-              <div class="weight-dist-head">
-                <span>Porsi Bobot Ternormalisasi (Σw̃)</span>
-                <strong id="weightSumLabel">100,0%</strong>
-              </div>
-              <div id="weightDistBar" class="weight-dist-bar" aria-hidden="true"></div>
-              <div id="weightDistNote" class="weight-dist-note">Semua 4 besaran fisis aktif dalam perhitungan.</div>
-            </div>
           </section>
 
-          <!-- R2: Kotak Inspeksi Bahan -->
-          <section class="panel panel-pad" aria-label="Kotak Inspeksi keempat sifat fisis bahan">
-            <div class="section-head">
-              <h2>2. Kotak Inspeksi Bahan</h2>
-              <span class="section-sub">Sifat fisis nyata tetap ada meski terpangkas</span>
-            </div>
+          <section class="panel panel-pad" aria-label="Kotak Inspeksi sifat nyata bahan">
+            <h2 class="card-title">Kotak Inspeksi Bahan</h2>
+            <p class="card-sub">Klik bahan di grafik kiri atau pilih di sini. Keempat sifat nyatanya <strong>tidak pernah berubah</strong>.</p>
 
-            <div class="inspect-tabs" id="inspectTabs" role="tablist" aria-label="Pilih bahan di kotak inspeksi"></div>
+            <div class="inspect-tabs" id="inspectTabs" role="tablist" aria-label="Pilih bahan untuk diperiksa"></div>
 
             <div class="inspect-head">
               <div class="inspect-id">
-                <div id="inspectSpecimenThumb" class="specimen-thumb" aria-hidden="true"></div>
+                <div id="inspectThumb" class="specimen-thumb" aria-hidden="true"></div>
                 <div>
-                  <h3 id="inspectMatName" class="inspect-name">Baja Karbon</h3>
-                  <div id="inspectMatGrade" class="inspect-grade">ASTM A36 / S275 · Baja Struktural</div>
+                  <h3 id="inspectName" class="inspect-name">Baja Karbon</h3>
+                  <div class="inspect-fixed-tag">Sifat nyata di dunia (tetap)</div>
                 </div>
               </div>
-              <div class="inspect-score-box">
-                <span id="inspectRankPill" class="inspect-rank-pill is-top">#1 TERBAIK</span>
-                <div id="inspectScoreNum" class="inspect-score-num">66,3 <small>/ 100</small></div>
-              </div>
+              <span id="inspectRank" class="inspect-rank is-top">#1 Terbaik</span>
             </div>
 
             <div id="inspectPropList" class="prop-list"></div>
-
-            <div id="realityCallout" class="reality-callout"></div>
+            <div id="realityNote" class="reality-note"></div>
           </section>
         </div>
 
-        <!-- MODE 2 CONTROLS (Preserved) -->
         <section id="ctrlMode2" class="panel panel-pad control-group hidden" role="tabpanel" aria-labelledby="tabMode2">
           <div>
             <div class="preset-label">1. Pilih kasus</div>
@@ -1324,103 +869,14 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
       </aside>
     </main>
 
-    <!-- Mode 1 Expandable Scientific Model, Data Provenance & Self-Verification -->
-    <section id="mode1Details" class="accordion-stack" aria-label="Model matematis, sumber data, dan verifikasi">
-      <details class="ref-card">
-        <summary><span>Model Matematis, Rumus Normalisasi &amp; Makna <em>Praecisio</em></span></summary>
-        <div class="ref-body">
-          <p style="margin-top:0;">
-            <strong>Mengapa data fisika yang 100% sama bisa menghasilkan “bahan terbaik” yang berbeda?</strong>
-            Kata <em>presisi</em> berakar dari bahasa Latin <strong><em>praecisio</em></strong> (“pemangkasan”, dari kata kerja <em>praecidere</em>, “memotong”).
-            Setiap sifat fisis bahan (σ, ρ, biaya, dan emisi CO₂) bersifat objektif dan tetap, tetapi keputusan <em>besaran mana yang dihitung</em> dan <em>berapa bobot nilainya</em> mencerminkan wawasan dunia (<em>worldview</em>) pengukur—misalnya orientasi biaya termurah versus orientasi pemeliharaan lingkungan (<em>stewardship</em>).
-          </p>
-          <div class="eq-grid">
-            <div class="eq-box">
-              <h3>1. Skor Gabungan Lensa Nilai (0–100)</h3>
-              <div class="eq-formula">w̃ₖ = wₖ / Σⱼ wⱼ   (untuk Σ wⱼ &gt; 0)<br>Sᵢ = Σₖ w̃ₖ · sᵢ,ₖ   (k ∈ {σ, ρ, Biaya, CO₂})</div>
-              <p>Jika slider faktor <code>k</code> digeser ke <code>wₖ = 0%</code>, maka bobot ternormalisasi <code>w̃ₖ = 0</code> (faktor <strong>TERPANGKAS</strong> dari perhitungan) meskipun sifat fisis nyatanya tidak berubah. Jika seluruh <code>wₖ = 0</code>, skor tidak terdefinisi.</p>
-            </div>
-            <div class="eq-box">
-              <h3>2. Subskor Mekanik (Linear, Skala SI)</h3>
-              <div class="eq-formula">s_σ = 100 · (σ / 600 MPa)<br>s_ρ = 100 · (9.000 − ρ) / 9.000 kg/m³</div>
-              <p>Kekuatan tarik <code>σ</code> makin besar makin unggul (skala 0–600 MPa). Keringanan makin tinggi bila massa jenis <code>ρ</code> makin kecil dibanding batas referensi logam struktural 9.000 kg/m³.</p>
-            </div>
-            <div class="eq-box">
-              <h3>3. Subskor Biaya &amp; Emisi (Skala Logaritmik Ashby)</h3>
-              <div class="eq-formula">s_c = 100 · log₁₀(25 / c) / log₁₀(25)<br>s_e = 50 · log₁₀(30 / e)   [e ∈ 0,30–30 kg CO₂e/kg]</div>
-              <p>Karena biaya relatif (1×–18×) dan emisi produksi (0,35–24 kg CO₂e/kg) membentang lebih dari satu orde besaran, skala logaritmik standar diagram Ashby memisahkan perbedaan antar-bahan secara proporsional.</p>
-            </div>
-          </div>
-        </div>
-      </details>
+    <details id="mode1Note" class="simple-note">
+      <summary><span>Apa arti kata Latin <em>praecisio</em>?</span></summary>
+      <div class="simple-note-body">
+        <p>Kata <strong>presisi</strong> (<em>precision</em>) berasal dari bahasa Latin <strong><em>praecisio</em></strong> yang berarti “memangkas” atau “memotong” (dari kata kerja <em>praecidere</em>). Saat kita mengukur, kita tidak pernah menangkap seluruh kenyataan sekaligus—kita selalu memilih sebagian aspek yang dianggap penting dan memangkas sisanya dari perhitungan.</p>
+        <p>Nilai kekuatan tarik, massa jenis, perkiraan biaya, dan emisi karbon pada keempat bahan di atas merupakan angka tipikal dunia nyata yang dijaga tetap sama agar kita melihat bahwa perubahan “bahan terbaik” semata-mata berasal dari perubahan lensa nilai pengukurnya.</p>
+      </div>
+    </details>
 
-      <details class="ref-card">
-        <summary>Tabel Data Besaran Fisis Tetap, Sumber Rujukan &amp; Klasifikasi Parameter</summary>
-        <div class="ref-body">
-          <p style="margin-top:0;">
-            Nilai fisis pada tabel berikut bersifat <strong>tetap (invarian)</strong> di sepanjang simulasi. Kolom berwarna merah tercoret menandakan faktor tersebut sedang dipangkas (<code>0%</code>) pada lensa saat ini.
-          </p>
-          <div class="table-scroll" id="fixedDataTableWrap"></div>
-          <div class="table-scroll" style="margin-top:14px;">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Parameter / Komponen</th>
-                  <th>Klasifikasi</th>
-                  <th>Sumber Rujukan, Kondisi &amp; Batas Model</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>σ</code> (MPa) &amp; <code>ρ</code> (kg/m³) keempat bahan</td>
-                  <td><span class="tag-pill tag-sourced">Rujukan</span></td>
-                  <td>Nilai tipikal suhu ruang (20 °C): Baja karbon struktural ASTM A36/S275, Paduan Aluminium AA 6061-T6, Kayu Laminasi Struktural Glulam GL24h (sejajar serat), dan laminat CFRP epoksi kuasi-isotropik. Rujukan: M. F. Ashby, <em>Materials Selection in Mechanical Design</em> (5th ed., 2016) &amp; ASM Handbook / MatWeb. Konvensi satuan mengikuti NIST SP 811.</td>
-                </tr>
-                <tr>
-                  <td>Emisi karbon <code>CO₂</code> (kg CO₂e/kg)</td>
-                  <td><span class="tag-pill tag-sourced">Rujukan</span></td>
-                  <td>Emisi produksi <em>cradle-to-gate</em> (tidak termasuk penyerapan karbon biogenik kayu): Circular Ecology, <em>Inventory of Carbon and Energy (ICE) Database v3.0</em> &amp; Ashby Eco-Audit.</td>
-                </tr>
-                <tr>
-                  <td>Biaya relatif per kg (× baja)</td>
-                  <td><span class="tag-pill tag-sourced">Rujukan</span></td>
-                  <td>Rasio harga pasar bahan baku/semi-jadi relatif terhadap baja karbon struktural (1,0× ≈ USD 1/kg sebagai patokan referensi orde besaran dari Ashby CES EduPack).</td>
-                </tr>
-                <tr>
-                  <td>Batas referensi normalisasi (600 MPa; 9.000 kg/m³; 25×; 0,3–30 kg CO₂e/kg)</td>
-                  <td><span class="tag-pill tag-assumed">Asumsi Skala</span></td>
-                  <td>Rentang skala pedagogis tetap agar subskor keempat bahan berada pada domain [0, 100] dan mudah diverifikasi ulang dengan kalkulator saku.</td>
-                </tr>
-                <tr>
-                  <td>Subskor <code>sᵢ,ₖ</code>, porsi <code>w̃ₖ</code>, skor total <code>Sᵢ</code>, dan peringkat <code>#1–#4</code></td>
-                  <td><span class="tag-pill tag-computed">Terhitung</span></td>
-                  <td>Dihitung secara deterministik secara waktu-nyata dari 4 besaran fisis tetap dan 4 bobot slider; hasil dapat berubah jika fungsi normalisasi atau rentang referensi diubah.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </details>
-
-      <details class="ref-card">
-        <summary>Verifikasi Model Otomatis &amp; Uji Batas (Self-Check)</summary>
-        <div class="ref-body">
-          <p style="margin-top:0;">Pemeriksaan analitis dijalankan otomatis terhadap mesin perhitungan Mode 1 setiap kali halaman dimuat untuk memastikan konsistensi persamaan, batas ekstrem <code>0%</code>/<code>100%</code>, dan ketiadaan galat numerik.</p>
-          <div class="table-scroll" id="verificationTableWrap"></div>
-        </div>
-      </details>
-
-      <details class="ref-card">
-        <summary>Kredit Aset &amp; Ketentuan Penggunaan</summary>
-        <div class="ref-body">
-          <p style="margin:0;">
-            Seluruh kode sumber, diagram mekanisme optik <em>Lensa Praecisio</em>, ilustrasi penampang bahan prosedural (Baja, Aluminium, Kayu Laminasi, Serat Karbon), serta grafik interaktif pada halaman ini adalah <strong>karya orisinal tanpa pustaka, font eksternal, maupun aset pihak ketiga</strong>. Simulasi ini bebas digunakan untuk pembelajaran kelas maupun rekaman video edukasi (termasuk kanal monetisasi seperti YouTube BengkelMaFiA) tanpa kewajiban kredit aset visual pihak ketiga. Rujukan ilmiah data sifat bahan dicantumkan pada bagian Tabel Data Fisis di atas.
-          </p>
-        </div>
-      </details>
-    </section>
-
-    <!-- Mode 2 Lower Info Section (Preserved) -->
     <section id="mode2Lower" class="lower-mode2 hidden" aria-label="Petunjuk dan ringkasan Mode 2">
       <div class="panel info-box">
         <h2 class="h2" id="leftInfoTitle">Petunjuk singkat · Mode 2</h2>
@@ -1438,11 +894,11 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
     </section>
 
     <footer class="footer">
-      <span>© BengkelMaFiA · Laboratorium Fisika SMA — Pengukuran dan Besaran</span>
+      <span>© BengkelMaFiA · Pengukuran dan Besaran</span>
       <span class="social-links">
         <a href="../">← Daftar Simulasi</a>
-        <a href="https://www.youtube.com/channel/UCQFua4WLQyzhN3pi0H-nfvA" target="_blank" rel="noopener noreferrer" aria-label="YouTube BengkelMaFiA">YouTube BengkelMaFiA ↗</a>
-        <a href="https://www.instagram.com/animatematika?vrfl=MTc5ZnBheG8wOHJqcw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram animatematika">Instagram @animatematika ↗</a>
+        <a href="https://www.youtube.com/channel/UCQFua4WLQyzhN3pi0H-nfvA" target="_blank" rel="noopener noreferrer">YouTube BengkelMaFiA ↗</a>
+        <a href="https://www.instagram.com/animatematika?vrfl=MTc5ZnBheG8wOHJqcw==" target="_blank" rel="noopener noreferrer">Instagram @animatematika ↗</a>
       </span>
     </footer>
   </div>
@@ -1451,137 +907,84 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
 (() => {
   'use strict';
 
-  /* =========================================================================
-   * 1. SCIENTIFIC MODEL — FIXED PHYSICAL DATA & TRANSPARENT NORMALIZATION
-   * ========================================================================= */
-  const MODEL_BOUNDS = Object.freeze({
-    sigmaRef: 600,     // MPa (linear reference scale 0..600 MPa)
-    rhoMax: 9000,      // kg/m^3 (linear reference scale 0..9000 kg/m^3)
-    costMax: 25,       // relative to carbon steel = 1.0x (log10 Ashby scale)
-    co2Min: 0.30,      // kg CO2e/kg (exact 2-decade log10 scale 0.30..30)
-    co2Max: 30.0       // kg CO2e/kg
-  });
-
   const MATERIALS = Object.freeze([
-    Object.freeze({
+    {
       id: 'steel',
       name: 'Baja Karbon',
-      shortName: 'Baja',
-      grade: 'ASTM A36 / S275 · Baja Struktural',
-      sigma: 450,      // MPa
-      rho: 7850,       // kg/m^3
-      costMult: 1.0,   // x baseline steel
-      co2: 1.85,       // kg CO2e/kg
-      accent: '#4a6275',
-      ashbyMechLabel: { dx: -10, dy: -12, anchor: 'end' },
-      ashbyEcoLabel:  { dx: 10,  dy: 4,   anchor: 'start' }
-    }),
-    Object.freeze({
+      short: 'Baja',
+      sigma: 450,
+      rho: 7850,
+      costMult: 1.0,
+      co2: 1.85,
+      desc: {
+        strength: { val: '450 MPa',        cue: 'Kuat',          plain: 'kuat (450 MPa)' },
+        light:    { val: '7.850 kg/m³',    cue: 'Paling berat',  plain: 'paling berat (7.850 kg/m³)' },
+        cost:     { val: '1× (patokan)',   cue: 'Paling murah',  plain: 'paling murah' },
+        eco:      { val: '1,85 kg CO₂/kg', cue: 'Emisi sedang',  plain: 'emisi sedang (1,85 kg CO₂/kg)' }
+      }
+    },
+    {
       id: 'alu',
       name: 'Aluminium',
-      shortName: 'Aluminium',
-      grade: 'Paduan AA 6061-T6 · Logam Ringan',
-      sigma: 310,      // MPa
-      rho: 2700,       // kg/m^3
-      costMult: 2.6,   // x baseline steel
-      co2: 8.20,       // kg CO2e/kg
-      accent: '#547b8c',
-      ashbyMechLabel: { dx: 11, dy: 4, anchor: 'start' },
-      ashbyEcoLabel:  { dx: 11, dy: 4, anchor: 'start' }
-    }),
-    Object.freeze({
+      short: 'Aluminium',
+      sigma: 310,
+      rho: 2700,
+      costMult: 2.6,
+      co2: 8.20,
+      desc: {
+        strength: { val: '310 MPa',        cue: 'Cukup kuat',    plain: 'cukup kuat (310 MPa)' },
+        light:    { val: '2.700 kg/m³',    cue: 'Ringan',        plain: 'ringan (2.700 kg/m³)' },
+        cost:     { val: '2,6× baja',      cue: 'Agak mahal',    plain: 'agak mahal (2,6× baja)' },
+        eco:      { val: '8,2 kg CO₂/kg',  cue: 'Emisi tinggi',  plain: 'emisi cukup tinggi (8,2 kg CO₂/kg)' }
+      }
+    },
+    {
       id: 'wood',
       name: 'Kayu Laminasi',
-      shortName: 'Kayu',
-      grade: 'Glulam GL24h · Kayu Struktural',
-      sigma: 45,       // MPa
-      rho: 520,        // kg/m^3
-      costMult: 1.8,   // x baseline steel
-      co2: 0.35,       // kg CO2e/kg
-      accent: '#8f6338',
-      ashbyMechLabel: { dx: 11, dy: -6, anchor: 'start' },
-      ashbyEcoLabel:  { dx: 11, dy: 4,  anchor: 'start' }
-    }),
-    Object.freeze({
+      short: 'Kayu',
+      sigma: 45,
+      rho: 520,
+      costMult: 1.8,
+      co2: 0.35,
+      desc: {
+        strength: { val: '45 MPa',         cue: 'Paling lemah',  plain: 'kekuatan tarik rendah (45 MPa)' },
+        light:    { val: '520 kg/m³',      cue: 'Paling ringan', plain: 'paling ringan (520 kg/m³)' },
+        cost:     { val: '1,8× baja',      cue: 'Terjangkau',    plain: 'harga terjangkau (1,8× baja)' },
+        eco:      { val: '0,35 kg CO₂/kg', cue: 'Paling bersih', plain: 'paling rendah emisi (0,35 kg CO₂/kg)' }
+      }
+    },
+    {
       id: 'carbon',
       name: 'Serat Karbon',
-      shortName: 'Karbon',
-      grade: 'CFRP Epoksi · Laminat Kuasi-Isotropik',
-      sigma: 600,      // MPa
-      rho: 1550,       // kg/m^3
-      costMult: 18.0,  // x baseline steel
-      co2: 24.0,       // kg CO2e/kg
-      accent: '#303b42',
-      ashbyMechLabel: { dx: 11,  dy: 5, anchor: 'start' },
-      ashbyEcoLabel:  { dx: -11, dy: 4, anchor: 'end' }
-    })
-  ]);
-
-  const CRITERIA = Object.freeze([
-    {
-      key: 'strength',
-      label: 'Kekuatan tarik',
-      short: 'Kekuatan',
-      sym: 'σ',
-      propTitle: 'Kekuatan Tarik (σ)',
-      unitHint: 'MPa · makin besar makin kuat',
-      color: '#2f6699',
-      softBg: '#eaf2fa',
-      formatVal: (m) => `${m.sigma} MPa`,
-      shortVal: (m) => `σ ${m.sigma} MPa`,
-      rawText: (m) => `kekuatan tarik ${m.sigma} MPa`
-    },
-    {
-      key: 'light',
-      label: 'Keringanan',
-      short: 'Keringanan',
-      sym: 'ρ',
-      propTitle: 'Massa Jenis (ρ)',
-      unitHint: 'kg/m³ · makin kecil makin ringan',
-      color: '#267a6e',
-      softBg: '#e6f4f1',
-      formatVal: (m) => `${m.rho.toLocaleString('id-ID')} kg/m³`,
-      shortVal: (m) => `ρ ${m.rho.toLocaleString('id-ID')}`,
-      rawText: (m) => `massa jenis ${m.rho.toLocaleString('id-ID')} kg/m³`
-    },
-    {
-      key: 'cost',
-      label: 'Biaya',
-      short: 'Biaya',
-      sym: 'Rp',
-      propTitle: 'Biaya Produksi Relatif',
-      unitHint: '× baja · makin kecil makin murah',
-      color: '#b66c24',
-      softBg: '#fdf2e6',
-      formatVal: (m) => `${fmt(m.costMult, 1)}× baja`,
-      shortVal: (m) => `Biaya ${fmt(m.costMult, 1)}×`,
-      rawText: (m) => `biaya ${fmt(m.costMult, 1)}× baja`
-    },
-    {
-      key: 'eco',
-      label: 'Lingkungan',
-      short: 'Lingkungan',
-      sym: 'CO₂',
-      propTitle: 'Emisi Karbon Produksi',
-      unitHint: 'kg CO₂e/kg · makin kecil makin bersih',
-      color: '#35804c',
-      softBg: '#eaf5ed',
-      formatVal: (m) => `${fmt(m.co2, 2)} kg CO₂e/kg`,
-      shortVal: (m) => `CO₂ ${fmt(m.co2, 2)}`,
-      rawText: (m) => `emisi ${fmt(m.co2, 2)} kg CO₂e/kg`
+      short: 'Karbon',
+      sigma: 600,
+      rho: 1550,
+      costMult: 18.0,
+      co2: 24.0,
+      desc: {
+        strength: { val: '600 MPa',        cue: 'Paling kuat',   plain: 'paling kuat (600 MPa)' },
+        light:    { val: '1.550 kg/m³',    cue: 'Sangat ringan', plain: 'sangat ringan (1.550 kg/m³)' },
+        cost:     { val: '18× baja',       cue: 'Sangat mahal',  plain: 'sangat mahal (18× baja)' },
+        eco:      { val: '24 kg CO₂/kg',   cue: 'Emisi tertinggi', plain: 'beremisi karbon sangat tinggi (24 kg CO₂/kg)' }
+      }
     }
   ]);
 
-  const LENS_PRESETS = Object.freeze({
-    balanced: { name: 'Perencana Seimbang', weights: { strength: 75,  light: 45,  cost: 60,  eco: 45 } },
+  const CRITERIA = Object.freeze([
+    { key: 'strength', label: 'Kekuatan tarik',   rayLabel: 'Kuat',       propName: 'Kekuatan tarik', color: '#356a9c' },
+    { key: 'light',    label: 'Keringanan',       rayLabel: 'Ringan',     propName: 'Massa jenis',    color: '#267a6e' },
+    { key: 'cost',     label: 'Biaya',            rayLabel: 'Murah',      propName: 'Biaya produksi', color: '#b66c24' },
+    { key: 'eco',      label: 'Lingkungan',       rayLabel: 'Ramah alam', propName: 'Emisi karbon',   color: '#39824f' }
+  ]);
+
+  const PRESETS = Object.freeze({
+    balanced: { name: 'Seimbang',           weights: { strength: 75,  light: 45,  cost: 60,  eco: 45 } },
     aero:     { name: 'Insinyur Pesawat',   weights: { strength: 100, light: 100, cost: 0,   eco: 0  } },
-    vehicle:  { name: 'Insinyur Kendaraan', weights: { strength: 65,  light: 75,  cost: 75,  eco: 0  } },
     cheap:    { name: 'Kontraktor Hemat',   weights: { strength: 35,  light: 0,   cost: 100, eco: 0  } },
     eco:      { name: 'Penjaga Lingkungan', weights: { strength: 20,  light: 50,  cost: 25,  eco: 100 } }
   });
-  const PRESET_ORDER = ['balanced', 'aero', 'vehicle', 'cheap', 'eco'];
+  const PRESET_ORDER = ['balanced', 'aero', 'cheap', 'eco'];
 
-  /* Mode 2 Data (Preserved intact) */
   const SCENARIOS = {
     emission: {
       name: 'Uji Emisi Kendaraan',
@@ -1610,53 +1013,33 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function fmt(v, d = 1) {
-    return Number(v).toLocaleString('id-ID', {
-      minimumFractionDigits: d,
-      maximumFractionDigits: d
-    });
+    return Number(v).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
   }
 
-  /** Analytical sub-scores derived directly from fixed SI properties */
-  function computeSubScores(m) {
-    return {
-      strength: clamp(100 * (m.sigma / MODEL_BOUNDS.sigmaRef), 0, 100),
-      light:    clamp(100 * ((MODEL_BOUNDS.rhoMax - m.rho) / MODEL_BOUNDS.rhoMax), 0, 100),
-      cost:     clamp(100 * (Math.log10(MODEL_BOUNDS.costMax / m.costMult) / Math.log10(MODEL_BOUNDS.costMax)), 0, 100),
-      eco:      clamp(50  * Math.log10(MODEL_BOUNDS.co2Max / m.co2), 0, 100)
-    };
-  }
+  const SUBSCORES = Object.fromEntries(MATERIALS.map((m) => [m.id, {
+    strength: clamp(100 * (m.sigma / 600), 0, 100),
+    light:    clamp(100 * ((9000 - m.rho) / 9000), 0, 100),
+    cost:     clamp(100 * (Math.log10(25 / m.costMult) / Math.log10(25)), 0, 100),
+    eco:      clamp(50 * Math.log10(30 / m.co2), 0, 100)
+  }]));
 
-  const SUBSCORES_BY_ID = Object.fromEntries(
-    MATERIALS.map((m) => [m.id, Object.freeze(computeSubScores(m))])
-  );
-
-  function evaluateMode1(weights) {
-    const w = weights;
+  function evaluateMode1(w) {
     const totalW = w.strength + w.light + w.cost + w.eco;
     const norm = totalW > 0
-      ? {
-          strength: w.strength / totalW,
-          light:    w.light / totalW,
-          cost:     w.cost / totalW,
-          eco:      w.eco / totalW
-        }
+      ? { strength: w.strength / totalW, light: w.light / totalW, cost: w.cost / totalW, eco: w.eco / totalW }
       : { strength: 0, light: 0, cost: 0, eco: 0 };
 
     const trimmed = CRITERIA.filter((c) => w[c.key] === 0);
-    const active = CRITERIA.filter((c) => w[c.key] > 0);
-
     const ranked = MATERIALS.map((m) => {
-      const sub = SUBSCORES_BY_ID[m.id];
+      const sub = SUBSCORES[m.id];
       const parts = {
         strength: sub.strength * norm.strength,
         light:    sub.light * norm.light,
         cost:     sub.cost * norm.cost,
         eco:      sub.eco * norm.eco
       };
-      const score = totalW > 0
-        ? (parts.strength + parts.light + parts.cost + parts.eco)
-        : null;
-      return { mat: m, sub, parts, score };
+      const score = totalW > 0 ? (parts.strength + parts.light + parts.cost + parts.eco) : null;
+      return { mat: m, parts, score };
     });
 
     const sorted = [...ranked].sort((a, b) => {
@@ -1666,11 +1049,9 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
     });
 
     const rankById = {};
-    sorted.forEach((item, idx) => { rankById[item.mat.id] = idx + 1; });
-    const byId = {};
-    ranked.forEach((item) => { byId[item.mat.id] = item; });
-
-    return { totalW, norm, trimmed, active, ranked, sorted, rankById, byId };
+    sorted.forEach((it, idx) => { rankById[it.mat.id] = idx + 1; });
+    const byId = Object.fromEntries(ranked.map((it) => [it.mat.id, it]));
+    return { totalW, norm, trimmed, ranked, sorted, rankById, byId };
   }
 
   function goodhartPoint(t, pressurePct) {
@@ -1688,22 +1069,17 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
   function calcMode2() {
     const series = [];
     for (let t = 0; t <= 20; t++) series.push(goodhartPoint(t, state.pressure));
-    const current = series[Math.round(clamp(state.cycle, 0, 20))];
-    return { series, current };
+    return { series, current: series[Math.round(clamp(state.cycle, 0, 20))] };
   }
 
-  /* =========================================================================
-   * 2. APPLICATION STATE & ANIMATION INTERPOLATION
-   * ========================================================================= */
   const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const state = {
     mode: 1,
     preset: 'balanced',
-    weights: { ...LENS_PRESETS.balanced.weights },
+    weights: { ...PRESETS.balanced.weights },
     selectedId: 'steel',
     hoveredId: null,
-    // Mode 2 state (preserved on tab switch)
     scenario: 'emission',
     gpreset: 'healthy',
     pressure: 20,
@@ -1711,18 +1087,18 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
     revealCurtain: false
   };
 
-  const initialEval = evaluateMode1(state.weights);
+  const initRes = evaluateMode1(state.weights);
   const anim = {
     playing: false,
     lastTs: 0,
     tourElapsed: 0,
     pulsePhase: 0,
-    displayScores: Object.fromEntries(MATERIALS.map((m) => [m.id, initialEval.byId[m.id].score])),
-    displayRow:    Object.fromEntries(MATERIALS.map((m) => [m.id, initialEval.rankById[m.id] - 1])),
+    displayScores: Object.fromEntries(MATERIALS.map((m) => [m.id, initRes.byId[m.id].score])),
+    displayRow:    Object.fromEntries(MATERIALS.map((m) => [m.id, initRes.rankById[m.id] - 1])),
     displayWeights: { ...state.weights }
   };
 
-  let dimensions = { w: 760, h: 612, dpr: 1 };
+  let dimensions = { w: 720, h: 545, dpr: 1 };
   let mode1HitRects = [];
   let specimenHitRect = null;
   let rafId = null;
@@ -1731,9 +1107,6 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
   const canvas = $('scene');
   const ctx = canvas.getContext('2d');
 
-  /* =========================================================================
-   * 3. DRAWING HELPERS & PROCEDURAL MATERIAL SPECIMENS
-   * ========================================================================= */
   function roundRectPath(c, x, y, w, h, r) {
     const rr = Math.max(0, Math.min(r, w / 2, h / 2));
     c.beginPath();
@@ -1758,149 +1131,83 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
     return lines;
   }
 
-  /** Draws procedural engineering cross-section on Canvas for each of the 4 real materials */
   function drawSpecimenCanvas(c, matId, cx, cy, size) {
     const s = size;
     const x0 = cx - s / 2;
     const y0 = cy - s / 2;
     c.save();
-
     if (matId === 'steel') {
-      const flH = s * 0.20;
-      const webW = s * 0.22;
-      const grad = c.createLinearGradient(x0, y0, x0 + s, y0 + s);
-      grad.addColorStop(0, '#697f91');
-      grad.addColorStop(0.5, '#8ca0b0');
-      grad.addColorStop(1, '#4b5f70');
-      c.fillStyle = grad;
-      c.strokeStyle = '#334655';
-      c.lineWidth = 1.4;
+      const flH = s * 0.21, webW = s * 0.22;
+      const g = c.createLinearGradient(x0, y0, x0 + s, y0 + s);
+      g.addColorStop(0, '#6c8294'); g.addColorStop(0.5, '#8ea2b2'); g.addColorStop(1, '#4b5f70');
+      c.fillStyle = g; c.strokeStyle = '#334655'; c.lineWidth = 1.4;
       c.beginPath();
-      c.moveTo(x0 + 2, y0 + 2);
-      c.lineTo(x0 + s - 2, y0 + 2);
-      c.lineTo(x0 + s - 2, y0 + 2 + flH);
-      c.lineTo(cx + webW / 2, y0 + 2 + flH);
-      c.lineTo(cx + webW / 2, y0 + s - 2 - flH);
-      c.lineTo(x0 + s - 2, y0 + s - 2 - flH);
-      c.lineTo(x0 + s - 2, y0 + s - 2);
-      c.lineTo(x0 + 2, y0 + s - 2);
-      c.lineTo(x0 + 2, y0 + s - 2 - flH);
-      c.lineTo(cx - webW / 2, y0 + s - 2 - flH);
-      c.lineTo(cx - webW / 2, y0 + 2 + flH);
-      c.lineTo(x0 + 2, y0 + 2 + flH);
-      c.closePath();
-      c.fill();
-      c.stroke();
-      c.strokeStyle = 'rgba(255,255,255,0.38)';
-      c.lineWidth = 1;
-      for (let d = -s * 0.3; d < s * 0.35; d += 5) {
-        c.beginPath();
-        c.moveTo(cx - webW * 0.38, cy + d);
-        c.lineTo(cx + webW * 0.38, cy + d - 4);
-        c.stroke();
-      }
+      c.moveTo(x0 + 2, y0 + 2); c.lineTo(x0 + s - 2, y0 + 2); c.lineTo(x0 + s - 2, y0 + 2 + flH);
+      c.lineTo(cx + webW / 2, y0 + 2 + flH); c.lineTo(cx + webW / 2, y0 + s - 2 - flH);
+      c.lineTo(x0 + s - 2, y0 + s - 2 - flH); c.lineTo(x0 + s - 2, y0 + s - 2);
+      c.lineTo(x0 + 2, y0 + s - 2); c.lineTo(x0 + 2, y0 + s - 2 - flH);
+      c.lineTo(cx - webW / 2, y0 + s - 2 - flH); c.lineTo(cx - webW / 2, y0 + 2 + flH);
+      c.lineTo(x0 + 2, y0 + 2 + flH); c.closePath();
+      c.fill(); c.stroke();
     } else if (matId === 'alu') {
-      const grad = c.createLinearGradient(x0, y0, x0 + s, y0 + s);
-      grad.addColorStop(0, '#cadbe3');
-      grad.addColorStop(0.45, '#e8f1f5');
-      grad.addColorStop(1, '#9ab2be');
+      const g = c.createLinearGradient(x0, y0, x0 + s, y0 + s);
+      g.addColorStop(0, '#cadbe3'); g.addColorStop(0.5, '#e8f1f5'); g.addColorStop(1, '#9ab2be');
       roundRectPath(c, x0 + 3, y0 + 3, s - 6, s - 6, 5);
-      c.fillStyle = grad;
-      c.fill();
-      c.strokeStyle = '#537282';
-      c.lineWidth = 1.5;
-      c.stroke();
-      const pad = s * 0.21;
-      const holeW = (s - pad * 2 - 4) / 2;
-      const holeH = s - pad * 2;
-      roundRectPath(c, x0 + pad, y0 + pad, holeW, holeH, 2.5);
-      c.fillStyle = '#f8fbfa';
-      c.fill();
-      c.strokeStyle = '#6f8d9c';
-      c.lineWidth = 1.1;
-      c.stroke();
-      roundRectPath(c, x0 + pad + holeW + 4, y0 + pad, holeW, holeH, 2.5);
-      c.fill();
-      c.stroke();
+      c.fillStyle = g; c.fill(); c.strokeStyle = '#537282'; c.lineWidth = 1.4; c.stroke();
+      const pad = s * 0.22, hw = (s - pad * 2 - 4) / 2, hh = s - pad * 2;
+      c.fillStyle = '#f8fbfa'; c.strokeStyle = '#6f8d9c'; c.lineWidth = 1;
+      roundRectPath(c, x0 + pad, y0 + pad, hw, hh, 2); c.fill(); c.stroke();
+      roundRectPath(c, x0 + pad + hw + 4, y0 + pad, hw, hh, 2); c.fill(); c.stroke();
     } else if (matId === 'wood') {
       roundRectPath(c, x0 + 4, y0 + 2, s - 8, s - 4, 4);
-      c.save();
-      c.clip();
+      c.save(); c.clip();
       const plies = ['#d8ae78', '#c89962', '#dfb885', '#c5945d', '#d7ac76'];
-      const plyH = (s - 4) / plies.length;
-      plies.forEach((col, idx) => {
-        const py = y0 + 2 + idx * plyH;
-        c.fillStyle = col;
-        c.fillRect(x0 + 4, py, s - 8, plyH + 0.5);
-        c.strokeStyle = 'rgba(115, 68, 28, 0.26)';
-        c.lineWidth = 0.9;
-        c.beginPath();
-        c.moveTo(x0 + 4, py + plyH * 0.55);
-        c.quadraticCurveTo(cx, py + (idx % 2 === 0 ? plyH * 0.15 : plyH * 0.85), x0 + s - 4, py + plyH * 0.5);
-        c.stroke();
-        if (idx > 0) {
-          c.strokeStyle = 'rgba(95, 56, 22, 0.48)';
-          c.lineWidth = 1;
-          c.beginPath();
-          c.moveTo(x0 + 4, py);
-          c.lineTo(x0 + s - 4, py);
-          c.stroke();
+      const ph = (s - 4) / plies.length;
+      plies.forEach((col, i) => {
+        const py = y0 + 2 + i * ph;
+        c.fillStyle = col; c.fillRect(x0 + 4, py, s - 8, ph + 0.5);
+        if (i > 0) {
+          c.strokeStyle = 'rgba(95,56,22,0.45)'; c.lineWidth = 1;
+          c.beginPath(); c.moveTo(x0 + 4, py); c.lineTo(x0 + s - 4, py); c.stroke();
         }
       });
       c.restore();
       roundRectPath(c, x0 + 4, y0 + 2, s - 8, s - 4, 4);
-      c.strokeStyle = '#7c4f26';
-      c.lineWidth = 1.4;
-      c.stroke();
-    } else if (matId === 'carbon') {
+      c.strokeStyle = '#7c4f26'; c.lineWidth = 1.4; c.stroke();
+    } else {
       roundRectPath(c, x0 + 3, y0 + 3, s - 6, s - 6, 5);
-      c.save();
-      c.clip();
-      c.fillStyle = '#242c33';
-      c.fillRect(x0 + 3, y0 + 3, s - 6, s - 6);
+      c.save(); c.clip();
+      c.fillStyle = '#242c33'; c.fillRect(x0 + 3, y0 + 3, s - 6, s - 6);
       const cell = Math.max(4, s / 7);
-      for (let row = 0; row < 8; row++) {
-        for (let col = 0; col < 8; col++) {
-          const isLight = (row + col) % 2 === 0;
-          c.fillStyle = isLight ? '#434f59' : '#1b2228';
-          c.fillRect(x0 + 3 + col * cell, y0 + 3 + row * cell, cell - 0.5, cell - 0.5);
+      for (let r = 0; r < 8; r++) {
+        for (let k = 0; k < 8; k++) {
+          c.fillStyle = (r + k) % 2 === 0 ? '#45515c' : '#1b2228';
+          c.fillRect(x0 + 3 + k * cell, y0 + 3 + r * cell, cell - 0.5, cell - 0.5);
         }
       }
-      const sheen = c.createLinearGradient(x0, y0, x0 + s, y0 + s);
-      sheen.addColorStop(0, 'rgba(255,255,255,0.16)');
-      sheen.addColorStop(0.5, 'rgba(255,255,255,0)');
-      sheen.addColorStop(1, 'rgba(130,190,220,0.12)');
-      c.fillStyle = sheen;
-      c.fillRect(x0 + 3, y0 + 3, s - 6, s - 6);
       c.restore();
       roundRectPath(c, x0 + 3, y0 + 3, s - 6, s - 6, 5);
-      c.strokeStyle = '#182026';
-      c.lineWidth = 1.5;
-      c.stroke();
+      c.strokeStyle = '#182026'; c.lineWidth = 1.4; c.stroke();
     }
     c.restore();
   }
 
-  /** Inline procedural SVG thumbnail for Kotak Inspeksi */
   function specimenThumbSvg(matId) {
     if (matId === 'steel') {
-      return `<svg viewBox="0 0 36 36" width="32" height="32"><defs><linearGradient id="stG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#768d9f"/><stop offset="100%" stop-color="#485c6c"/></linearGradient></defs><path d="M5 4h26v7h-9v14h9v7H5v-7h9V11H5z" fill="url(#stG)" stroke="#2e4150" stroke-width="1.4"/></svg>`;
+      return `<svg viewBox="0 0 36 36" width="28" height="28"><path d="M5 4h26v7h-9v14h9v7H5v-7h9V11H5z" fill="#738b9d" stroke="#2e4150" stroke-width="1.5"/></svg>`;
     }
     if (matId === 'alu') {
-      return `<svg viewBox="0 0 36 36" width="32" height="32"><rect x="4" y="4" width="28" height="28" rx="4" fill="#d7e6ed" stroke="#537282" stroke-width="1.5"/><rect x="9" y="9" width="7" height="18" rx="1.5" fill="#fbfdfb" stroke="#6f8d9c" stroke-width="1.1"/><rect x="20" y="9" width="7" height="18" rx="1.5" fill="#fbfdfb" stroke="#6f8d9c" stroke-width="1.1"/></svg>`;
+      return `<svg viewBox="0 0 36 36" width="28" height="28"><rect x="4" y="4" width="28" height="28" rx="4" fill="#d7e6ed" stroke="#537282" stroke-width="1.5"/><rect x="9" y="9" width="7" height="18" rx="1.5" fill="#fbfdfb" stroke="#6f8d9c" stroke-width="1.1"/><rect x="20" y="9" width="7" height="18" rx="1.5" fill="#fbfdfb" stroke="#6f8d9c" stroke-width="1.1"/></svg>`;
     }
     if (matId === 'wood') {
-      return `<svg viewBox="0 0 36 36" width="32" height="32"><clipPath id="wdC"><rect x="5" y="4" width="26" height="28" rx="3"/></clipPath><g clip-path="url(#wdC)"><rect x="5" y="4" width="26" height="6" fill="#d8ae78"/><rect x="5" y="10" width="26" height="5.5" fill="#c7975f"/><rect x="5" y="15.5" width="26" height="5.5" fill="#dfb784"/><rect x="5" y="21" width="26" height="5.5" fill="#c3925b"/><rect x="5" y="26.5" width="26" height="6" fill="#d6ab75"/><line x1="5" y1="10" x2="31" y2="10" stroke="#7c4f26" stroke-width=".9"/><line x1="5" y1="15.5" x2="31" y2="15.5" stroke="#7c4f26" stroke-width=".9"/><line x1="5" y1="21" x2="31" y2="21" stroke="#7c4f26" stroke-width=".9"/><line x1="5" y1="26.5" x2="31" y2="26.5" stroke="#7c4f26" stroke-width=".9"/></g><rect x="5" y="4" width="26" height="28" rx="3" fill="none" stroke="#7c4f26" stroke-width="1.4"/></svg>`;
+      return `<svg viewBox="0 0 36 36" width="28" height="28"><clipPath id="wdS"><rect x="5" y="4" width="26" height="28" rx="3"/></clipPath><g clip-path="url(#wdS)"><rect x="5" y="4" width="26" height="6" fill="#d8ae78"/><rect x="5" y="10" width="26" height="5.5" fill="#c7975f"/><rect x="5" y="15.5" width="26" height="5.5" fill="#dfb784"/><rect x="5" y="21" width="26" height="5.5" fill="#c3925b"/><rect x="5" y="26.5" width="26" height="6" fill="#d6ab75"/></g><rect x="5" y="4" width="26" height="28" rx="3" fill="none" stroke="#7c4f26" stroke-width="1.4"/></svg>`;
     }
-    return `<svg viewBox="0 0 36 36" width="32" height="32"><defs><pattern id="cfP" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#1e252c"/><rect width="4" height="4" fill="#46535e"/><rect x="4" y="4" width="4" height="4" fill="#46535e"/></pattern></defs><rect x="4" y="4" width="28" height="28" rx="4" fill="url(#cfP)" stroke="#141a1f" stroke-width="1.5"/></svg>`;
+    return `<svg viewBox="0 0 36 36" width="28" height="28"><defs><pattern id="cfS" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#1e252c"/><rect width="4" height="4" fill="#46535e"/><rect x="4" y="4" width="4" height="4" fill="#46535e"/></pattern></defs><rect x="4" y="4" width="28" height="28" rx="4" fill="url(#cfS)" stroke="#141a1f" stroke-width="1.5"/></svg>`;
   }
 
-  /* =========================================================================
-   * 4. MODE 1 CANVAS RENDERER — OPTICAL LENS SCHEMATIC + RANKED BAR CHART
-   * ========================================================================= */
   function paintMode1(c, w, h) {
     const res = evaluateMode1(state.weights);
-    const compact = w < 520;
+    const compact = w < 500;
     const padX = compact ? 10 : 18;
     const innerW = w - padX * 2;
     const selMat = MATERIALS.find((m) => m.id === state.selectedId) || MATERIALS[0];
@@ -1910,491 +1217,323 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
     c.fillStyle = '#fbfcf9';
     c.fillRect(0, 0, w, h);
 
-    /* ---------- ZONE A: OPTICAL-APERTURE "LENSA PRAECISIO" SCHEMATIC ---------- */
     const lensY = compact ? 8 : 10;
-    const lensH = compact ? 194 : 196;
+    const lensH = compact ? 186 : 188;
     const lensBottom = lensY + lensH;
 
     roundRectPath(c, padX, lensY, innerW, lensH, 12);
     c.fillStyle = '#f5f9f6';
     c.fill();
-    c.strokeStyle = '#d3e1d8';
+    c.strokeStyle = '#d7e4dc';
     c.lineWidth = 1.1;
     c.stroke();
 
-    // Subtle scientific grid inside optical bench
-    c.save();
-    roundRectPath(c, padX, lensY, innerW, lensH, 12);
-    c.clip();
-    c.strokeStyle = 'rgba(130, 165, 148, 0.13)';
-    c.lineWidth = 1;
-    for (let gx = padX + 24; gx < padX + innerW; gx += 24) {
-      c.beginPath(); c.moveTo(gx, lensY); c.lineTo(gx, lensBottom); c.stroke();
-    }
-    for (let gy = lensY + 24; gy < lensBottom; gy += 24) {
-      c.beginPath(); c.moveTo(padX, gy); c.lineTo(padX + innerW, gy); c.stroke();
-    }
-    c.restore();
-
-    // Zone A header strip
     c.textAlign = 'left';
     c.textBaseline = 'top';
-    c.fillStyle = '#2d574c';
-    c.font = `760 ${compact ? 10.5 : 11.5}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText(
-      `MEKANISME LENSA PRAECISIO  ·  SAMPEL: ${selMat.name.toUpperCase()}`,
-      padX + 12,
-      lensY + 9
-    );
+    c.fillStyle = '#2c5449';
+    c.font = `750 ${compact ? 10.5 : 11.5}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText(`Cara kerja Lensa Praecisio · ${selMat.name}`, padX + 12, lensY + 9);
     if (!compact) {
       c.textAlign = 'right';
-      c.fillStyle = '#627a70';
+      c.fillStyle = '#60776d';
       c.font = '600 11px "Segoe UI", system-ui, sans-serif';
-      c.fillText('Kiri: Realitas Tetap  →  Tengah: Diafragma Nilai  →  Kanan: Skor', padX + innerW - 12, lensY + 9);
+      c.fillText('Sifat nyata tetap ada  →  Lensa memilih/memangkas  →  Skor', padX + innerW - 12, lensY + 9);
     }
 
-    // Horizontal coordinates for Zone A
-    const specCenterX = padX + (compact ? 42 : 66);
-    const specCenterY = lensY + lensH * 0.56;
-    const specSize = compact ? 42 : 54;
-    const rayStartX = specCenterX + specSize / 2 + (compact ? 8 : 14);
-    const lensCenterX = padX + innerW * (compact ? 0.56 : 0.54);
-    const focusX = padX + innerW - (compact ? 44 : 64);
-    const focusY = specCenterY;
+    const specCX = padX + (compact ? 42 : 64);
+    const specCY = lensY + lensH * 0.56;
+    const specSize = compact ? 38 : 48;
+    const rayStartX = specCX + (compact ? 36 : 52);
+    const lensCX = padX + innerW * (compact ? 0.55 : 0.53);
+    const focusX = padX + innerW - (compact ? 42 : 60);
+    const focusY = specCY;
 
-    // Clickable specimen frame on left
-    const specBoxW = compact ? 68 : 98;
-    const specBoxH = compact ? 104 : 114;
-    const specBoxX = specCenterX - specBoxW / 2;
-    const specBoxY = specCenterY - specBoxH / 2 + 4;
-    specimenHitRect = { x: specBoxX, y: specBoxY, w: specBoxW, h: specBoxH };
+    const sbW = compact ? 66 : 92;
+    const sbH = compact ? 96 : 104;
+    specimenHitRect = { x: specCX - sbW / 2, y: specCY - sbH / 2 + 4, w: sbW, h: sbH };
+    roundRectPath(c, specimenHitRect.x, specimenHitRect.y, sbW, sbH, 10);
+    c.fillStyle = '#ffffff'; c.fill();
+    c.strokeStyle = '#c8dcd0'; c.lineWidth = 1.2; c.stroke();
 
-    roundRectPath(c, specBoxX, specBoxY, specBoxW, specBoxH, 10);
-    c.fillStyle = '#ffffff';
-    c.fill();
-    c.strokeStyle = '#c4d8cc';
-    c.lineWidth = 1.2;
-    c.stroke();
-
-    drawSpecimenCanvas(c, selMat.id, specCenterX, specCenterY - 8, specSize);
-
-    c.textAlign = 'center';
-    c.textBaseline = 'top';
+    drawSpecimenCanvas(c, selMat.id, specCX, specCY - 8, specSize);
+    c.textAlign = 'center'; c.textBaseline = 'top';
     c.fillStyle = '#1f3b35';
     c.font = `740 ${compact ? 10 : 11.5}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText(compact ? selMat.shortName : selMat.name, specCenterX, specCenterY + specSize / 2 - 2);
-    c.fillStyle = '#5d746b';
-    c.font = `700 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText('DATA TETAP', specCenterX, specCenterY + specSize / 2 + 12);
+    c.fillText(compact ? selMat.short : selMat.name, specCX, specCY + specSize / 2 - 1);
+    c.fillStyle = '#5f766d';
+    c.font = `650 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText('Sifat tetap', specCX, specCY + specSize / 2 + 13);
 
-    // 4 Lane Y positions
-    const laneTop = lensY + (compact ? 47 : 46);
-    const laneSpan = lensH - (compact ? 82 : 80);
+    const laneTop = lensY + (compact ? 44 : 44);
+    const laneSpan = lensH - (compact ? 78 : 76);
     const laneY = CRITERIA.map((_, i) => laneTop + (i * laneSpan) / 3);
 
-    // Draw Biconvex Optical Lens Body at lensCenterX
-    const lensTopY = laneY[0] - 14;
-    const lensBotY = laneY[3] + 14;
-    const lensBulge = compact ? 13 : 18;
+    const lensTopY = laneY[0] - 13;
+    const lensBotY = laneY[3] + 13;
+    const lensBulge = compact ? 12 : 16;
 
     c.save();
     c.beginPath();
-    c.moveTo(lensCenterX, lensTopY);
-    c.quadraticCurveTo(lensCenterX + lensBulge, (lensTopY + lensBotY) / 2, lensCenterX, lensBotY);
-    c.quadraticCurveTo(lensCenterX - lensBulge, (lensTopY + lensBotY) / 2, lensCenterX, lensTopY);
+    c.moveTo(lensCX, lensTopY);
+    c.quadraticCurveTo(lensCX + lensBulge, (lensTopY + lensBotY) / 2, lensCX, lensBotY);
+    c.quadraticCurveTo(lensCX - lensBulge, (lensTopY + lensBotY) / 2, lensCX, lensTopY);
     c.closePath();
-    const lensGrad = c.createLinearGradient(lensCenterX - lensBulge, lensTopY, lensCenterX + lensBulge, lensBotY);
-    lensGrad.addColorStop(0, 'rgba(209, 237, 232, 0.72)');
-    lensGrad.addColorStop(0.5, 'rgba(245, 253, 251, 0.88)');
-    lensGrad.addColorStop(1, 'rgba(181, 224, 216, 0.72)');
-    c.fillStyle = lensGrad;
-    c.fill();
-    c.strokeStyle = '#539488';
-    c.lineWidth = 1.6;
-    c.stroke();
-
-    // Optical axis dashed centerline
-    c.setLineDash([3, 3]);
-    c.strokeStyle = 'rgba(83, 148, 136, 0.35)';
-    c.lineWidth = 1;
-    c.beginPath();
-    c.moveTo(lensCenterX, lensTopY - 4);
-    c.lineTo(lensCenterX, lensBotY + 4);
-    c.stroke();
-    c.setLineDash([]);
+    const lg = c.createLinearGradient(lensCX - lensBulge, lensTopY, lensCX + lensBulge, lensBotY);
+    lg.addColorStop(0, 'rgba(209,237,232,0.72)');
+    lg.addColorStop(0.5, 'rgba(246,253,251,0.9)');
+    lg.addColorStop(1, 'rgba(181,224,216,0.72)');
+    c.fillStyle = lg; c.fill();
+    c.strokeStyle = '#56978b'; c.lineWidth = 1.5; c.stroke();
     c.restore();
 
-    // Lens bottom label (cleanly inside Zone A)
-    c.textAlign = 'center';
-    c.textBaseline = 'top';
+    c.textAlign = 'center'; c.textBaseline = 'top';
     c.fillStyle = '#2d6d61';
     c.font = `750 ${compact ? 8.8 : 9.5}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText('LENSA NILAI', lensCenterX, lensBotY + 5);
+    c.fillText('LENSA NILAI', lensCX, lensBotY + 5);
 
-    // Draw 4 Physical Rays + Mechanical Aperture Shutters + Refracted Output Beams
-    const shutterHalfW = compact ? 9 : 12;
-    const detectorR = compact ? 28 : 34;
+    const shutterHalfW = compact ? 8 : 11;
+    const detR = compact ? 26 : 32;
 
     CRITERIA.forEach((cr, idx) => {
       const ly = laneY[idx];
       const targetW = state.weights[cr.key];
       const dispW = anim.displayWeights[cr.key] ?? targetW;
-      const isTrimmed = targetW === 0;
-      const normShare = res.norm[cr.key];
+      const isTrim = targetW === 0;
+      const share = res.norm[cr.key];
 
-      // 1) LEFT RAY: Objective physical reality (ALWAYS PRESENT at full fidelity!)
       c.save();
       c.beginPath();
       c.moveTo(rayStartX, ly);
-      c.lineTo(lensCenterX - shutterHalfW - 2, ly);
+      c.lineTo(lensCX - shutterHalfW - 2, ly);
       c.strokeStyle = cr.color;
       c.lineWidth = 2.6;
       c.stroke();
-
-      // Tiny arrow entering lens
-      const arrX = lensCenterX - shutterHalfW - 5;
+      const ax = lensCX - shutterHalfW - 5;
       c.beginPath();
-      c.moveTo(arrX - 4, ly - 3.5);
-      c.lineTo(arrX + 1, ly);
-      c.lineTo(arrX - 4, ly + 3.5);
+      c.moveTo(ax - 4, ly - 3.5); c.lineTo(ax + 1, ly); c.lineTo(ax - 4, ly + 3.5);
       c.stroke();
       c.restore();
 
-      // Objective physical tag on the left ray
-      const rayLabel = compact ? cr.sym : cr.shortVal(selMat);
-      c.font = `700 ${compact ? 9.5 : 10.5}px "Cascadia Code", Consolas, monospace`;
-      const tagW = Math.ceil(c.measureText(rayLabel).width) + (compact ? 10 : 12);
-      const tagH = compact ? 16 : 18;
-      const tagX = rayStartX + ((lensCenterX - shutterHalfW - 10) - rayStartX - tagW) * 0.44;
-      const tagY = ly - tagH / 2;
-      roundRectPath(c, tagX, tagY, tagW, tagH, 5);
-      c.fillStyle = '#ffffff';
-      c.fill();
-      c.strokeStyle = cr.color;
-      c.lineWidth = 1.1;
-      c.stroke();
-      c.fillStyle = '#1f332f';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText(rayLabel, tagX + tagW / 2, ly + 0.5);
+      const pillTxt = cr.rayLabel;
+      c.font = `700 ${compact ? 9.5 : 10.5}px "Segoe UI", system-ui, sans-serif`;
+      const tw = Math.ceil(c.measureText(pillTxt).width) + (compact ? 10 : 14);
+      const th = compact ? 16 : 18;
+      const tx = rayStartX + ((lensCX - shutterHalfW - 10) - rayStartX - tw) * 0.45;
+      roundRectPath(c, tx, ly - th / 2, tw, th, 6);
+      c.fillStyle = '#ffffff'; c.fill();
+      c.strokeStyle = cr.color; c.lineWidth = 1.1; c.stroke();
+      c.fillStyle = '#1f332f'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(pillTxt, tx + tw / 2, ly + 0.5);
 
-      // 2) RIGHT RAY: Refracted output beam toward Focus Detector
-      const exitX = lensCenterX + shutterHalfW + 2;
-      const targetFocusX = focusX - detectorR - 3;
+      const exitX = lensCX + shutterHalfW + 2;
+      const targetFocusX = focusX - detR - 3;
 
-      if (!isTrimmed && res.totalW > 0) {
-        const beamW = 1.4 + normShare * (compact ? 5.5 : 7.5);
+      if (!isTrim && res.totalW > 0) {
+        const bw = 1.5 + share * (compact ? 5.2 : 7.0);
         c.save();
         c.beginPath();
         c.moveTo(exitX, ly);
-        c.quadraticCurveTo((exitX + targetFocusX) * 0.55, ly, targetFocusX, focusY);
+        c.quadraticCurveTo((exitX + targetFocusX) * 0.56, ly, targetFocusX, focusY);
         c.strokeStyle = cr.color;
-        c.globalAlpha = 0.28 + normShare * 0.68;
-        c.lineWidth = beamW;
+        c.globalAlpha = 0.28 + share * 0.68;
+        c.lineWidth = bw;
         c.lineCap = 'round';
         c.stroke();
-
-        // Crisp center core line
         c.globalAlpha = 0.92;
-        c.lineWidth = Math.max(1.2, beamW * 0.36);
+        c.lineWidth = Math.max(1.2, bw * 0.36);
         c.stroke();
 
-        // Subtle traveling wave pulse dot when motion enabled
         if (!prefersReducedMotion()) {
-          const u = (anim.pulsePhase * 0.42 + idx * 0.23) % 1;
+          const u = (anim.pulsePhase * 0.40 + idx * 0.24) % 1;
           const inv = 1 - u;
-          const cxMid = (exitX + targetFocusX) * 0.55;
-          const px = inv * inv * exitX + 2 * inv * u * cxMid + u * u * targetFocusX;
+          const midX = (exitX + targetFocusX) * 0.56;
+          const px = inv * inv * exitX + 2 * inv * u * midX + u * u * targetFocusX;
           const py = inv * inv * ly + 2 * inv * u * ly + u * u * focusY;
-          c.beginPath();
-          c.arc(px, py, Math.max(2.1, beamW * 0.36), 0, Math.PI * 2);
-          c.fillStyle = '#ffffff';
-          c.fill();
-          c.strokeStyle = cr.color;
-          c.lineWidth = 1.2;
-          c.stroke();
+          c.beginPath(); c.arc(px, py, Math.max(2, bw * 0.34), 0, Math.PI * 2);
+          c.fillStyle = '#ffffff'; c.fill();
+          c.strokeStyle = cr.color; c.lineWidth = 1.2; c.stroke();
         }
         c.restore();
-
-        // Contribution readout tag along active output ray (desktop)
-        if (!compact) {
-          const contrib = selItem.parts[cr.key];
-          const midT = 0.36;
-          const inv = 1 - midT;
-          const cxMid = (exitX + targetFocusX) * 0.55;
-          const mx = inv * inv * exitX + 2 * inv * midT * cxMid + midT * midT * targetFocusX;
-          const my = inv * inv * ly + 2 * inv * midT * ly + midT * midT * focusY;
-          const pTxt = `+${fmt(contrib, 1)}`;
-          c.font = '740 10px "Cascadia Code", Consolas, monospace';
-          const pw = Math.ceil(c.measureText(pTxt).width) + 10;
-          roundRectPath(c, mx - pw / 2, my - 8.5, pw, 17, 5);
-          c.fillStyle = 'rgba(255,255,255,0.94)';
-          c.fill();
-          c.strokeStyle = cr.color;
-          c.lineWidth = 1;
-          c.stroke();
-          c.fillStyle = cr.color;
-          c.textAlign = 'center';
-          c.textBaseline = 'middle';
-          c.fillText(pTxt, mx, my + 0.5);
-        }
       } else {
-        // TRIMMED (0%): short cut-off stub + crimson TERPANGKAS indicator
         c.save();
         c.setLineDash([3, 3]);
-        c.beginPath();
-        c.moveTo(exitX + 2, ly);
-        c.lineTo(exitX + (compact ? 18 : 26), ly);
-        c.strokeStyle = 'rgba(180, 43, 35, 0.38)';
-        c.lineWidth = 1.6;
-        c.stroke();
+        c.beginPath(); c.moveTo(exitX + 2, ly); c.lineTo(exitX + (compact ? 14 : 22), ly);
+        c.strokeStyle = 'rgba(180,43,35,0.38)'; c.lineWidth = 1.6; c.stroke();
         c.setLineDash([]);
 
         const cutLbl = compact ? '✕ 0%' : '✕ TERPANGKAS';
-        c.font = `800 ${compact ? 8.5 : 9.5}px "Cascadia Code", Consolas, monospace`;
-        const cw = Math.ceil(c.measureText(cutLbl).width) + 9;
-        const ch = 16;
-        const bx = exitX + (compact ? 5 : 10);
-        roundRectPath(c, bx, ly - ch / 2, cw, ch, 4);
-        c.fillStyle = '#fdf1ef';
-        c.fill();
-        c.strokeStyle = '#b42b23';
-        c.lineWidth = 1.1;
-        c.stroke();
-        c.fillStyle = '#b42b23';
-        c.textAlign = 'center';
-        c.textBaseline = 'middle';
+        c.font = `800 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
+        const cw = Math.ceil(c.measureText(cutLbl).width) + 10;
+        const bx = exitX + (compact ? 4 : 10);
+        roundRectPath(c, bx, ly - 8, cw, 16, 4);
+        c.fillStyle = '#fdf1ef'; c.fill();
+        c.strokeStyle = '#b42b23'; c.lineWidth = 1.1; c.stroke();
+        c.fillStyle = '#b42b23'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(cutLbl, bx + cw / 2, ly + 0.5);
         c.restore();
       }
 
-      // 3) MECHANICAL SHUTTER APERTURE AT LENS PLANE
-      const maxGap = compact ? 10 : 12;
-      const openFrac = clamp(dispW / 100, 0, 1);
-      const gapHalf = (maxGap * openFrac) / 2;
-      const leafH = 6;
-      const sx = lensCenterX - shutterHalfW / 2;
-
+      const maxGap = compact ? 9 : 11;
+      const gapHalf = (maxGap * clamp(dispW / 100, 0, 1)) / 2;
+      const leafH = 5.5;
+      const sx = lensCX - shutterHalfW / 2;
       c.save();
-      if (isTrimmed) {
-        roundRectPath(c, sx - 1, ly - 8, shutterHalfW + 2, 16, 3);
-        c.fillStyle = '#b42b23';
-        c.fill();
-        c.strokeStyle = '#7e1a15';
-        c.lineWidth = 1;
-        c.stroke();
-        c.strokeStyle = '#ffffff';
-        c.lineWidth = 1.7;
+      if (isTrim) {
+        roundRectPath(c, sx - 1, ly - 7.5, shutterHalfW + 2, 15, 3);
+        c.fillStyle = '#b42b23'; c.fill();
+        c.strokeStyle = '#ffffff'; c.lineWidth = 1.6;
         c.beginPath();
-        c.moveTo(lensCenterX - 3, ly - 3);
-        c.lineTo(lensCenterX + 3, ly + 3);
-        c.moveTo(lensCenterX + 3, ly - 3);
-        c.lineTo(lensCenterX - 3, ly + 3);
+        c.moveTo(lensCX - 3, ly - 3); c.lineTo(lensCX + 3, ly + 3);
+        c.moveTo(lensCX + 3, ly - 3); c.lineTo(lensCX - 3, ly + 3);
         c.stroke();
       } else {
         c.fillStyle = '#335950';
-        roundRectPath(c, sx, ly - gapHalf - leafH, shutterHalfW, leafH, 2);
-        c.fill();
-        roundRectPath(c, sx, ly + gapHalf, shutterHalfW, leafH, 2);
-        c.fill();
+        roundRectPath(c, sx, ly - gapHalf - leafH, shutterHalfW, leafH, 2); c.fill();
+        roundRectPath(c, sx, ly + gapHalf, shutterHalfW, leafH, 2); c.fill();
         c.fillStyle = cr.color;
-        c.fillRect(lensCenterX - 2, ly - Math.max(1.5, gapHalf), 4, Math.max(3, gapHalf * 2));
+        c.fillRect(lensCX - 2, ly - Math.max(1.5, gapHalf), 4, Math.max(3, gapHalf * 2));
       }
       c.restore();
     });
 
-    // Right Focal Detector Ring (Score of inspected material)
     c.save();
-    c.beginPath();
-    c.arc(focusX, focusY, detectorR, 0, Math.PI * 2);
-    c.fillStyle = '#ffffff';
-    c.fill();
-    c.strokeStyle = res.totalW > 0 ? (selRank === 1 ? '#26776a' : '#85a79b') : '#d59f9a';
+    c.beginPath(); c.arc(focusX, focusY, detR, 0, Math.PI * 2);
+    c.fillStyle = '#ffffff'; c.fill();
+    c.strokeStyle = res.totalW > 0 ? (selRank === 1 ? '#26776a' : '#89aa9e') : '#d59f9a';
     c.lineWidth = selRank === 1 && res.totalW > 0 ? 3 : 2;
     c.stroke();
 
+    c.textAlign = 'center'; c.textBaseline = 'middle';
     if (res.totalW > 0) {
-      const dispS = anim.displayScores[selMat.id] ?? selItem.score;
+      const ds = anim.displayScores[selMat.id] ?? selItem.score;
       c.beginPath();
-      c.arc(focusX, focusY, detectorR - 4.5, -Math.PI / 2, -Math.PI / 2 + (dispS / 100) * Math.PI * 2);
+      c.arc(focusX, focusY, detR - 4, -Math.PI / 2, -Math.PI / 2 + (ds / 100) * Math.PI * 2);
       c.strokeStyle = selRank === 1 ? '#26776a' : '#658f83';
-      c.lineWidth = 3.2;
-      c.lineCap = 'round';
-      c.stroke();
+      c.lineWidth = 3; c.lineCap = 'round'; c.stroke();
 
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
       c.fillStyle = selRank === 1 ? '#175449' : '#263d37';
-      c.font = `800 ${compact ? 14 : 16.5}px "Cascadia Code", Consolas, monospace`;
-      c.fillText(fmt(dispS, 1), focusX, focusY - 4);
+      c.font = `800 ${compact ? 14 : 16.5}px "Segoe UI", system-ui, sans-serif`;
+      c.fillText(String(Math.round(ds)), focusX, focusY - 4);
       c.fillStyle = '#5c726a';
       c.font = `700 ${compact ? 9 : 10}px "Segoe UI", system-ui, sans-serif`;
-      c.fillText(`#${selRank} / 4`, focusX, focusY + 12);
+      c.fillText(`#${selRank}`, focusX, focusY + 12);
     } else {
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
       c.fillStyle = '#b42b23';
-      c.font = '800 15px "Cascadia Code", Consolas, monospace';
-      c.fillText('—', focusX, focusY - 4);
+      c.font = '800 15px "Segoe UI", system-ui, sans-serif';
+      c.fillText('—', focusX, focusY - 3);
       c.font = '700 8.5px "Segoe UI", system-ui, sans-serif';
-      c.fillText('0% SEMUA', focusX, focusY + 11);
+      c.fillText('Kosong', focusX, focusY + 11);
     }
-
-    c.textAlign = 'center';
     c.textBaseline = 'top';
-    c.fillStyle = '#5a7269';
+    c.fillStyle = '#5c736a';
     c.font = `700 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText('SKOR SAMPEL', focusX, focusY + detectorR + 6);
+    c.fillText('SKOR', focusX, focusY + detR + 5);
     c.restore();
 
-    /* ---------- ZONE B: INTERACTIVE RANKED STACKED BAR CHART (0–100) ---------- */
-    const chartHeaderY = lensBottom + (compact ? 12 : 12);
-    c.textAlign = 'left';
-    c.textBaseline = 'top';
+    const chartTop = lensBottom + 14;
+    c.textAlign = 'left'; c.textBaseline = 'top';
     c.fillStyle = '#24413b';
-    c.font = `780 ${compact ? 10.5 : 12.2}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText(compact ? 'PERINGKAT SKOR TOTAL (0–100)' : 'GRAFIK BATANG PERINGKAT SKOR TOTAL (0–100)', padX + 2, chartHeaderY);
+    c.font = `760 ${compact ? 11 : 12.5}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText('Peringkat bahan terbaik (skor 0–100)', padX + 2, chartTop);
 
     c.textAlign = 'right';
-    c.fillStyle = '#5d736a';
+    c.fillStyle = '#60776e';
     c.font = `600 ${compact ? 9.5 : 11}px "Segoe UI", system-ui, sans-serif`;
-    c.fillText(
-      res.totalW > 0
-        ? (compact ? 'Ketuk baris' : 'Klik baris bahan untuk inspeksi')
-        : (compact ? 'Geser > 0%' : 'Geser minimal 1 slider > 0%'),
-      padX + innerW - 2,
-      chartHeaderY + 1
-    );
+    c.fillText(compact ? 'Ketuk untuk periksa' : 'Klik bahan untuk periksa sifat nyatanya', padX + innerW - 2, chartTop + 1);
 
-    const listTop = chartHeaderY + 22;
-    const axisAreaH = 34;
-    const listBottom = h - axisAreaH;
+    const listTop = chartTop + 22;
+    const listBottom = h - 22;
     const rowStep = (listBottom - listTop) / MATERIALS.length;
-    const rowH = Math.max(54, rowStep - 8);
+    const rowH = Math.max(46, rowStep - 8);
 
-    const labelColW = compact ? 106 : 158;
-    const scoreColW = compact ? 50 : 64;
-    const plotX = padX + labelColW;
-    const plotW = Math.max(100, innerW - labelColW - scoreColW);
+    const labelW = compact ? 104 : 158;
+    const scoreW = compact ? 38 : 48;
+    const plotX = padX + labelW;
+    const plotW = Math.max(96, innerW - labelW - scoreW);
 
-    // Draw vertical 0..100 quantitative gridlines spanning all 4 rows
     c.save();
-    for (let tick = 0; tick <= 100; tick += 20) {
+    [0, 50, 100].forEach((tick) => {
       const tx = plotX + (tick / 100) * plotW;
-      c.beginPath();
-      c.moveTo(tx, listTop - 3);
-      c.lineTo(tx, listBottom - 4);
-      c.strokeStyle = tick === 0 ? '#aebfb5' : 'rgba(182, 200, 190, 0.55)';
-      c.lineWidth = tick === 0 ? 1.3 : 1;
-      if (tick > 0) c.setLineDash([3, 3]);
-      else c.setLineDash([]);
+      c.beginPath(); c.moveTo(tx, listTop - 2); c.lineTo(tx, listBottom - 5);
+      c.strokeStyle = 'rgba(182,200,190,0.45)'; c.lineWidth = 1;
+      if (tick > 0) c.setLineDash([3, 3]); else c.setLineDash([]);
       c.stroke();
-
       c.setLineDash([]);
-      c.fillStyle = '#60756c';
-      c.font = `650 ${compact ? 10 : 10.5}px "Cascadia Code", Consolas, monospace`;
-      c.textAlign = 'center';
-      c.textBaseline = 'top';
-      c.fillText(String(tick), tx, listBottom - 1);
-    }
-    c.fillStyle = '#4e675e';
-    c.font = `700 ${compact ? 10 : 11}px "Segoe UI", system-ui, sans-serif`;
-    c.textAlign = 'center';
-    c.fillText('Skor Total Lensa Nilai (0–100)', plotX + plotW / 2, h - 16);
+      c.fillStyle = '#73887e';
+      c.font = '600 10px "Segoe UI", system-ui, sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'top';
+      c.fillText(String(tick), tx, listBottom - 3);
+    });
     c.restore();
 
-    // Draw 4 Animated Ranked Rows (#1 top -> #4 bottom)
     mode1HitRects = [];
     const drawOrder = [...res.ranked].sort((a, b) => (a.mat.id === state.selectedId ? 1 : (b.mat.id === state.selectedId ? -1 : 0)));
 
     drawOrder.forEach((item) => {
       const m = item.mat;
       const rank = res.rankById[m.id];
-      const visualRow = anim.displayRow[m.id] ?? (rank - 1);
-      const ry = listTop + visualRow * rowStep;
+      const vRow = anim.displayRow[m.id] ?? (rank - 1);
+      const ry = listTop + vRow * rowStep;
       const isTop = res.totalW > 0 && rank === 1;
-      const isSelected = m.id === state.selectedId;
-      const isHovered = m.id === state.hoveredId;
+      const isSel = m.id === state.selectedId;
+      const isHov = m.id === state.hoveredId;
 
       mode1HitRects.push({ id: m.id, x: padX, y: ry, w: innerW, h: rowH });
 
       roundRectPath(c, padX, ry, innerW, rowH, 11);
-      if (isSelected) {
-        c.fillStyle = '#edf7f3';
-      } else if (isHovered) {
-        c.fillStyle = '#f4f9f6';
-      } else if (isTop) {
-        c.fillStyle = '#f6fbf8';
-      } else {
-        c.fillStyle = '#ffffff';
-      }
+      c.fillStyle = isSel ? '#edf7f3' : (isHov ? '#f5faf7' : (isTop ? '#f7fcf9' : '#ffffff'));
       c.fill();
-      c.strokeStyle = isSelected ? '#26776a' : (isTop ? '#78b09c' : (isHovered ? '#9ec4b4' : '#dce6df'));
-      c.lineWidth = isSelected ? 2 : (isTop ? 1.4 : 1);
+      c.strokeStyle = isSel ? '#26776a' : (isTop ? '#7db39f' : (isHov ? '#a3c7b7' : '#dce6df'));
+      c.lineWidth = isSel ? 2 : (isTop ? 1.4 : 1);
       c.stroke();
 
-      const barCenterY = ry + Math.round(rowH * 0.36);
+      const midY = ry + rowH / 2;
 
-      const rankX = padX + 18;
-      c.beginPath();
-      c.arc(rankX, barCenterY, 11, 0, Math.PI * 2);
-      c.fillStyle = isTop ? '#26776a' : (rank === 2 && res.totalW > 0 ? '#628d81' : '#e6eee9');
+      const rx = padX + 18;
+      c.beginPath(); c.arc(rx, midY, 11.5, 0, Math.PI * 2);
+      c.fillStyle = isTop ? '#26776a' : (rank === 2 && res.totalW > 0 ? '#658f83' : '#e6eee9');
       c.fill();
       c.fillStyle = (isTop || (rank === 2 && res.totalW > 0)) ? '#ffffff' : '#4a645b';
-      c.font = '800 10.5px "Cascadia Code", Consolas, monospace';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText(res.totalW > 0 ? `#${rank}` : '–', rankX, barCenterY + 0.5);
+      c.font = '800 11px "Segoe UI", system-ui, sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(res.totalW > 0 ? `#${rank}` : '–', rx, midY + 0.5);
 
-      if (!compact) {
-        drawSpecimenCanvas(c, m.id, padX + 46, barCenterY, 22);
-      }
+      if (!compact) drawSpecimenCanvas(c, m.id, padX + 46, midY, 22);
 
-      const nameX = padX + (compact ? 35 : 64);
-      c.textAlign = 'left';
-      c.textBaseline = 'middle';
-      c.fillStyle = isSelected || isTop ? '#163f36' : '#273f39';
-      c.font = `${isSelected || isTop ? 760 : 680} ${compact ? 11.5 : 13}px "Segoe UI", system-ui, sans-serif`;
-      c.fillText(compact ? m.shortName : m.name, nameX, barCenterY - (isSelected ? 5 : 0));
-
-      if (isSelected) {
+      const nx = padX + (compact ? 36 : 65);
+      c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillStyle = isSel || isTop ? '#163f36' : '#273f39';
+      c.font = `${isSel || isTop ? 760 : 680} ${compact ? 12 : 13.5}px "Segoe UI", system-ui, sans-serif`;
+      c.fillText(compact ? m.short : m.name, nx, midY - (isSel ? 6 : 0));
+      if (isSel) {
         c.fillStyle = '#247164';
-        c.font = `750 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
-        c.fillText('● DIINSPEKSI', nameX, barCenterY + 9);
+        c.font = `700 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
+        c.fillText('● Diperiksa', nx, midY + 8);
       }
 
       const barH = compact ? 18 : 22;
-      const barY = barCenterY - barH / 2;
-      roundRectPath(c, plotX, barY, plotW, barH, 6);
-      c.fillStyle = isSelected ? '#dcece5' : '#edf3ef';
+      const barY = midY - barH / 2;
+      roundRectPath(c, plotX, barY, plotW, barH, 7);
+      c.fillStyle = isSel ? '#dcece5' : '#eef4f0';
       c.fill();
 
       if (res.totalW > 0) {
-        const dispScore = clamp(anim.displayScores[m.id] ?? item.score, 0, 100);
-        const totalBarW = (dispScore / 100) * plotW;
-        const scaleRatio = item.score > 1e-6 ? dispScore / item.score : 0;
-
+        const ds = clamp(anim.displayScores[m.id] ?? item.score, 0, 100);
+        const totalBarW = (ds / 100) * plotW;
+        const ratio = item.score > 1e-6 ? ds / item.score : 0;
         if (totalBarW > 1) {
           c.save();
-          roundRectPath(c, plotX, barY, Math.max(4, totalBarW), barH, 6);
+          roundRectPath(c, plotX, barY, Math.max(5, totalBarW), barH, 7);
           c.clip();
           let curX = plotX;
           CRITERIA.forEach((cr) => {
-            const segScore = item.parts[cr.key] * scaleRatio;
-            const segW = (segScore / 100) * plotW;
-            if (segW > 0.35) {
+            const segW = ((item.parts[cr.key] * ratio) / 100) * plotW;
+            if (segW > 0.4) {
               c.fillStyle = cr.color;
               c.fillRect(curX, barY, segW + 0.6, barH);
               if (curX > plotX + 1) {
-                c.fillStyle = 'rgba(255,255,255,0.65)';
+                c.fillStyle = 'rgba(255,255,255,0.6)';
                 c.fillRect(curX, barY, 1.2, barH);
-              }
-              if (segW >= (compact ? 28 : 34)) {
-                c.fillStyle = '#ffffff';
-                c.font = `740 ${compact ? 9 : 10}px "Cascadia Code", Consolas, monospace`;
-                c.textAlign = 'center';
-                c.textBaseline = 'middle';
-                c.fillText(fmt(segScore, 0), curX + segW / 2, barY + barH / 2 + 0.5);
               }
               curX += segW;
             }
@@ -2403,244 +1542,40 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
         }
       }
 
-      const scoreRightX = padX + innerW - 10;
-      c.textAlign = 'right';
-      c.textBaseline = 'middle';
+      c.textAlign = 'right'; c.textBaseline = 'middle';
       if (res.totalW > 0) {
-        const dispScore = anim.displayScores[m.id] ?? item.score;
-        c.fillStyle = isTop ? '#196152' : '#2d453e';
-        c.font = `800 ${compact ? 12.5 : 14.5}px "Cascadia Code", Consolas, monospace`;
-        c.fillText(fmt(dispScore, 1), scoreRightX, barCenterY);
+        const ds = anim.displayScores[m.id] ?? item.score;
+        c.fillStyle = isTop ? '#196152' : '#314942';
+        c.font = `800 ${compact ? 13 : 15}px "Segoe UI", system-ui, sans-serif`;
+        c.fillText(String(Math.round(ds)), padX + innerW - 10, midY);
       } else {
         c.fillStyle = '#b42b23';
-        c.font = '800 13px "Cascadia Code", Consolas, monospace';
-        c.fillText('—', scoreRightX, barCenterY);
+        c.font = '800 13px "Segoe UI", system-ui, sans-serif';
+        c.fillText('—', padX + innerW - 10, midY);
       }
-
-      const factY = ry + rowH - (compact ? 15 : 16);
-      const facts = CRITERIA.map((cr) => ({
-        key: cr.key,
-        text: compact ? cr.shortVal(m).replace(' MPa', '').replace('Biaya ', '') : cr.shortVal(m)
-      }));
-      c.font = `600 ${compact ? 9.5 : 10.5}px "Cascadia Code", Consolas, monospace`;
-      c.textAlign = 'left';
-      c.textBaseline = 'middle';
-      let fx = compact ? padX + 12 : plotX;
-      const sep = compact ? ' · ' : '  ·  ';
-      const sepW = c.measureText(sep).width;
-
-      facts.forEach((f, fIdx) => {
-        const isCut = state.weights[f.key] === 0;
-        c.fillStyle = isCut ? '#b44840' : '#4f695f';
-        const tw = c.measureText(f.text).width;
-        if (fx + tw <= padX + innerW - 8) {
-          c.fillText(f.text, fx, factY);
-          if (isCut) {
-            c.save();
-            c.beginPath();
-            c.moveTo(fx, factY);
-            c.lineTo(fx + tw, factY);
-            c.strokeStyle = '#b42b23';
-            c.lineWidth = 1.2;
-            c.stroke();
-            c.restore();
-          }
-          fx += tw;
-          if (fIdx < facts.length - 1 && fx + sepW < padX + innerW - 12) {
-            c.fillStyle = '#a4b5ac';
-            c.fillText(sep, fx, factY);
-            fx += sepW;
-          }
-        }
-      });
     });
   }
 
-  /* =========================================================================
-   * 5. SYNCHRONIZED ASHBY FIXED-REALITY SVG SCATTER PLOTS
-   * ========================================================================= */
-  function renderAshbyPlots(res) {
-    const topId = res.totalW > 0 ? res.sorted[0].mat.id : null;
-    renderAshbyMech(res, topId);
-    renderAshbyEco(res, topId);
-  }
-
-  function renderAshbyMech(res, topId) {
-    const svg = $('ashbyMechSvg');
-    const padL = 44, padR = 16, padT = 18, padB = 34;
-    const W = 360, H = 226;
-    const pw = W - padL - padR;
-    const ph = H - padT - padB;
-
-    const xOf = (rho) => padL + (rho / 8500) * pw;
-    const yOf = (sigma) => padT + ph - (sigma / 660) * ph;
-
-    const strCut = state.weights.strength === 0;
-    const ligCut = state.weights.light === 0;
-
-    let out = '';
-    [0, 2000, 4000, 6000, 8000].forEach((rv) => {
-      const xx = xOf(rv);
-      out += `<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${padT + ph}" stroke="#e3ece6" stroke-width="1"/>`;
-      out += `<text x="${xx.toFixed(1)}" y="${padT + ph + 13}" text-anchor="middle" font-size="9.5" fill="${ligCut ? '#b42b23' : '#61766d'}" font-family="Consolas,monospace">${rv === 0 ? '0' : (rv / 1000) + 'k'}</text>`;
-    });
-    [0, 150, 300, 450, 600].forEach((sv) => {
-      const yy = yOf(sv);
-      out += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${padL + pw}" y2="${yy.toFixed(1)}" stroke="#e3ece6" stroke-width="1"/>`;
-      out += `<text x="${padL - 6}" y="${(yy + 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="${strCut ? '#b42b23' : '#61766d'}" font-family="Consolas,monospace">${sv}</text>`;
-    });
-
-    out += `<line x1="${padL}" y1="${padT + ph}" x2="${padL + pw}" y2="${padT + ph}" stroke="${ligCut ? '#b42b23' : '#8ea69a'}" stroke-width="${ligCut ? 2 : 1.3}" ${ligCut ? 'stroke-dasharray="5 3"' : ''}/>`;
-    out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + ph}" stroke="${strCut ? '#b42b23' : '#8ea69a'}" stroke-width="${strCut ? 2 : 1.3}" ${strCut ? 'stroke-dasharray="5 3"' : ''}/>`;
-
-    out += `<text x="${padL + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="${ligCut ? '#b42b23' : '#3d574f'}">← Lebih ringan · Massa jenis ρ (kg/m³)${ligCut ? ' [TERPANGKAS]' : ''}</text>`;
-    out += `<text x="12" y="${padT + ph / 2}" text-anchor="middle" font-size="10" font-weight="700" fill="${strCut ? '#b42b23' : '#3d574f'}" transform="rotate(-90 12 ${padT + ph / 2})">σ (MPa) ↑${strCut ? ' [TERPANGKAS]' : ''}</text>`;
-
-    if (strCut && ligCut) {
-      out += `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="rgba(180,43,35,0.06)"/>`;
-    }
-
-    const sel = MATERIALS.find((m) => m.id === state.selectedId);
-    if (sel) {
-      const sx = xOf(sel.rho), sy = yOf(sel.sigma);
-      out += `<line x1="${sx.toFixed(1)}" y1="${padT}" x2="${sx.toFixed(1)}" y2="${padT + ph}" stroke="#26776a" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>`;
-      out += `<line x1="${padL}" y1="${sy.toFixed(1)}" x2="${padL + pw}" y2="${sy.toFixed(1)}" stroke="#26776a" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>`;
-    }
-
-    MATERIALS.forEach((m) => {
-      const cx = xOf(m.rho);
-      const cy = yOf(m.sigma);
-      const isTop = m.id === topId;
-      const isSel = m.id === state.selectedId;
-      const rk = res.rankById[m.id];
-      const lbl = m.ashbyMechLabel;
-
-      out += `<g class="plot-point" data-pick-mat="${m.id}" tabindex="0" role="button" aria-label="Inspeksi ${m.name}: kekuatan ${m.sigma} MPa, massa jenis ${m.rho} kg per meter kubik">`;
-      if (isTop) {
-        out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11" fill="rgba(38,119,106,0.16)" stroke="#26776a" stroke-width="1.8"/>`;
-      }
-      if (isSel) {
-        out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="none" stroke="#1b5c52" stroke-width="1.6" stroke-dasharray="2.5 2"/>`;
-      }
-      out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.2" fill="${isTop ? '#26776a' : m.accent}" stroke="#ffffff" stroke-width="1.6"/>`;
-      out += `<text x="${(cx + lbl.dx).toFixed(1)}" y="${(cy + lbl.dy).toFixed(1)}" text-anchor="${lbl.anchor}" font-size="10.5" font-weight="${isTop || isSel ? '780' : '650'}" fill="${isTop ? '#175449' : '#2a423b'}">${m.shortName}${res.totalW > 0 ? ` (#${rk})` : ''}</text>`;
-      out += `</g>`;
-    });
-
-    svg.innerHTML = out;
-    bindSvgPickers(svg);
-  }
-
-  function renderAshbyEco(res, topId) {
-    const svg = $('ashbyEcoSvg');
-    const padL = 44, padR = 16, padT = 18, padB = 34;
-    const W = 360, H = 226;
-    const pw = W - padL - padR;
-    const ph = H - padT - padB;
-
-    const logXMin = Math.log10(0.7), logXMax = Math.log10(30);
-    const logYMin = Math.log10(0.22), logYMax = Math.log10(42);
-    const xOf = (cost) => padL + ((Math.log10(cost) - logXMin) / (logXMax - logXMin)) * pw;
-    const yOf = (co2) => padT + ph - ((Math.log10(co2) - logYMin) / (logYMax - logYMin)) * ph;
-
-    const costCut = state.weights.cost === 0;
-    const ecoCut = state.weights.eco === 0;
-
-    let out = '';
-    [1, 2, 5, 10, 25].forEach((cv) => {
-      const xx = xOf(cv);
-      out += `<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${padT + ph}" stroke="#e3ece6" stroke-width="1"/>`;
-      out += `<text x="${xx.toFixed(1)}" y="${padT + ph + 13}" text-anchor="middle" font-size="9.5" fill="${costCut ? '#b42b23' : '#61766d'}" font-family="Consolas,monospace">${cv}×</text>`;
-    });
-    [0.3, 1, 3, 10, 30].forEach((ev) => {
-      const yy = yOf(ev);
-      out += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${padL + pw}" y2="${yy.toFixed(1)}" stroke="#e3ece6" stroke-width="1"/>`;
-      out += `<text x="${padL - 6}" y="${(yy + 3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="${ecoCut ? '#b42b23' : '#61766d'}" font-family="Consolas,monospace">${ev === 0.3 ? '0,3' : ev}</text>`;
-    });
-
-    out += `<line x1="${padL}" y1="${padT + ph}" x2="${padL + pw}" y2="${padT + ph}" stroke="${costCut ? '#b42b23' : '#8ea69a'}" stroke-width="${costCut ? 2 : 1.3}" ${costCut ? 'stroke-dasharray="5 3"' : ''}/>`;
-    out += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + ph}" stroke="${ecoCut ? '#b42b23' : '#8ea69a'}" stroke-width="${ecoCut ? 2 : 1.3}" ${ecoCut ? 'stroke-dasharray="5 3"' : ''}/>`;
-
-    out += `<text x="${padL + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="${costCut ? '#b42b23' : '#3d574f'}">← Lebih murah · Biaya (× baja, log)${costCut ? ' [TERPANGKAS]' : ''}</text>`;
-    out += `<text x="12" y="${padT + ph / 2}" text-anchor="middle" font-size="10" font-weight="700" fill="${ecoCut ? '#b42b23' : '#3d574f'}" transform="rotate(-90 12 ${padT + ph / 2})">CO₂ (kg/kg, log)${ecoCut ? ' [TERPANGKAS]' : ''}</text>`;
-
-    if (costCut && ecoCut) {
-      out += `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="rgba(180,43,35,0.06)"/>`;
-    }
-
-    const sel = MATERIALS.find((m) => m.id === state.selectedId);
-    if (sel) {
-      const sx = xOf(sel.costMult), sy = yOf(sel.co2);
-      out += `<line x1="${sx.toFixed(1)}" y1="${padT}" x2="${sx.toFixed(1)}" y2="${padT + ph}" stroke="#26776a" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>`;
-      out += `<line x1="${padL}" y1="${sy.toFixed(1)}" x2="${padL + pw}" y2="${sy.toFixed(1)}" stroke="#26776a" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>`;
-    }
-
-    MATERIALS.forEach((m) => {
-      const cx = xOf(m.costMult);
-      const cy = yOf(m.co2);
-      const isTop = m.id === topId;
-      const isSel = m.id === state.selectedId;
-      const rk = res.rankById[m.id];
-      const lbl = m.ashbyEcoLabel;
-
-      out += `<g class="plot-point" data-pick-mat="${m.id}" tabindex="0" role="button" aria-label="Inspeksi ${m.name}: biaya ${fmt(m.costMult, 1)} kali baja, emisi ${fmt(m.co2, 2)} kg CO2 per kg">`;
-      if (isTop) {
-        out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11" fill="rgba(38,119,106,0.16)" stroke="#26776a" stroke-width="1.8"/>`;
-      }
-      if (isSel) {
-        out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="none" stroke="#1b5c52" stroke-width="1.6" stroke-dasharray="2.5 2"/>`;
-      }
-      out += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.2" fill="${isTop ? '#26776a' : m.accent}" stroke="#ffffff" stroke-width="1.6"/>`;
-      out += `<text x="${(cx + lbl.dx).toFixed(1)}" y="${(cy + lbl.dy).toFixed(1)}" text-anchor="${lbl.anchor}" font-size="10.5" font-weight="${isTop || isSel ? '780' : '650'}" fill="${isTop ? '#175449' : '#2a423b'}">${m.shortName}${res.totalW > 0 ? ` (#${rk})` : ''}</text>`;
-      out += `</g>`;
-    });
-
-    svg.innerHTML = out;
-    bindSvgPickers(svg);
-  }
-
-  function bindSvgPickers(svg) {
-    svg.querySelectorAll('[data-pick-mat]').forEach((el) => {
-      const pick = () => selectMaterial(el.dataset.pickMat);
-      el.addEventListener('click', pick);
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
-      });
-    });
-  }
-
-  /* =========================================================================
-   * 6. MODE 2 CANVAS RENDERER (PRESERVED INTACT)
-   * ========================================================================= */
   function paintMode2(c, w, h) {
     const { series, current } = calcMode2();
     const sc = SCENARIOS[state.scenario];
     const compact = w < 540;
+    c.fillStyle = '#fbfcf9'; c.fillRect(0, 0, w, h);
 
-    c.fillStyle = '#fbfcf9';
-    c.fillRect(0, 0, w, h);
-
-    const padL = compact ? 50 : 62;
-    const padR = compact ? 18 : 30;
-
+    const padL = compact ? 50 : 62, padR = compact ? 18 : 30;
     c.fillStyle = '#25423b';
     c.font = `760 ${compact ? 13.5 : 15}px "Segoe UI", system-ui, sans-serif`;
-    c.textAlign = 'left';
-    c.textBaseline = 'top';
+    c.textAlign = 'left'; c.textBaseline = 'top';
     c.fillText(`${sc.name} · ${GOODHART_PRESETS[state.gpreset].title}`, padL, 14);
 
     c.fillStyle = '#62766d';
     c.font = `500 ${compact ? 11 : 12}px "Segoe UI", system-ui, sans-serif`;
-    const subMsg = state.gpreset === 'healthy' ? sc.healthyNote
-      : (state.gpreset === 'drift' ? sc.driftNote : sc.extremeNote);
+    const subMsg = state.gpreset === 'healthy' ? sc.healthyNote : (state.gpreset === 'drift' ? sc.driftNote : sc.extremeNote);
     const subLines = wrapLines(c, subMsg, w - padL - padR);
     subLines.forEach((ln, idx) => c.fillText(ln, padL, 35 + idx * 15));
 
-    const padT = 40 + subLines.length * 15 + 14;
-    const padB = 48;
-    const gw = w - padL - padR;
-    const gh = Math.max(140, h - padT - padB);
-
+    const padT = 40 + subLines.length * 15 + 14, padB = 48;
+    const gw = w - padL - padR, gh = Math.max(140, h - padT - padB);
     const xOf = (t) => padL + (t / 20) * gw;
     const yOf = (val) => padT + gh - (val / 100) * gh;
 
@@ -2648,153 +1583,108 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
       const yy = yOf(yv);
       c.beginPath(); c.moveTo(padL, yy); c.lineTo(padL + gw, yy);
       c.strokeStyle = yv === 0 ? '#baccc1' : 'rgba(204,218,210,0.65)';
-      c.lineWidth = yv === 0 ? 1.5 : 1;
-      c.stroke();
-      c.fillStyle = '#6d8076';
-      c.font = '600 11px "Cascadia Code", Consolas, monospace';
+      c.lineWidth = yv === 0 ? 1.5 : 1; c.stroke();
+      c.fillStyle = '#6d8076'; c.font = '600 11px "Segoe UI", system-ui, sans-serif';
       c.textAlign = 'right'; c.textBaseline = 'middle';
       c.fillText(String(yv), padL - 9, yy);
     }
-
     for (let t = 0; t <= 20; t += 5) {
       const xx = xOf(t);
       c.beginPath(); c.moveTo(xx, padT); c.lineTo(xx, padT + gh);
       c.strokeStyle = t === 0 ? '#baccc1' : 'rgba(204,218,210,0.45)';
-      c.lineWidth = t === 0 ? 1.5 : 1;
-      c.stroke();
-      c.fillStyle = '#6d8076';
-      c.font = '600 11px "Segoe UI", system-ui, sans-serif';
+      c.lineWidth = t === 0 ? 1.5 : 1; c.stroke();
+      c.fillStyle = '#6d8076'; c.font = '600 11px "Segoe UI", system-ui, sans-serif';
       c.textAlign = 'center'; c.textBaseline = 'top';
       c.fillText(t === 0 ? 'Awal' : `Tahap ${t}`, xx, padT + gh + 9);
     }
-
-    c.fillStyle = '#476258';
-    c.font = '700 11.5px "Segoe UI", system-ui, sans-serif';
+    c.fillStyle = '#476258'; c.font = '700 11.5px "Segoe UI", system-ui, sans-serif';
     c.textAlign = 'center'; c.textBaseline = 'top';
     c.fillText('Perjalanan Evaluasi', padL + gw / 2, h - 18);
-
-    c.save();
-    c.translate(14, padT + gh / 2);
-    c.rotate(-Math.PI / 2);
-    c.fillText('Skor (0–100)', 0, 0);
-    c.restore();
+    c.save(); c.translate(14, padT + gh / 2); c.rotate(-Math.PI / 2); c.fillText('Skor (0–100)', 0, 0); c.restore();
 
     const maxIdx = Math.round(clamp(state.cycle, 1, 20));
-
     if (state.revealCurtain) {
-      c.save();
-      c.beginPath();
+      c.save(); c.beginPath();
       for (let i = 0; i <= maxIdx; i++) {
         const pt = series[i];
-        if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.metric));
-        else c.lineTo(xOf(pt.t), yOf(pt.metric));
+        if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.metric)); else c.lineTo(xOf(pt.t), yOf(pt.metric));
       }
-      for (let i = maxIdx; i >= 0; i--) {
-        const pt = series[i];
-        c.lineTo(xOf(pt.t), yOf(pt.real));
-      }
+      for (let i = maxIdx; i >= 0; i--) c.lineTo(xOf(series[i].t), yOf(series[i].real));
       c.closePath();
-      c.fillStyle = current.gap > 8 ? 'rgba(184, 76, 61, 0.14)' : 'rgba(53, 121, 110, 0.10)';
-      c.fill();
-      c.restore();
+      c.fillStyle = current.gap > 8 ? 'rgba(184,76,61,0.14)' : 'rgba(53,121,110,0.10)';
+      c.fill(); c.restore();
     }
 
-    c.save();
-    c.beginPath();
+    c.save(); c.beginPath();
     for (let i = 0; i <= maxIdx; i++) {
       const pt = series[i];
-      if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.metric));
-      else c.lineTo(xOf(pt.t), yOf(pt.metric));
+      if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.metric)); else c.lineTo(xOf(pt.t), yOf(pt.metric));
     }
-    c.strokeStyle = '#26776a';
-    c.lineWidth = 3.2;
-    c.lineCap = 'round';
-    c.lineJoin = 'round';
-    c.stroke();
-    c.restore();
+    c.strokeStyle = '#26776a'; c.lineWidth = 3.2; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); c.restore();
 
     if (state.revealCurtain) {
-      c.save();
-      c.beginPath();
+      c.save(); c.beginPath();
       for (let i = 0; i <= maxIdx; i++) {
         const pt = series[i];
-        if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.real));
-        else c.lineTo(xOf(pt.t), yOf(pt.real));
+        if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.real)); else c.lineTo(xOf(pt.t), yOf(pt.real));
       }
-      c.strokeStyle = '#b42b23';
-      c.lineWidth = 3;
-      c.setLineDash([7, 5]);
-      c.lineCap = 'round';
-      c.stroke();
-      c.restore();
+      c.strokeStyle = '#b42b23'; c.lineWidth = 3; c.setLineDash([7, 5]); c.lineCap = 'round'; c.stroke(); c.restore();
     }
 
-    const cx = xOf(current.t);
-    const my = yOf(current.metric);
-    const ry = yOf(current.real);
-
-    const minPillY = padT + 14;
-    const maxPillY = padT + gh - 14;
-    let mLabelY = clamp(my - (state.revealCurtain ? 16 : 0), minPillY, maxPillY);
-    let rLabelY = clamp(ry + 16, minPillY, maxPillY);
-    if (state.revealCurtain && rLabelY - mLabelY < 28) {
-      const mid = (mLabelY + rLabelY) / 2;
-      mLabelY = clamp(mid - 15, minPillY, maxPillY - 28);
-      rLabelY = clamp(mLabelY + 30, minPillY + 28, maxPillY);
+    const cx = xOf(current.t), my = yOf(current.metric), ry = yOf(current.real);
+    const minY = padT + 14, maxY = padT + gh - 14;
+    let mLY = clamp(my - (state.revealCurtain ? 16 : 0), minY, maxY);
+    let rLY = clamp(ry + 16, minY, maxY);
+    if (state.revealCurtain && rLY - mLY < 28) {
+      const mid = (mLY + rLY) / 2;
+      mLY = clamp(mid - 15, minY, maxY - 28);
+      rLY = clamp(mLY + 30, minY + 28, maxY);
     }
 
     if (state.revealCurtain && current.gap > 6) {
-      c.save();
-      c.beginPath(); c.moveTo(cx, my + 7); c.lineTo(cx, ry - 7);
+      c.save(); c.beginPath(); c.moveTo(cx, my + 7); c.lineTo(cx, ry - 7);
       c.strokeStyle = '#b42b23'; c.lineWidth = 2; c.stroke();
       const midY = (my + ry) / 2;
       if (Math.abs(ry - my) >= 56) {
         const dText = `Distorsi +${fmt(current.gap, 1)}`;
         c.font = '740 11.5px "Segoe UI", system-ui, sans-serif';
-        const boxW = Math.ceil(c.measureText(dText).width) + 20;
-        const boxH = 24;
-        const bx = cx > padL + gw * 0.62 ? cx - boxW - 12 : cx + 12;
-        roundRectPath(c, bx, midY - boxH / 2, boxW, boxH, 8);
-        c.fillStyle = '#fdf1ee'; c.fill();
-        c.strokeStyle = '#e5b8b0'; c.lineWidth = 1; c.stroke();
+        const bw = Math.ceil(c.measureText(dText).width) + 20, bh = 24;
+        const bx = cx > padL + gw * 0.62 ? cx - bw - 12 : cx + 12;
+        roundRectPath(c, bx, midY - bh / 2, bw, bh, 8);
+        c.fillStyle = '#fdf1ee'; c.fill(); c.strokeStyle = '#e5b8b0'; c.lineWidth = 1; c.stroke();
         c.fillStyle = '#9e382a'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(dText, bx + boxW / 2, midY + 0.5);
+        c.fillText(dText, bx + bw / 2, midY + 0.5);
       }
       c.restore();
     }
 
-    drawPointLabel(c, cx, my, '#26776a', `Laporan: ${fmt(current.metric, 1)}`, padL, padL + gw, mLabelY);
+    drawPointLabel(c, cx, my, '#26776a', `Laporan: ${fmt(current.metric, 1)}`, padL, padL + gw, mLY);
     if (state.revealCurtain) {
-      drawPointLabel(c, cx, ry, '#b42b23', `Nyata: ${fmt(current.real, 1)}`, padL, padL + gw, rLabelY);
+      drawPointLabel(c, cx, ry, '#b42b23', `Nyata: ${fmt(current.real, 1)}`, padL, padL + gw, rLY);
     } else {
-      const hintText = 'Nyalakan "Buka tirai" di kanan untuk melihat kualitas nyata';
+      const hint = 'Nyalakan "Buka tirai" di kanan untuk melihat kualitas nyata';
       c.font = `680 ${compact ? 11 : 12}px "Segoe UI", system-ui, sans-serif`;
-      const maxHintW = Math.min(310, gw - 16);
-      const hintLines = wrapLines(c, hintText, maxHintW - 20);
-      const bw = Math.min(maxHintW, Math.ceil(Math.max(...hintLines.map((l) => c.measureText(l).width))) + 22);
-      const bh = hintLines.length * 15 + 14;
-      const bx = padL + gw - bw - 8;
-      const by = padT + gh - bh - 8;
+      const maxHW = Math.min(310, gw - 16);
+      const hLines = wrapLines(c, hint, maxHW - 20);
+      const bw = Math.min(maxHW, Math.ceil(Math.max(...hLines.map((l) => c.measureText(l).width))) + 22);
+      const bh = hLines.length * 15 + 14;
+      const bx = padL + gw - bw - 8, by = padT + gh - bh - 8;
       roundRectPath(c, bx, by, bw, bh, 9);
-      c.fillStyle = 'rgba(249, 243, 232, 0.96)'; c.fill();
-      c.strokeStyle = '#dfc8a8'; c.lineWidth = 1.2; c.stroke();
+      c.fillStyle = 'rgba(249,243,232,0.96)'; c.fill(); c.strokeStyle = '#dfc8a8'; c.lineWidth = 1.2; c.stroke();
       c.fillStyle = '#8b5c2b'; c.textAlign = 'center'; c.textBaseline = 'top';
-      hintLines.forEach((ln, idx) => c.fillText(ln, bx + bw / 2, by + 7 + idx * 15));
+      hLines.forEach((ln, idx) => c.fillText(ln, bx + bw / 2, by + 7 + idx * 15));
     }
   }
 
   function drawPointLabel(c, x, y, color, text, minX, maxX, pillCenterY) {
     c.save();
     c.beginPath(); c.arc(x, y, 6, 0, Math.PI * 2);
-    c.fillStyle = '#ffffff'; c.fill();
-    c.strokeStyle = color; c.lineWidth = 3; c.stroke();
+    c.fillStyle = '#ffffff'; c.fill(); c.strokeStyle = color; c.lineWidth = 3; c.stroke();
     c.font = '740 12px "Segoe UI", system-ui, sans-serif';
     const tw = Math.ceil(c.measureText(text).width) + 18;
     const lx = x + tw + 12 > maxX ? Math.max(minX + 4, x - tw - 10) : x + 10;
-    const ly = pillCenterY - 12;
-    roundRectPath(c, lx, ly, tw, 24, 7);
-    c.fillStyle = 'rgba(255,255,255,0.96)'; c.fill();
-    c.strokeStyle = color; c.lineWidth = 1.2; c.stroke();
+    roundRectPath(c, lx, pillCenterY - 12, tw, 24, 7);
+    c.fillStyle = 'rgba(255,255,255,0.96)'; c.fill(); c.strokeStyle = color; c.lineWidth = 1.2; c.stroke();
     c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(text, lx + tw / 2, pillCenterY + 0.5);
     c.restore();
@@ -2809,40 +1699,19 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
     else paintMode2(ctx, w, h);
   }
 
-  /* =========================================================================
-   * 7. DOM CONTROLS BUILDERS & LIVE SYNCHRONIZATION
-   * ========================================================================= */
-  function buildMode1Controls() {
-    const sliderHost = $('sliderControls');
-    sliderHost.innerHTML = CRITERIA.map((cr) => `
-      <div class="slider-item" id="sliderItem_${cr.key}">
+  function buildControls() {
+    $('sliderControls').innerHTML = CRITERIA.map((cr) => `
+      <div class="slider-item" id="sItem_${cr.key}">
         <div class="slider-top">
-          <div class="slider-label-group">
-            <span class="crit-swatch" style="background:${cr.color}" aria-hidden="true"></span>
+          <div class="slider-label-wrap">
+            <span class="dot" style="background:${cr.color}" aria-hidden="true"></span>
             <label class="slider-label" for="slider_${cr.key}">${cr.label}</label>
-            <span class="slider-sym">(${cr.sym})</span>
           </div>
-          <span class="slider-val-badge" id="sliderBadge_${cr.key}">50%</span>
+          <span class="slider-badge" id="sBadge_${cr.key}">50%</span>
         </div>
         <div class="slider-row">
-          <input
-            id="slider_${cr.key}"
-            class="weight-range"
-            type="range"
-            min="0"
-            max="100"
-            step="1"
-            value="${state.weights[cr.key]}"
-            style="--thumb-color:${cr.color}"
-            aria-label="Bobot ${cr.label} dari 0 sampai 100 persen"
-          />
-          <button
-            type="button"
-            class="quick-trim-btn"
-            id="trimBtn_${cr.key}"
-            data-trim-key="${cr.key}"
-            title="Pangkas ke 0% atau pulihkan bobot"
-          >0%</button>
+          <input id="slider_${cr.key}" class="weight-range" type="range" min="0" max="100" step="1" value="${state.weights[cr.key]}" style="--thumb-color:${cr.color}" aria-label="Pentingnya ${cr.label} dari 0 sampai 100 persen" />
+          <button type="button" class="trim-toggle" id="sTrim_${cr.key}" title="Abaikan (0%) atau aktifkan kembali">0%</button>
         </div>
       </div>
     `).join('');
@@ -2852,46 +1721,31 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
       inp.addEventListener('input', () => {
         anim.playing = false;
         state.weights[cr.key] = Number(inp.value);
-        state.preset = detectMatchingPreset(state.weights);
+        state.preset = detectPreset(state.weights);
         syncUI();
         scheduleFrame();
       });
-
-      const trimBtn = $(`trimBtn_${cr.key}`);
-      trimBtn.addEventListener('click', () => {
+      $(`sTrim_${cr.key}`).addEventListener('click', () => {
         anim.playing = false;
         state.weights[cr.key] = state.weights[cr.key] === 0 ? 60 : 0;
-        state.preset = detectMatchingPreset(state.weights);
+        state.preset = detectPreset(state.weights);
         syncUI();
         scheduleFrame();
       });
     });
 
-    $('matPickButtons').innerHTML = MATERIALS.map((m) => `
-      <button type="button" class="mat-chip" data-mat-chip="${m.id}" aria-pressed="false">
-        <span class="rank-mini" id="chipRank_${m.id}">#1</span>
-        <span>${m.name}</span>
-      </button>
-    `).join('');
-
     $('inspectTabs').innerHTML = MATERIALS.map((m) => `
-      <button type="button" class="inspect-tab" role="tab" data-inspect-tab="${m.id}" aria-selected="false">${m.shortName}</button>
+      <button type="button" class="inspect-tab" role="tab" data-tab-mat="${m.id}" aria-selected="false">${m.short}</button>
     `).join('');
-
-    document.querySelectorAll('[data-mat-chip], [data-inspect-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.matChip || btn.dataset.inspectTab;
-        selectMaterial(id);
-      });
+    document.querySelectorAll('[data-tab-mat]').forEach((btn) => {
+      btn.addEventListener('click', () => selectMaterial(btn.dataset.tabMat));
     });
   }
 
-  function detectMatchingPreset(w) {
-    for (const key of PRESET_ORDER) {
-      const pw = LENS_PRESETS[key].weights;
-      if (pw.strength === w.strength && pw.light === w.light && pw.cost === w.cost && pw.eco === w.eco) {
-        return key;
-      }
+  function detectPreset(w) {
+    for (const k of PRESET_ORDER) {
+      const pw = PRESETS[k].weights;
+      if (pw.strength === w.strength && pw.light === w.light && pw.cost === w.cost && pw.eco === w.eco) return k;
     }
     return '';
   }
@@ -2903,228 +1757,133 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
     paint();
   }
 
-  function applyPreset(presetKey, autoFocusWinner = true) {
-    if (!LENS_PRESETS[presetKey]) return;
-    state.preset = presetKey;
-    state.weights = { ...LENS_PRESETS[presetKey].weights };
-    if (autoFocusWinner) {
-      const res = evaluateMode1(state.weights);
-      if (res.totalW > 0) state.selectedId = res.sorted[0].mat.id;
-    }
+  function applyPreset(key) {
+    if (!PRESETS[key]) return;
+    state.preset = key;
+    state.weights = { ...PRESETS[key].weights };
+    const res = evaluateMode1(state.weights);
+    if (res.totalW > 0) state.selectedId = res.sorted[0].mat.id;
     syncUI();
     scheduleFrame();
+  }
+
+  function joinList(arr) {
+    if (arr.length <= 1) return arr[0] || '';
+    if (arr.length === 2) return `${arr[0]} dan ${arr[1]}`;
+    return `${arr.slice(0, -1).join(', ')}, dan ${arr[arr.length - 1]}`;
   }
 
   function syncUI() {
     const m1 = state.mode === 1;
     $('tabMode1').setAttribute('aria-selected', String(m1));
     $('tabMode2').setAttribute('aria-selected', String(!m1));
-    $('lensStrip').classList.toggle('hidden', !m1);
-    $('ashbySection').classList.toggle('hidden', !m1);
-    $('matPickBar').classList.toggle('hidden', !m1);
-    $('nextPresetBtn').classList.toggle('hidden', !m1);
+    $('roleStrip').classList.toggle('hidden', !m1);
     $('ctrlMode1').classList.toggle('hidden', !m1);
-    $('mode1Details').classList.toggle('hidden', !m1);
+    $('mode1Note').classList.toggle('hidden', !m1);
+    $('takeawayBox').classList.toggle('hidden', !m1);
+    $('legendBox').classList.toggle('hidden', m1);
     $('ctrlMode2').classList.toggle('hidden', m1);
     $('mode2Lower').classList.toggle('hidden', m1);
     canvas.classList.toggle('mode2-canvas', !m1);
 
-    $('animateBtn').textContent = anim.playing
-      ? '❚❚ Jeda'
-      : (m1 ? '▶ Tur Peran' : '▶ Putar Ulang');
+    $('pageLead').textContent = m1
+      ? 'Keempat bahan di bawah ini sifat nyatanya tetap sama. Menurutmu, mana yang paling baik?'
+      : 'Amati apa yang terjadi ketika satu angka tolok ukur dijadikan tujuan tunggal (Hukum Goodhart).';
+
+    $('animateBtn').textContent = anim.playing ? '❚❚ Jeda' : (m1 ? '▶ Putar Otomatis' : '▶ Putar Ulang');
     $('animateBtn').setAttribute('aria-pressed', String(anim.playing));
 
-    if (m1) syncMode1UI();
-    else syncMode2UI();
+    if (m1) syncMode1();
+    else syncMode2();
   }
 
-  function syncMode1UI() {
+  function syncMode1() {
     const res = evaluateMode1(state.weights);
-    const banner = $('causalBanner');
-    const badge = $('regimeBadge');
-    const causal = $('causalText');
+    const pill = $('winnerPill');
+    const takeaway = $('takeawayBox');
 
-    document.querySelectorAll('#lensButtons [data-preset]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.preset === state.preset));
+    document.querySelectorAll('#roleButtons [data-preset]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.preset === state.preset));
     });
-    $('customLensBadge').classList.toggle('hidden', Boolean(state.preset));
-
-    banner.classList.remove('has-trimmed', 'all-trimmed');
-    badge.classList.remove('is-warn');
 
     if (res.totalW === 0) {
-      banner.classList.add('all-trimmed');
-      badge.classList.add('is-warn');
-      badge.textContent = '4/4 TERPANGKAS · SKOR KOSONG';
-      causal.innerHTML = 'Seluruh bobot bernilai <strong>0%</strong>. Tidak ada kriteria tersisa untuk menentukan bahan terbaik — pengukuran selalu menuntut pilihan nilai.';
+      pill.classList.add('is-warn');
+      pill.textContent = 'Semua aspek diabaikan (0%)';
+      takeaway.className = 'takeaway-box is-trimmed';
+      takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan</div><div>Jika semua aspek diabaikan (<strong>0%</strong>), tidak ada cara menentukan mana yang terbaik. Mengukur selalu menuntut kita <strong>memilih</strong> apa yang dianggap penting.</div>`;
     } else {
-      const winner = res.sorted[0];
-      const roleName = state.preset ? LENS_PRESETS[state.preset].name : 'Lensa Kustom';
-      badge.textContent = `#1 ${winner.mat.name} · ${fmt(winner.score, 1)} / 100`;
+      const winner = res.sorted[0].mat;
+      pill.classList.remove('is-warn');
+      pill.textContent = `#1 Terbaik: ${winner.name}`;
+
       if (res.trimmed.length > 0) {
-        banner.classList.add('has-trimmed');
-        const cutNames = res.trimmed.map((c) => `<strong>${c.label}</strong>`).join(' &amp; ');
-        causal.innerHTML = `<strong>${roleName}:</strong> ${cutNames} dipangkas (<code>0%</code>), sehingga <strong>${winner.mat.name}</strong> unggul #1 — sementara keempat data fisis semua bahan tetap 100% tidak berubah.`;
+        const cutNames = joinList(res.trimmed.map((c) => `<strong>${c.label}</strong>`));
+        takeaway.className = 'takeaway-box is-trimmed';
+        takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan · Praecisio (Memangkas)</div><div>Sifat nyata keempat bahan <strong>tidak berubah sedikit pun</strong>. <strong>${winner.name}</strong> menjadi #1 karena kita <strong>memangkas (0%)</strong> aspek ${cutNames} dari pertimbangan. Setiap pengukuran selalu memilih sebagian realitas dan mengabaikan sisanya.</div>`;
       } else {
-        causal.innerHTML = `<strong>${roleName}:</strong> Keempat besaran fisis aktif dinilai. <strong>${winner.mat.name}</strong> menempati peringkat #1 pada komposisi bobot ini tanpa mengubah data fisisnya.`;
+        takeaway.className = 'takeaway-box';
+        takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan</div><div>Saat keempat aspek ikut dinilai, <strong>${winner.name}</strong> unggul #1. Coba pilih sudut pandang lain di atas atau geser salah satu slider ke <strong>0%</strong>—amati bagaimana “bahan terbaik” berpindah meski sifat nyata bahan tetap 100% sama.</div>`;
       }
     }
 
     CRITERIA.forEach((cr) => {
-      const val = state.weights[cr.key];
-      const sharePct = res.norm[cr.key] * 100;
-      const isTrim = val === 0;
-      const itemEl = $(`sliderItem_${cr.key}`);
+      const v = state.weights[cr.key];
+      const isTrim = v === 0;
+      $(`sItem_${cr.key}`).classList.toggle('is-trimmed', isTrim);
       const inp = $(`slider_${cr.key}`);
-      const badgeEl = $(`sliderBadge_${cr.key}`);
-      const trimBtn = $(`trimBtn_${cr.key}`);
-
-      itemEl.classList.toggle('is-trimmed', isTrim);
-      inp.value = String(val);
+      inp.value = String(v);
       inp.style.background = isTrim
         ? '#f2d8d5'
-        : `linear-gradient(90deg, ${cr.color} 0%, ${cr.color} ${val}%, #dbe6df ${val}%, #dbe6df 100%)`;
-
-      badgeEl.textContent = isTrim
-        ? 'TERPANGKAS · 0%'
-        : `${val}% · porsi ${fmt(sharePct, 0)}%`;
-      trimBtn.textContent = isTrim ? 'Aktifkan' : '0%';
-    });
-
-    $('weightSumLabel').textContent = res.totalW > 0 ? '100,0%' : '0,0%';
-    $('weightDistBar').innerHTML = res.totalW > 0
-      ? CRITERIA.map((cr) => `<div class="weight-dist-seg" style="width:${(res.norm[cr.key] * 100).toFixed(2)}%;background:${cr.color}"></div>`).join('')
-      : '';
-    const distNote = $('weightDistNote');
-    if (res.trimmed.length === 0) {
-      distNote.className = 'weight-dist-note';
-      distNote.textContent = 'Semua 4 besaran fisis ikut dihitung (tidak ada yang terpangkas).';
-    } else {
-      distNote.className = 'weight-dist-note has-trim';
-      distNote.textContent = `Praecisio aktif — Terpangkas (0%): ${res.trimmed.map((c) => c.label).join(', ')}.`;
-    }
-
-    MATERIALS.forEach((m) => {
-      const rk = res.rankById[m.id];
-      const isSel = m.id === state.selectedId;
-      const isTop = res.totalW > 0 && rk === 1;
-      const chip = document.querySelector(`[data-mat-chip="${m.id}"]`);
-      if (chip) {
-        chip.setAttribute('aria-pressed', String(isSel));
-        chip.classList.toggle('is-winner', isTop);
-        $(`chipRank_${m.id}`).textContent = res.totalW > 0 ? `#${rk}` : '–';
-      }
-      const tab = document.querySelector(`[data-inspect-tab="${m.id}"]`);
-      if (tab) tab.setAttribute('aria-selected', String(isSel));
+        : `linear-gradient(90deg, ${cr.color} 0%, ${cr.color} ${v}%, #dbe6df ${v}%, #dbe6df 100%)`;
+      $(`sBadge_${cr.key}`).textContent = isTrim ? 'TERPANGKAS (0%)' : `${v}%`;
+      $(`sTrim_${cr.key}`).textContent = isTrim ? 'Pulihkan' : '0%';
     });
 
     const selMat = MATERIALS.find((m) => m.id === state.selectedId) || MATERIALS[0];
-    const selItem = res.byId[selMat.id];
     const selRank = res.rankById[selMat.id];
-    $('inspectSpecimenThumb').innerHTML = specimenThumbSvg(selMat.id);
-    $('inspectMatName').textContent = selMat.name;
-    $('inspectMatGrade').textContent = selMat.grade;
+    document.querySelectorAll('[data-tab-mat]').forEach((btn) => {
+      btn.setAttribute('aria-selected', String(btn.dataset.tabMat === selMat.id));
+    });
 
-    const rPill = $('inspectRankPill');
-    rPill.classList.toggle('is-top', res.totalW > 0 && selRank === 1);
-    rPill.textContent = res.totalW > 0
-      ? (selRank === 1 ? '#1 TERBAIK' : `PERINGKAT #${selRank}`)
-      : 'BELUM DINILAI';
-    $('inspectScoreNum').innerHTML = res.totalW > 0
-      ? `${fmt(selItem.score, 1)} <small>/ 100</small>`
-      : `— <small>/ 100</small>`;
+    $('inspectThumb').innerHTML = specimenThumbSvg(selMat.id);
+    $('inspectName').textContent = selMat.name;
+    const rankEl = $('inspectRank');
+    rankEl.classList.toggle('is-top', res.totalW > 0 && selRank === 1);
+    rankEl.textContent = res.totalW > 0 ? (selRank === 1 ? '#1 Terbaik' : `Peringkat #${selRank}`) : 'Belum dinilai';
 
     $('inspectPropList').innerHTML = CRITERIA.map((cr) => {
       const isTrim = state.weights[cr.key] === 0;
-      const subVal = selItem.sub[cr.key];
-      const contrib = selItem.parts[cr.key];
+      const d = selMat.desc[cr.key];
       return `
-        <div class="prop-card ${isTrim ? 'is-trimmed' : ''}">
-          <div class="prop-top">
-            <span class="prop-name">
-              <span class="crit-swatch" style="background:${cr.color}" aria-hidden="true"></span>
-              ${cr.propTitle}
-            </span>
-            ${isTrim
-              ? '<span class="stamp-trimmed" aria-label="Sifat ini terpangkas dari perhitungan">TERPANGKAS</span>'
-              : `<span class="stamp-active">subskor ${fmt(subVal, 1)}/100</span>`}
+        <div class="prop-row ${isTrim ? 'is-trimmed' : ''}">
+          <div class="prop-left">
+            <span class="prop-name"><span class="dot" style="background:${cr.color}" aria-hidden="true"></span>${cr.propName}</span>
+            <div class="prop-val">${d.val} <span>(${d.cue})</span></div>
           </div>
-          <div class="prop-value-row">
-            <span class="prop-value">${cr.formatVal(selMat)}</span>
-            <span class="prop-contrib">${isTrim ? '+0,0 poin (dibuang)' : `+${fmt(contrib, 1)} poin`}</span>
-          </div>
-          <div class="prop-meter" aria-hidden="true">
-            <div class="prop-meter-fill" style="width:${subVal.toFixed(1)}%;background:${cr.color}"></div>
-          </div>
+          ${isTrim
+            ? '<span class="stamp-trimmed">TERPANGKAS</span>'
+            : '<span class="status-counted">Dinilai</span>'}
         </div>
       `;
     }).join('');
 
-    const callout = $('realityCallout');
+    const note = $('realityNote');
     if (res.trimmed.length > 0) {
-      callout.className = 'reality-callout is-trimmed';
-      const rawFacts = res.trimmed.map((cr) => `<strong>${cr.rawText(selMat)}</strong>`).join(' dan ');
-      callout.innerHTML = `<strong>Realitas tetap ada (<em>praecisio</em>):</strong> Di dunia nyata, ${selMat.name} tetap memiliki ${rawFacts}, tetapi aspek ini sengaja dipangkas (<code>0%</code>) dari perhitungan skor.`;
+      note.className = 'reality-note is-trimmed';
+      const facts = joinList(res.trimmed.map((cr) => `<strong>${selMat.desc[cr.key].plain}</strong>`));
+      note.innerHTML = `Di dunia nyata, ${selMat.name} tetap ${facts}—sifat itu tetap ada, hanya saja sengaja dibuang (0%) dari perhitungan.`;
     } else {
-      callout.className = 'reality-callout';
-      callout.innerHTML = `<strong>Keempat sifat aktif:</strong> Seluruh data fisis ${selMat.name} di atas sedang diperhitungkan. Coba geser salah satu slider ke <code>0%</code> untuk melihat cap <strong>TERPANGKAS</strong>.`;
+      note.className = 'reality-note';
+      note.innerHTML = `Semua sifat nyata ${selMat.name} sedang ikut dihitung. Geser slider mana pun ke <strong>0%</strong> untuk melihat cap <strong>TERPANGKAS</strong>.`;
     }
-
-    $('legendBox').innerHTML = CRITERIA.map((cr) => {
-      const isTrim = state.weights[cr.key] === 0;
-      const share = res.norm[cr.key] * 100;
-      return `<span class="${isTrim ? 'trimmed-leg' : ''}"><i style="background:${cr.color}"></i>${cr.label}: <strong>${isTrim ? '0% (Terpangkas)' : `${fmt(share, 0)}%`}</strong></span>`;
-    }).join('');
-
-    const topId = res.totalW > 0 ? res.sorted[0].mat.id : '';
-    const w = state.weights;
-    $('fixedDataTableWrap').innerHTML = `
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Bahan</th>
-            <th class="${w.strength === 0 ? 'dimmed-col' : ''}">σ (MPa)</th>
-            <th class="${w.light === 0 ? 'dimmed-col' : ''}">ρ (kg/m³)</th>
-            <th class="${w.cost === 0 ? 'dimmed-col' : ''}">Biaya (× baja)</th>
-            <th class="${w.eco === 0 ? 'dimmed-col' : ''}">CO₂ (kg CO₂e/kg)</th>
-            <th>Skor Saat Ini</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${MATERIALS.map((m) => {
-            const it = res.byId[m.id];
-            const isTop = m.id === topId;
-            return `
-              <tr class="${isTop ? 'top-row' : ''}">
-                <td>${m.name}${isTop ? ' (#1)' : ''}</td>
-                <td class="${w.strength === 0 ? 'dimmed-col' : ''}">${m.sigma}</td>
-                <td class="${w.light === 0 ? 'dimmed-col' : ''}">${m.rho.toLocaleString('id-ID')}</td>
-                <td class="${w.cost === 0 ? 'dimmed-col' : ''}">${fmt(m.costMult, 1)}×</td>
-                <td class="${w.eco === 0 ? 'dimmed-col' : ''}">${fmt(m.co2, 2)}</td>
-                <td>${res.totalW > 0 ? `${fmt(it.score, 1)} (#${res.rankById[m.id]})` : '—'}</td>
-              </tr>
-            `;
-          }).join('')}
-        </tbody>
-      </table>
-    `;
-
-    renderAshbyPlots(res);
   }
 
-  function syncMode2UI() {
+  function syncMode2() {
     const sc = SCENARIOS[state.scenario];
     const { current } = calcMode2();
-    const banner = $('causalBanner');
-    const badge = $('regimeBadge');
-    const causal = $('causalText');
-
-    banner.classList.remove('has-trimmed', 'all-trimmed');
-    badge.classList.toggle('is-warn', state.revealCurtain && current.gap > 15);
-    badge.textContent = `${GOODHART_PRESETS[state.gpreset].title} · Laporan ${fmt(current.metric, 1)}`;
-    causal.innerHTML = state.revealCurtain
-      ? `<strong>Tirai terbuka:</strong> Skor laporan <strong>${fmt(current.metric, 1)}</strong> vs. kualitas nyata <strong>${fmt(current.real, 1)}</strong> (distorsi <strong>+${fmt(current.gap, 1)}</strong>).`
-      : `<strong>Tirai masih tertutup:</strong> Anda baru melihat angka laporan (<strong>${fmt(current.metric, 1)}</strong>). Nyalakan <em>Buka tirai</em> di kanan untuk memeriksa kualitas nyata.`;
+    const pill = $('winnerPill');
+    pill.classList.toggle('is-warn', state.revealCurtain && current.gap > 15);
+    pill.textContent = `${GOODHART_PRESETS[state.gpreset].title} · Laporan ${fmt(current.metric, 1)}`;
 
     $('legendBox').innerHTML = `
       <span><i style="background:#26776a"></i>${sc.metricLabel}</span>
@@ -3133,8 +1892,8 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
 
     $('revealCurtain').checked = state.revealCurtain;
     $('curtainCard').classList.toggle('is-open', state.revealCurtain);
-    document.querySelectorAll('[data-scenario]').forEach((btn) => btn.classList.toggle('active', btn.dataset.scenario === state.scenario));
-    document.querySelectorAll('[data-gpreset]').forEach((btn) => btn.classList.toggle('active', btn.dataset.gpreset === state.gpreset));
+    document.querySelectorAll('[data-scenario]').forEach((b) => b.classList.toggle('active', b.dataset.scenario === state.scenario));
+    document.querySelectorAll('[data-gpreset]').forEach((b) => b.classList.toggle('active', b.dataset.gpreset === state.gpreset));
 
     $('leftInfoTitle').textContent = 'Petunjuk singkat · Mode 2';
     $('instructionsList').innerHTML = `
@@ -3143,14 +1902,11 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
       <li>Nyalakan <strong>3. Buka tirai: kualitas nyata</strong> untuk melihat perbedaan kualitas sesungguhnya di balik angka laporan.</li>
     `;
     $('keyNoteText').innerHTML = '<strong>Hukum Goodhart:</strong> ketika suatu ukuran dijadikan target tunggal, ukuran tersebut berhenti menjadi ukuran yang baik.';
-
     $('rightInfoTitle').textContent = `Ringkasan kasus: ${sc.name}`;
     $('rightInfoIntro').textContent = sc.summary;
     $('rightExtraContent').innerHTML = `
       <table class="data-table">
-        <thead>
-          <tr><th>Cara Memakai Ukuran</th><th>Laporan</th><th>Nyata</th><th>Distorsi</th></tr>
-        </thead>
+        <thead><tr><th>Cara Memakai Ukuran</th><th>Laporan</th><th>Nyata</th><th>Distorsi</th></tr></thead>
         <tbody>
           ${[
             ['1 · Umpan Balik Sehat', goodhartPoint(20, 20)],
@@ -3169,135 +1925,31 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
     `;
   }
 
-  /* =========================================================================
-   * 8. BUILT-IN ANALYTICAL SELF-VERIFICATION SUITE
-   * ========================================================================= */
-  function runSelfVerification() {
-    const checks = [];
-
-    const wBalanced = LENS_PRESETS.balanced.weights;
-    const rBal = evaluateMode1(wBalanced);
-    const sumNorm = rBal.norm.strength + rBal.norm.light + rBal.norm.cost + rBal.norm.eco;
-    const maxPartDiff = Math.max(...rBal.ranked.map((it) => {
-      const pSum = it.parts.strength + it.parts.light + it.parts.cost + it.parts.eco;
-      return Math.abs(pSum - it.score);
-    }));
-    checks.push({
-      name: 'Konservasi bobot & jumlah segmen batang',
-      expected: 'Σw̃ = 1,000000; |Σseg − Sᵢ| < 10⁻⁹',
-      observed: `Σw̃ = ${sumNorm.toFixed(6)}; maks |Δ| = ${maxPartDiff.toExponential(1)}`,
-      pass: Math.abs(sumNorm - 1) < 1e-9 && maxPartDiff < 1e-9
-    });
-
-    const rStrOnly = evaluateMode1({ strength: 100, light: 0, cost: 0, eco: 0 });
-    const rLigOnly = evaluateMode1({ strength: 0, light: 100, cost: 0, eco: 0 });
-    const rCosOnly = evaluateMode1({ strength: 0, light: 0, cost: 100, eco: 0 });
-    const rEcoOnly = evaluateMode1({ strength: 0, light: 0, cost: 0, eco: 100 });
-    const extremesPass =
-      rStrOnly.sorted[0].mat.id === 'carbon' && Math.abs(rStrOnly.sorted[0].score - 100.0) < 0.05 &&
-      rLigOnly.sorted[0].mat.id === 'wood'   && Math.abs(rLigOnly.sorted[0].score - 94.22) < 0.05 &&
-      rCosOnly.sorted[0].mat.id === 'steel'  && Math.abs(rCosOnly.sorted[0].score - 100.0) < 0.05 &&
-      rEcoOnly.sorted[0].mat.id === 'wood'   && Math.abs(rEcoOnly.sorted[0].score - 96.65) < 0.05;
-    checks.push({
-      name: 'Batas ekstrem 1-faktor (100% / 0% / 0% / 0%)',
-      expected: 'σ→Karbon(100), ρ→Kayu(94,2), Rp→Baja(100), CO₂→Kayu(96,7)',
-      observed: `σ→${rStrOnly.sorted[0].mat.shortName}(${fmt(rStrOnly.sorted[0].score, 1)}), ρ→${rLigOnly.sorted[0].mat.shortName}(${fmt(rLigOnly.sorted[0].score, 1)}), Rp→${rCosOnly.sorted[0].mat.shortName}(${fmt(rCosOnly.sorted[0].score, 1)}), CO₂→${rEcoOnly.sorted[0].mat.shortName}(${fmt(rEcoOnly.sorted[0].score, 1)})`,
-      pass: extremesPass
-    });
-
-    const winners = PRESET_ORDER.map((k) => evaluateMode1(LENS_PRESETS[k].weights).sorted[0].mat);
-    const uniqueWinnerNames = [...new Set(winners.map((m) => m.shortName))];
-    checks.push({
-      name: 'Pergeseran #1 mencakup keempat bahan (data fisis invarian)',
-      expected: 'Baja, Karbon, Aluminium, Kayu semua dapat mencapai #1',
-      observed: `${uniqueWinnerNames.length}/4 bahan unik mencapai #1 (${uniqueWinnerNames.join(', ')})`,
-      pass: uniqueWinnerNames.length === 4
-    });
-
-    const rAero = evaluateMode1(LENS_PRESETS.aero.weights);
-    const aeroTrimLabels = rAero.trimmed.map((c) => c.label).join(', ');
-    const aeroTrimIds = rAero.trimmed.map((c) => c.key).join(',');
-    const aeroCarbonZeroCostEco = rAero.byId.carbon.parts.cost === 0 && rAero.byId.carbon.parts.eco === 0;
-    const aeroCarbonFactsIntact = rAero.byId.carbon.mat.costMult === 18.0 && rAero.byId.carbon.mat.co2 === 24.0;
-    checks.push({
-      name: 'Pemangkasan Praecisio (Insinyur Pesawat: Biaya=0%, CO₂=0%)',
-      expected: 'Kontribusi Biaya/CO₂ = 0; sifat fisis Karbon tetap 18,0× & 24,0',
-      observed: `Terpangkas: ${aeroTrimLabels}; Biaya=${fmt(rAero.byId.carbon.mat.costMult, 1)}×, CO₂=${fmt(rAero.byId.carbon.mat.co2, 1)}`,
-      pass: aeroTrimIds === 'cost,eco' && aeroCarbonZeroCostEco && aeroCarbonFactsIntact
-    });
-
-    const rZero = evaluateMode1({ strength: 0, light: 0, cost: 0, eco: 0 });
-    const zeroSafe = rZero.totalW === 0 && rZero.trimmed.length === 4 && rZero.ranked.every((it) => it.score === null);
-    checks.push({
-      name: 'Penanganan aman batas nol total (0/0/0/0)',
-      expected: 'Skor null (bebas NaN), 4/4 faktor berstatus TERPANGKAS',
-      observed: `totalW=${rZero.totalW}, terpangkas=${rZero.trimmed.length}/4, bebas NaN=${zeroSafe}`,
-      pass: zeroSafe
-    });
-
-    $('verificationTableWrap').innerHTML = `
-      <table class="data-table">
-        <thead>
-          <tr><th>Uji Verifikasi</th><th>Target Analitis</th><th>Hasil Terukur</th><th>Status</th></tr>
-        </thead>
-        <tbody>
-          ${checks.map((c) => `
-            <tr>
-              <td><strong>${c.name}</strong></td>
-              <td>${c.expected}</td>
-              <td><code>${c.observed}</code></td>
-              <td><span class="tag-pill ${c.pass ? 'tag-pass' : 'tag-fail'}">${c.pass ? 'PASS' : 'FAIL'}</span></td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    `;
-  }
-
-  /* =========================================================================
-   * 9. ANIMATION LOOP, POINTER INTERACTION & KEYBOARD ACCESSIBILITY
-   * ========================================================================= */
-  function easeMode1State() {
+  function easeMode1() {
     const res = evaluateMode1(state.weights);
     const snap = prefersReducedMotion();
     const alpha = snap ? 1 : 0.22;
     let moving = false;
 
-    res.ranked.forEach((item) => {
-      const id = item.mat.id;
-      const targetS = item.score ?? 0;
-      const curS = anim.displayScores[id] ?? targetS;
-      const diffS = targetS - curS;
-      if (!snap && Math.abs(diffS) > 0.08) {
-        anim.displayScores[id] = curS + diffS * alpha;
-        moving = true;
-      } else {
-        anim.displayScores[id] = targetS;
-      }
+    res.ranked.forEach((it) => {
+      const id = it.mat.id;
+      const tS = it.score ?? 0;
+      const cS = anim.displayScores[id] ?? tS;
+      if (!snap && Math.abs(tS - cS) > 0.08) { anim.displayScores[id] = cS + (tS - cS) * alpha; moving = true; }
+      else anim.displayScores[id] = tS;
 
-      const targetR = res.rankById[id] - 1;
-      const curR = anim.displayRow[id] ?? targetR;
-      const diffR = targetR - curR;
-      if (!snap && Math.abs(diffR) > 0.008) {
-        anim.displayRow[id] = curR + diffR * alpha;
-        moving = true;
-      } else {
-        anim.displayRow[id] = targetR;
-      }
+      const tR = res.rankById[id] - 1;
+      const cR = anim.displayRow[id] ?? tR;
+      if (!snap && Math.abs(tR - cR) > 0.008) { anim.displayRow[id] = cR + (tR - cR) * alpha; moving = true; }
+      else anim.displayRow[id] = tR;
     });
 
     CRITERIA.forEach((cr) => {
-      const targetW = state.weights[cr.key];
-      const curW = anim.displayWeights[cr.key] ?? targetW;
-      const diffW = targetW - curW;
-      if (!snap && Math.abs(diffW) > 0.25) {
-        anim.displayWeights[cr.key] = curW + diffW * 0.25;
-        moving = true;
-      } else {
-        anim.displayWeights[cr.key] = targetW;
-      }
+      const tW = state.weights[cr.key];
+      const cW = anim.displayWeights[cr.key] ?? tW;
+      if (!snap && Math.abs(tW - cW) > 0.25) { anim.displayWeights[cr.key] = cW + (tW - cW) * 0.25; moving = true; }
+      else anim.displayWeights[cr.key] = tW;
     });
-
     return moving;
   }
 
@@ -3307,36 +1959,25 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
     anim.lastTs = ts;
 
     if (state.mode === 1) {
-      let keepGoing = false;
+      let keep = false;
       if (!prefersReducedMotion()) {
         anim.pulsePhase += dt;
-        if (state.weights.strength + state.weights.light + state.weights.cost + state.weights.eco > 0) {
-          keepGoing = true;
-        }
+        if (state.weights.strength + state.weights.light + state.weights.cost + state.weights.eco > 0) keep = true;
       }
-
       if (anim.playing) {
         anim.tourElapsed += dt;
-        const idx = Math.floor(anim.tourElapsed / 3.0) % PRESET_ORDER.length;
-        const nextKey = PRESET_ORDER[idx];
-        if (state.preset !== nextKey) {
-          applyPreset(nextKey, true);
-        }
-        keepGoing = true;
+        const nextKey = PRESET_ORDER[Math.floor(anim.tourElapsed / 3.0) % PRESET_ORDER.length];
+        if (state.preset !== nextKey) applyPreset(nextKey);
+        keep = true;
       }
-
-      if (easeMode1State()) keepGoing = true;
+      if (easeMode1()) keep = true;
       paint();
-      if (keepGoing) rafId = requestAnimationFrame(stepAnimation);
+      if (keep) rafId = requestAnimationFrame(stepAnimation);
     } else {
       if (anim.playing) {
         state.cycle += dt * 6.0;
-        if (state.cycle >= 20) {
-          state.cycle = 20;
-          anim.playing = false;
-        }
-        syncUI();
-        paint();
+        if (state.cycle >= 20) { state.cycle = 20; anim.playing = false; }
+        syncUI(); paint();
         if (anim.playing) rafId = requestAnimationFrame(stepAnimation);
       } else {
         paint();
@@ -3345,10 +1986,7 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
   }
 
   function scheduleFrame() {
-    if (rafId === null) {
-      anim.lastTs = 0;
-      rafId = requestAnimationFrame(stepAnimation);
-    }
+    if (rafId === null) { anim.lastTs = 0; rafId = requestAnimationFrame(stepAnimation); }
   }
 
   function resize() {
@@ -3361,131 +1999,87 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
     paint();
   }
 
-  function canvasCoordsFromEvent(e) {
-    const rect = canvas.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-  }
-
-  function hitTestMode1(pt) {
+  function hitTest(pt) {
     for (const r of mode1HitRects) {
-      if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) {
-        return { kind: 'row', id: r.id };
-      }
+      if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) return { kind: 'row', id: r.id };
     }
     if (specimenHitRect) {
       const s = specimenHitRect;
-      if (pt.x >= s.x && pt.x <= s.x + s.w && pt.y >= s.y && pt.y <= s.y + s.h) {
-        return { kind: 'specimen' };
-      }
+      if (pt.x >= s.x && pt.x <= s.x + s.w && pt.y >= s.y && pt.y <= s.y + s.h) return { kind: 'specimen' };
     }
     return null;
   }
 
   canvas.addEventListener('pointermove', (e) => {
     if (state.mode !== 1) { canvas.style.cursor = 'default'; return; }
-    const hit = hitTestMode1(canvasCoordsFromEvent(e));
+    const rect = canvas.getBoundingClientRect();
+    const hit = hitTest({ x: e.clientX - rect.left, y: e.clientY - rect.top });
     canvas.style.cursor = hit ? 'pointer' : 'default';
-    const nextHover = hit && hit.kind === 'row' ? hit.id : null;
-    if (nextHover !== state.hoveredId) {
-      state.hoveredId = nextHover;
-      paint();
-    }
+    const nextH = hit && hit.kind === 'row' ? hit.id : null;
+    if (nextH !== state.hoveredId) { state.hoveredId = nextH; paint(); }
   });
-
   canvas.addEventListener('pointerleave', () => {
-    if (state.hoveredId !== null) {
-      state.hoveredId = null;
-      paint();
-    }
+    if (state.hoveredId !== null) { state.hoveredId = null; paint(); }
   });
-
   canvas.addEventListener('click', (e) => {
     if (state.mode !== 1) return;
-    const hit = hitTestMode1(canvasCoordsFromEvent(e));
+    const rect = canvas.getBoundingClientRect();
+    const hit = hitTest({ x: e.clientX - rect.left, y: e.clientY - rect.top });
     if (!hit) return;
-    if (hit.kind === 'row') {
-      selectMaterial(hit.id);
-    } else if (hit.kind === 'specimen') {
+    if (hit.kind === 'row') selectMaterial(hit.id);
+    else {
       const idx = MATERIALS.findIndex((m) => m.id === state.selectedId);
       selectMaterial(MATERIALS[(idx + 1) % MATERIALS.length].id);
     }
   });
-
   canvas.addEventListener('keydown', (e) => {
     if (state.mode !== 1) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
       e.preventDefault();
-      const res = evaluateMode1(state.weights);
-      const curIdx = res.sorted.findIndex((it) => it.mat.id === state.selectedId);
-      selectMaterial(res.sorted[(curIdx + 1) % res.sorted.length].mat.id);
+      const sorted = evaluateMode1(state.weights).sorted;
+      const i = sorted.findIndex((x) => x.mat.id === state.selectedId);
+      selectMaterial(sorted[(i + 1) % sorted.length].mat.id);
     } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
       e.preventDefault();
-      const res = evaluateMode1(state.weights);
-      const curIdx = res.sorted.findIndex((it) => it.mat.id === state.selectedId);
-      selectMaterial(res.sorted[(curIdx - 1 + res.sorted.length) % res.sorted.length].mat.id);
+      const sorted = evaluateMode1(state.weights).sorted;
+      const i = sorted.findIndex((x) => x.mat.id === state.selectedId);
+      selectMaterial(sorted[(i - 1 + sorted.length) % sorted.length].mat.id);
     }
   });
 
-  /* =========================================================================
-   * 10. EVENT BINDINGS (MODE SWITCH, PRESETS, TOOLBAR, MODE 2)
-   * ========================================================================= */
   function setMode(m) {
     if (state.mode === m) return;
     anim.playing = false;
     state.mode = m;
     syncUI();
-    requestAnimationFrame(() => {
-      resize();
-      if (state.mode === 1) scheduleFrame();
-    });
+    requestAnimationFrame(() => { resize(); if (state.mode === 1) scheduleFrame(); });
   }
-
   $('tabMode1').addEventListener('click', () => setMode(1));
   $('tabMode2').addEventListener('click', () => setMode(2));
 
-  document.querySelectorAll('#lensButtons [data-preset]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      anim.playing = false;
-      applyPreset(btn.dataset.preset, true);
-    });
-  });
-
-  $('nextPresetBtn').addEventListener('click', () => {
-    anim.playing = false;
-    const curIdx = PRESET_ORDER.indexOf(state.preset);
-    const nextKey = PRESET_ORDER[(curIdx + 1) % PRESET_ORDER.length];
-    applyPreset(nextKey, true);
+  document.querySelectorAll('#roleButtons [data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => { anim.playing = false; applyPreset(btn.dataset.preset); });
   });
 
   $('animateBtn').addEventListener('click', () => {
     anim.playing = !anim.playing;
     anim.lastTs = 0;
-    if (anim.playing && state.mode === 1) {
-      const curIdx = Math.max(0, PRESET_ORDER.indexOf(state.preset));
-      anim.tourElapsed = curIdx * 3.0;
-    }
-    if (anim.playing && state.mode === 2 && state.cycle >= 20) {
-      state.cycle = 1;
-    }
-    syncUI();
-    scheduleFrame();
+    if (anim.playing && state.mode === 1) anim.tourElapsed = Math.max(0, PRESET_ORDER.indexOf(state.preset)) * 3.0;
+    if (anim.playing && state.mode === 2 && state.cycle >= 20) state.cycle = 1;
+    syncUI(); scheduleFrame();
   });
 
   $('resetBtn').addEventListener('click', () => {
     anim.playing = false;
     if (state.mode === 1) {
       state.preset = 'balanced';
-      state.weights = { ...LENS_PRESETS.balanced.weights };
+      state.weights = { ...PRESETS.balanced.weights };
       state.selectedId = 'steel';
     } else {
-      state.scenario = 'emission';
-      state.gpreset = 'healthy';
-      state.pressure = 20;
-      state.cycle = 20;
-      state.revealCurtain = false;
+      state.scenario = 'emission'; state.gpreset = 'healthy';
+      state.pressure = 20; state.cycle = 20; state.revealCurtain = false;
     }
-    syncUI();
-    scheduleFrame();
+    syncUI(); scheduleFrame();
   });
 
   $('saveBtn').addEventListener('click', () => {
@@ -3495,36 +2089,23 @@ details.ref-card[open] summary::after { content: "Tutup ▴"; }
     a.click();
   });
 
-  document.querySelectorAll('[data-scenario]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.scenario = btn.dataset.scenario;
-      syncUI();
-      paint();
-    });
+  document.querySelectorAll('[data-scenario]').forEach((b) => {
+    b.addEventListener('click', () => { state.scenario = b.dataset.scenario; syncUI(); paint(); });
   });
-  document.querySelectorAll('[data-gpreset]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const gp = btn.dataset.gpreset;
-      state.gpreset = gp;
-      state.pressure = GOODHART_PRESETS[gp].pressure;
-      state.cycle = 1;
-      anim.playing = true;
-      anim.lastTs = 0;
-      syncUI();
-      scheduleFrame();
+  document.querySelectorAll('[data-gpreset]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.gpreset = b.dataset.gpreset;
+      state.pressure = GOODHART_PRESETS[state.gpreset].pressure;
+      state.cycle = 1; anim.playing = true; anim.lastTs = 0;
+      syncUI(); scheduleFrame();
     });
   });
   $('revealCurtain').addEventListener('change', (e) => {
-    state.revealCurtain = e.target.checked;
-    syncUI();
-    paint();
+    state.revealCurtain = e.target.checked; syncUI(); paint();
   });
 
-  // Init
-  buildMode1Controls();
-  runSelfVerification();
-  const ro = new ResizeObserver(resize);
-  ro.observe(canvas);
+  buildControls();
+  new ResizeObserver(resize).observe(canvas);
   syncUI();
   resize();
   scheduleFrame();
