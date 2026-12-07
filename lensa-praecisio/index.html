@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f8f3">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%2326776a'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='20' font-weight='800' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="Ilustrasi interaktif Lensa Praecisio dan Perangkap Angka: lihat bagaimana memilih apa yang dinilai dan mengabaikan sifat lainnya (0%) langsung mengubah kesimpulan, meski sifat nyata bahan tidak berubah.">
+  <meta name="description" content="Ilustrasi interaktif Lensa Praecisio dan Perangkap Angka (Hukum Goodhart): lihat bagaimana memilih dan memangkas aspek mengubah kesimpulan, serta bagaimana mengejar satu angka saja dapat menipu kenyataan.">
   <title>Lensa Praecisio &amp; Perangkap Angka • Pengukuran dan Besaran | BengkelMaFiA</title>
   <style>
 :root {
@@ -26,6 +26,9 @@
   --light: #267a6e;
   --cost: #b66c24;
   --eco: #39824f;
+  --amber: #b86f23;
+  --amber-soft: #fdf4e7;
+  --amber-line: #e8cfa7;
   --trim: #b42b23;
   --trim-deep: #851e18;
   --trim-soft: #fdf2f0;
@@ -151,7 +154,7 @@ h1 span { color: var(--aqua); }
   margin: 4px 0 0;
   font-size: 0.92rem;
   color: var(--muted);
-  max-width: 680px;
+  max-width: 700px;
 }
 .mode-bar {
   display: inline-flex;
@@ -202,6 +205,9 @@ h1 span { color: var(--aqua); }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   flex: 1 1 560px;
+}
+.role-buttons.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .role-btn {
   display: flex;
@@ -269,6 +275,7 @@ h1 span { color: var(--aqua); }
   font-variant-numeric: tabular-nums;
 }
 .winner-pill.is-warn { background: var(--trim); }
+.winner-pill.is-amber { background: var(--amber); }
 .stage-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .btn {
   display: inline-flex;
@@ -301,7 +308,10 @@ canvas {
   min-height: 460px;
   display: block;
 }
-canvas.mode2-canvas { aspect-ratio: 1.56; min-height: 390px; }
+canvas.mode2-canvas {
+  aspect-ratio: 1.38;
+  min-height: 455px;
+}
 
 .takeaway-box {
   margin: 12px;
@@ -318,6 +328,11 @@ canvas.mode2-canvas { aspect-ratio: 1.56; min-height: 390px; }
   border-color: var(--trim-line);
   color: #6d1f19;
 }
+.takeaway-box.is-amber {
+  background: var(--amber-soft);
+  border-color: var(--amber-line);
+  color: #6b4111;
+}
 .takeaway-label {
   display: inline-block;
   font-size: 11px;
@@ -328,19 +343,7 @@ canvas.mode2-canvas { aspect-ratio: 1.56; min-height: 390px; }
   color: var(--aqua-deep);
 }
 .takeaway-box.is-trimmed .takeaway-label { color: var(--trim); }
-
-.legend {
-  display: flex;
-  gap: 8px 16px;
-  flex-wrap: wrap;
-  padding: 0 16px 13px;
-  font-size: 12.5px;
-  color: #4f665d;
-}
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { display: inline-block; width: 13px; height: 4px; border-radius: 4px; }
-.legend .dashed { border-top: 2px dashed #b84c3d; height: 0; }
-.legend .box-swatch { width: 12px; height: 10px; border-radius: 3px; border: 1px solid rgba(184,76,61,.45); }
+.takeaway-box.is-amber .takeaway-label { color: var(--amber); }
 
 .panel-pad { padding: 14px 16px 15px; }
 .card-title {
@@ -367,6 +370,10 @@ canvas.mode2-canvas { aspect-ratio: 1.56; min-height: 390px; }
   background: var(--trim-soft);
   border-color: var(--trim-line);
 }
+.slider-item.is-amber {
+  background: var(--amber-soft);
+  border-color: var(--amber-line);
+}
 .slider-top {
   display: flex;
   justify-content: space-between;
@@ -386,11 +393,8 @@ canvas.mode2-canvas { aspect-ratio: 1.56; min-height: 390px; }
   background: #edf4f0;
   color: var(--aqua-deep);
 }
-.slider-item.is-trimmed .slider-badge {
-  background: var(--trim);
-  color: #ffffff;
-  letter-spacing: .03em;
-}
+.slider-item.is-trimmed .slider-badge { background: var(--trim); color: #ffffff; letter-spacing: .03em; }
+.slider-item.is-amber .slider-badge { background: var(--amber); color: #ffffff; }
 .slider-row { display: flex; align-items: center; gap: 8px; }
 .weight-range {
   -webkit-appearance: none;
@@ -438,6 +442,14 @@ canvas.mode2-canvas { aspect-ratio: 1.56; min-height: 390px; }
 .slider-item.is-trimmed .trim-toggle { border-color: #c8ddd1; color: var(--aqua-deep); }
 .slider-item.is-trimmed .trim-toggle:hover { background: var(--aqua-soft); border-color: var(--aqua); }
 
+.range-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
 .inspect-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -455,11 +467,7 @@ canvas.mode2-canvas { aspect-ratio: 1.56; min-height: 390px; }
   font-weight: 700;
 }
 .inspect-tab:hover { background: #edf6f1; border-color: #9dc5b3; }
-.inspect-tab[aria-selected="true"] {
-  background: var(--aqua);
-  border-color: var(--aqua);
-  color: #ffffff;
-}
+.inspect-tab[aria-selected="true"] { background: var(--aqua); border-color: var(--aqua); color: #ffffff; }
 .inspect-head {
   display: flex;
   align-items: center;
@@ -526,18 +534,8 @@ canvas.mode2-canvas { aspect-ratio: 1.56; min-height: 390px; }
   font-weight: 700;
   color: var(--muted);
 }
-.prop-val {
-  font-size: 14px;
-  font-weight: 760;
-  color: var(--fg);
-  font-variant-numeric: tabular-nums;
-}
-.prop-val span {
-  font-weight: 500;
-  font-size: 12.5px;
-  color: var(--muted);
-  margin-left: 4px;
-}
+.prop-val { font-size: 14px; font-weight: 760; color: var(--fg); font-variant-numeric: tabular-nums; }
+.prop-val span { font-weight: 500; font-size: 12.5px; color: var(--muted); margin-left: 4px; }
 .prop-row.is-trimmed .prop-val { color: #5b2723; }
 .prop-row.is-trimmed .prop-val span { color: #8c4b45; }
 
@@ -574,11 +572,96 @@ canvas.mode2-canvas { aspect-ratio: 1.56; min-height: 390px; }
   font-size: 12.5px;
   line-height: 1.5;
 }
-.reality-note.is-trimmed {
-  background: var(--trim-soft);
-  border-color: var(--trim-line);
-  color: #7c241e;
+.reality-note.is-trimmed { background: var(--trim-soft); border-color: var(--trim-line); color: #7c241e; }
+.reality-note.is-amber { background: var(--amber-soft); border-color: var(--amber-line); color: #6e4212; }
+
+.story-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.story-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+  color: var(--fg);
+  text-align: left;
+  transition: background .15s, border-color .15s;
 }
+.story-btn:hover { background: #edf6f1; border-color: #9dc5b3; }
+.story-btn[aria-pressed="true"] {
+  background: var(--aqua-soft);
+  border-color: var(--aqua);
+  color: var(--aqua-deep);
+}
+.story-btn strong { font-size: 13px; }
+.story-btn small { font-size: 11.5px; color: var(--muted); }
+.story-btn[aria-pressed="true"] small { color: #2b6257; }
+
+.curtain-panel {
+  border: 1.5px solid #dfc5a0;
+  background: #fdf8f0;
+  border-radius: var(--radius-lg);
+  padding: 14px 16px 15px;
+  box-shadow: var(--shadow);
+  transition: background .2s, border-color .2s;
+}
+.curtain-panel.is-open {
+  background: #ffffff;
+  border-color: var(--line);
+}
+.curtain-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.switch { position: relative; width: 52px; height: 29px; flex: none; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; }
+.switch span { display: block; background: #bfa88c; width: 52px; height: 29px; border-radius: 99px; transition: .2s; }
+.switch span:after {
+  content: "";
+  position: absolute;
+  top: 3.5px;
+  left: 3.5px;
+  background: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  transition: .2s;
+  box-shadow: 0 1px 4px rgba(27, 61, 41, .25);
+}
+.switch input:checked + span { background: var(--aqua); }
+.switch input:checked + span:after { transform: translateX(23px); }
+.switch input:focus-visible + span { outline: 2.5px solid var(--aqua); outline-offset: 3px; }
+
+.m2-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.m2-stat {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid #e2ebe5;
+  background: #f9fbf9;
+}
+.m2-stat-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.m2-stat-val {
+  font-size: 1.3rem;
+  font-weight: 820;
+  margin-top: 2px;
+  color: var(--aqua-deep);
+  font-variant-numeric: tabular-nums;
+}
+.m2-stat.is-hidden-stat { background: #f8f2e8; border-color: #e4d3ba; }
+.m2-stat.is-hidden-stat .m2-stat-val { color: #8c6231; }
+.m2-stat.is-bad { background: var(--trim-soft); border-color: var(--trim-line); }
+.m2-stat.is-bad .m2-stat-val { color: var(--trim); }
+.m2-stat.is-mid { background: var(--amber-soft); border-color: var(--amber-line); }
+.m2-stat.is-mid .m2-stat-val { color: var(--amber); }
 
 details.simple-note {
   background: var(--panel);
@@ -601,9 +684,9 @@ details.simple-note summary {
   background: #fafcfa;
 }
 details.simple-note summary::-webkit-details-marker { display: none; }
-details.simple-note summary::after { content: "Baca ▾"; font-size: 12px; color: var(--aqua); }
+details.simple-note summary::after { content: "Baca ▾"; font-size: 12px; color: var(--aqua); white-space: nowrap; flex-shrink: 0; }
 details.simple-note[open] summary { border-bottom: 1px solid var(--line); }
-details.simple-note[open] summary::after { content: "Tutup ▴"; }
+details.simple-note[open] summary::after { content: "Tutup ▴"; white-space: nowrap; flex-shrink: 0; }
 .simple-note-body {
   padding: 13px 16px;
   font-size: 13.5px;
@@ -612,89 +695,6 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
 }
 .simple-note-body p { margin: 0; }
 .simple-note-body p + p { margin-top: 8px; }
-
-.control-group { display: flex; flex-direction: column; gap: 13px; }
-.divider { border: 0; border-top: 1px solid #e4ebe5; margin: 0; }
-.preset-label {
-  font-size: 11.5px;
-  font-weight: 760;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  color: #516f64;
-  margin: 0 0 8px;
-}
-.preset-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.pill {
-  min-height: 40px;
-  font-size: 13px;
-  line-height: 1.35;
-  font-weight: 720;
-  color: #416559;
-  background: #f6faf6;
-  border: 1px solid #d6e5da;
-  padding: 8px 10px;
-  border-radius: 10px;
-  text-align: center;
-}
-.pill:hover { border-color: #8cb9a3; background: #ecf5ee; }
-.pill.active { color: #1b5c4d; border-color: #6ea991; background: #ddf0e4; }
-.pill.full-span { grid-column: 1 / -1; text-align: left; padding: 10px 12px; }
-.pill.full-span small { display: block; font-weight: 500; font-size: 11.5px; color: #637970; margin-top: 2px; }
-.pill.full-span.active small { color: #2f6254; }
-.curtain-card {
-  padding: 12px 13px;
-  border-radius: 11px;
-  border: 1px solid #e4d4be;
-  background: #fbf6ee;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-.curtain-card.is-open { background: #eef7f1; border-color: #bddac8; }
-.switch-title { font-size: 13.5px; line-height: 1.4; font-weight: 740; color: #355047; }
-.switch-sub { font-size: 12px; line-height: 1.45; color: #6e8077; margin-top: 2px; }
-.switch { position: relative; width: 46px; height: 26px; flex: none; }
-.switch input { position: absolute; opacity: 0; }
-.switch span { display: block; background: #c4b7a4; width: 46px; height: 26px; border-radius: 99px; transition: .2s; }
-.switch span:after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  background: #fff;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  transition: .2s;
-  box-shadow: 0 1px 3px rgba(27, 61, 41, .2);
-}
-.switch input:checked + span { background: #2f7b6d; }
-.switch input:checked + span:after { transform: translateX(20px); }
-.switch input:focus-visible + span { outline: 2.5px solid var(--aqua); outline-offset: 3px; }
-
-.lower-mode2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.info-box { padding: 18px 20px; }
-.h2 { margin: 0 0 8px; font-size: 16px; font-weight: 760; color: var(--fg); }
-.steps-list { margin: 0; padding-left: 18px; color: var(--fg-soft); font-size: 13.5px; line-height: 1.7; }
-.steps-list li + li { margin-top: 4px; }
-.body-copy { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin: 0; }
-.insight {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
-  padding: 11px 13px;
-  border: 1px solid #d5e6db;
-  background: #eff7f1;
-  border-radius: 10px;
-  margin-top: 12px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #365c4e;
-}
-.data-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
-.data-table th, .data-table td { padding: 7px 8px; border-bottom: 1px solid #e4ece6; text-align: left; }
-.data-table th { color: #4d685e; font-weight: 740; background: #f5f9f6; font-size: 12px; }
 
 .footer {
   margin-top: 8px;
@@ -714,7 +714,7 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
 @media (max-width: 980px) {
   .workspace { grid-template-columns: 1fr; }
   .role-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lower-mode2 { grid-template-columns: 1fr; }
+  .role-buttons.cols-3 { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .shell { padding: 12px 10px 26px; gap: 10px; }
@@ -723,7 +723,7 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
   .mode-btn { flex: 1; text-align: center; padding: 6px 8px; font-size: 12.5px; }
   .canvas-wrap { margin: 10px 8px 0; }
   canvas { aspect-ratio: 0.78; min-height: 470px; }
-  canvas.mode2-canvas { aspect-ratio: 1.12; min-height: 340px; }
+  canvas.mode2-canvas { aspect-ratio: 0.66; min-height: 520px; }
   .inspect-tabs { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -753,7 +753,7 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
       </div>
     </header>
 
-    <nav id="roleStrip" class="role-strip" aria-label="Coba sudut pandang berbeda">
+    <nav id="roleStrip1" class="role-strip" aria-label="Coba sudut pandang berbeda">
       <span class="role-label">Coba sudut pandang:</span>
       <div class="role-buttons" id="roleButtons">
         <button class="role-btn" type="button" data-preset="balanced" aria-pressed="true">
@@ -775,8 +775,26 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
       </div>
     </nav>
 
+    <nav id="roleStrip2" class="role-strip hidden" aria-label="Pilih cara memakai angka tolok ukur">
+      <span class="role-label">Cara memakai angka:</span>
+      <div class="role-buttons cols-3" id="m2PresetStrip">
+        <button class="role-btn" type="button" data-gpreset="healthy" aria-pressed="true">
+          <span class="role-btn-title">1. Umpan Balik Sehat (20%)</span>
+          <span class="role-btn-sub">Angka dipakai jujur untuk perbaikan nyata</span>
+        </button>
+        <button class="role-btn" type="button" data-gpreset="drift" aria-pressed="false">
+          <span class="role-btn-title">2. Mulai Dikejar Target (55%)</span>
+          <span class="role-btn-sub">Tekanan tinggi mulai memicu jalan pintas</span>
+        </button>
+        <button class="role-btn" type="button" data-gpreset="extreme" aria-pressed="false">
+          <span class="role-btn-title">3. Target Tunggal Ekstrem (90%)</span>
+          <span class="role-btn-sub">Segala cara dipakai agar skor kertas tinggi</span>
+        </button>
+      </div>
+    </nav>
+
     <main class="workspace" aria-label="Simulasi interaktif">
-      <section class="panel left-col" aria-label="Visualisasi Lensa Praecisio dan grafik peringkat">
+      <section class="panel left-col" aria-label="Visualisasi simulasi interaktif">
         <div class="stage-head">
           <span id="winnerPill" class="winner-pill">#1 Baja Karbon</span>
           <div class="stage-actions">
@@ -787,14 +805,13 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
         </div>
 
         <div class="canvas-wrap">
-          <canvas id="scene" role="application" tabindex="0" aria-label="Visualisasi Lensa Praecisio dan grafik batang peringkat keempat bahan. Klik salah satu bahan atau gunakan tombol panah atas dan bawah untuk memeriksanya."></canvas>
+          <canvas id="scene" role="application" tabindex="0" aria-label="Panggung visual simulasi interaktif Lensa Praecisio dan Perangkap Angka."></canvas>
         </div>
 
         <div id="takeawayBox" class="takeaway-box" aria-live="polite"></div>
-        <div id="legendBox" class="legend hidden" aria-label="Keterangan grafik"></div>
       </section>
 
-      <aside class="right-col" aria-label="Panel pengaturan dan inspeksi">
+      <aside class="right-col" aria-label="Panel pengaturan">
         <div id="ctrlMode1" class="right-col" role="tabpanel" aria-labelledby="tabMode1">
           <section class="panel panel-pad" aria-label="Lensa nilai empat slider">
             <h2 class="card-title">Lensa Nilai — Apa yang penting bagimu?</h2>
@@ -824,74 +841,73 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
           </section>
         </div>
 
-        <section id="ctrlMode2" class="panel panel-pad control-group hidden" role="tabpanel" aria-labelledby="tabMode2">
-          <div>
-            <div class="preset-label">1. Pilih kasus</div>
-            <div class="preset-row">
-              <button class="pill active" type="button" data-scenario="emission">Uji Emisi Kendaraan</button>
-              <button class="pill" type="button" data-scenario="exam">Ujian Soal Rutin Fisika</button>
-            </div>
-          </div>
-
-          <hr class="divider">
-
-          <div>
-            <div class="preset-label">2. Cara angka tolok ukur digunakan</div>
-            <div class="preset-row">
-              <button class="pill full-span active" type="button" data-gpreset="healthy">
-                1 · Umpan Balik Sehat
-                <small>Angka dipakai jujur untuk memperbaiki kualitas nyata</small>
+        <div id="ctrlMode2" class="right-col hidden" role="tabpanel" aria-labelledby="tabMode2">
+          <section class="panel panel-pad" aria-label="Pilih cerita ilustrasi">
+            <h2 class="card-title">1. Pilih Cerita Nyata</h2>
+            <p class="card-sub">Pilih kasus untuk melihat bagaimana angka bisa jujur atau menipu.</p>
+            <div class="story-row">
+              <button class="story-btn" type="button" data-scenario="emission" aria-pressed="true">
+                <strong>Uji Emisi Mobil</strong>
+                <small>Ruang uji lab vs. jalan raya</small>
               </button>
-              <button class="pill full-span" type="button" data-gpreset="drift">
-                2 · Mulai Dikejar Target
-                <small>Tekanan pada angka mulai memicu jalan pintas</small>
-              </button>
-              <button class="pill full-span" type="button" data-gpreset="extreme">
-                3 · Tujuan Tunggal Ekstrem
-                <small>Segala cara dipakai agar skor laporan tinggi</small>
+              <button class="story-btn" type="button" data-scenario="exam" aria-pressed="false">
+                <strong>Ujian Soal Fisika</strong>
+                <small>Skor kertas vs. paham nyata</small>
               </button>
             </div>
-          </div>
+          </section>
 
-          <hr class="divider">
-
-          <div class="curtain-card" id="curtainCard">
-            <div>
-              <div class="switch-title">3. Buka tirai: kualitas nyata</div>
-              <div class="switch-sub">Tampilkan kinerja sesungguhnya di balik angka laporan.</div>
+          <section class="panel panel-pad" aria-label="Tekanan mengejar satu angka">
+            <h2 class="card-title">2. Tekanan Mengejar Angka Tunggal</h2>
+            <p class="card-sub">Coba bandingkan <strong>20% (Sehat)</strong> dan <strong>90% (Ekstrem)</strong> saat kondisi nyata masih disembunyikan!</p>
+            <div id="pressureItem" class="slider-item">
+              <div class="slider-top">
+                <label class="slider-label" for="pressureSlider">Tekanan mengejar skor</label>
+                <span id="pressureBadge" class="slider-badge">20% · Sehat</span>
+              </div>
+              <input id="pressureSlider" class="weight-range" type="range" min="0" max="100" step="1" value="20" style="--thumb-color:#26776a" aria-label="Tekanan mengejar angka tunggal dari 0 sampai 100 persen" />
+              <div class="range-ticks">
+                <span>0% Tanpa ukur</span>
+                <span>20% Sehat</span>
+                <span>55% Dikejar</span>
+                <span>90% Ekstrem</span>
+              </div>
             </div>
-            <label class="switch">
-              <input id="revealCurtain" type="checkbox">
-              <span></span>
-            </label>
-          </div>
-        </section>
+          </section>
+
+          <section id="curtainPanel" class="curtain-panel" aria-label="Sakelar tampilkan kondisi nyata">
+            <div class="curtain-toggle-row">
+              <div>
+                <h2 class="card-title" style="margin-bottom:2px">3. Tampilkan Kondisi Nyata</h2>
+                <p id="curtainSub" class="card-sub" style="margin:0">Kondisi nyata masih disembunyikan. Aktifkan sakelar atau klik panel kanan di layar kiri.</p>
+              </div>
+              <label class="switch" aria-label="Tampilkan atau sembunyikan kondisi nyata">
+                <input id="revealCurtain" type="checkbox">
+                <span></span>
+              </label>
+            </div>
+
+            <div class="m2-compare-grid">
+              <div class="m2-stat">
+                <div class="m2-stat-lbl">Hasil Pengukuran</div>
+                <div id="m2MetricVal" class="m2-stat-val">93 / 100</div>
+              </div>
+              <div id="m2RealCard" class="m2-stat is-hidden-stat">
+                <div class="m2-stat-lbl">Kondisi Nyata</div>
+                <div id="m2RealVal" class="m2-stat-val">Tersembunyi</div>
+              </div>
+            </div>
+
+            <div id="m2RealityNote" class="reality-note"></div>
+          </section>
+        </div>
       </aside>
     </main>
 
-    <details id="mode1Note" class="simple-note">
-      <summary><span>Apa arti kata Latin <em>praecisio</em>?</span></summary>
-      <div class="simple-note-body">
-        <p>Kata <strong>presisi</strong> (<em>precision</em>) berasal dari bahasa Latin <strong><em>praecisio</em></strong> yang berarti “memangkas” atau “memotong” (dari kata kerja <em>praecidere</em>). Saat kita mengukur, kita tidak pernah menangkap seluruh kenyataan sekaligus—kita selalu memilih sebagian aspek yang dianggap penting dan memangkas sisanya dari perhitungan.</p>
-        <p>Nilai kekuatan tarik, massa jenis, perkiraan biaya, dan emisi karbon pada keempat bahan di atas merupakan angka tipikal dunia nyata yang dijaga tetap sama agar kita melihat bahwa perubahan “bahan terbaik” semata-mata berasal dari perubahan lensa nilai pengukurnya.</p>
-      </div>
+    <details id="modeFootnote" class="simple-note">
+      <summary><span id="footnoteTitle">Apa arti kata Latin <em>praecisio</em>?</span></summary>
+      <div id="footnoteBody" class="simple-note-body"></div>
     </details>
-
-    <section id="mode2Lower" class="lower-mode2 hidden" aria-label="Petunjuk dan ringkasan Mode 2">
-      <div class="panel info-box">
-        <h2 class="h2" id="leftInfoTitle">Petunjuk singkat · Mode 2</h2>
-        <ol class="steps-list" id="instructionsList"></ol>
-        <div class="insight">
-          <span aria-hidden="true" style="color:#b88756;font-size:16px;">✦</span>
-          <span id="keyNoteText"></span>
-        </div>
-      </div>
-      <div class="panel info-box">
-        <h2 class="h2" id="rightInfoTitle">Ringkasan kasus</h2>
-        <p class="body-copy" id="rightInfoIntro"></p>
-        <div id="rightExtraContent"></div>
-      </div>
-    </section>
 
     <footer class="footer">
       <span>© BengkelMaFiA · Pengukuran dan Besaran</span>
@@ -909,72 +925,52 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
 
   const MATERIALS = Object.freeze([
     {
-      id: 'steel',
-      name: 'Baja Karbon',
-      short: 'Baja',
-      sigma: 450,
-      rho: 7850,
-      costMult: 1.0,
-      co2: 1.85,
+      id: 'steel', name: 'Baja Karbon', short: 'Baja',
+      sigma: 450, rho: 7850, costMult: 1.0, co2: 1.85,
       desc: {
-        strength: { val: '450 MPa',        cue: 'Kuat',          plain: 'kuat (450 MPa)' },
-        light:    { val: '7.850 kg/m³',    cue: 'Paling berat',  plain: 'paling berat (7.850 kg/m³)' },
-        cost:     { val: '1× (patokan)',   cue: 'Paling murah',  plain: 'paling murah' },
-        eco:      { val: '1,85 kg CO₂/kg', cue: 'Emisi sedang',  plain: 'emisi sedang (1,85 kg CO₂/kg)' }
+        strength: { val: '450 MPa',        cue: 'Kuat',            plain: 'kuat (450 MPa)' },
+        light:    { val: '7.850 kg/m³',    cue: 'Paling berat',    plain: 'paling berat (7.850 kg/m³)' },
+        cost:     { val: '1× (patokan)',   cue: 'Paling murah',    plain: 'paling murah' },
+        eco:      { val: '1,85 kg CO₂/kg', cue: 'Emisi sedang',    plain: 'emisi sedang (1,85 kg CO₂/kg)' }
       }
     },
     {
-      id: 'alu',
-      name: 'Aluminium',
-      short: 'Aluminium',
-      sigma: 310,
-      rho: 2700,
-      costMult: 2.6,
-      co2: 8.20,
+      id: 'alu', name: 'Aluminium', short: 'Aluminium',
+      sigma: 310, rho: 2700, costMult: 2.6, co2: 8.20,
       desc: {
-        strength: { val: '310 MPa',        cue: 'Cukup kuat',    plain: 'cukup kuat (310 MPa)' },
-        light:    { val: '2.700 kg/m³',    cue: 'Ringan',        plain: 'ringan (2.700 kg/m³)' },
-        cost:     { val: '2,6× baja',      cue: 'Agak mahal',    plain: 'agak mahal (2,6× baja)' },
-        eco:      { val: '8,2 kg CO₂/kg',  cue: 'Emisi tinggi',  plain: 'emisi cukup tinggi (8,2 kg CO₂/kg)' }
+        strength: { val: '310 MPa',        cue: 'Cukup kuat',      plain: 'cukup kuat (310 MPa)' },
+        light:    { val: '2.700 kg/m³',    cue: 'Ringan',          plain: 'ringan (2.700 kg/m³)' },
+        cost:     { val: '2,6× baja',      cue: 'Agak mahal',      plain: 'agak mahal (2,6× baja)' },
+        eco:      { val: '8,2 kg CO₂/kg',  cue: 'Emisi tinggi',    plain: 'emisi cukup tinggi (8,2 kg CO₂/kg)' }
       }
     },
     {
-      id: 'wood',
-      name: 'Kayu Laminasi',
-      short: 'Kayu',
-      sigma: 45,
-      rho: 520,
-      costMult: 1.8,
-      co2: 0.35,
+      id: 'wood', name: 'Kayu Laminasi', short: 'Kayu',
+      sigma: 45, rho: 520, costMult: 1.8, co2: 0.35,
       desc: {
-        strength: { val: '45 MPa',         cue: 'Paling lemah',  plain: 'kekuatan tarik rendah (45 MPa)' },
-        light:    { val: '520 kg/m³',      cue: 'Paling ringan', plain: 'paling ringan (520 kg/m³)' },
-        cost:     { val: '1,8× baja',      cue: 'Terjangkau',    plain: 'harga terjangkau (1,8× baja)' },
-        eco:      { val: '0,35 kg CO₂/kg', cue: 'Paling bersih', plain: 'paling rendah emisi (0,35 kg CO₂/kg)' }
+        strength: { val: '45 MPa',         cue: 'Paling lemah',    plain: 'kekuatan tarik rendah (45 MPa)' },
+        light:    { val: '520 kg/m³',      cue: 'Paling ringan',   plain: 'paling ringan (520 kg/m³)' },
+        cost:     { val: '1,8× baja',      cue: 'Terjangkau',      plain: 'harga terjangkau (1,8× baja)' },
+        eco:      { val: '0,35 kg CO₂/kg', cue: 'Paling bersih',   plain: 'paling rendah emisi (0,35 kg CO₂/kg)' }
       }
     },
     {
-      id: 'carbon',
-      name: 'Serat Karbon',
-      short: 'Karbon',
-      sigma: 600,
-      rho: 1550,
-      costMult: 18.0,
-      co2: 24.0,
+      id: 'carbon', name: 'Serat Karbon', short: 'Karbon',
+      sigma: 600, rho: 1550, costMult: 18.0, co2: 24.0,
       desc: {
-        strength: { val: '600 MPa',        cue: 'Paling kuat',   plain: 'paling kuat (600 MPa)' },
-        light:    { val: '1.550 kg/m³',    cue: 'Sangat ringan', plain: 'sangat ringan (1.550 kg/m³)' },
-        cost:     { val: '18× baja',       cue: 'Sangat mahal',  plain: 'sangat mahal (18× baja)' },
+        strength: { val: '600 MPa',        cue: 'Paling kuat',     plain: 'paling kuat (600 MPa)' },
+        light:    { val: '1.550 kg/m³',    cue: 'Sangat ringan',   plain: 'sangat ringan (1.550 kg/m³)' },
+        cost:     { val: '18× baja',       cue: 'Sangat mahal',    plain: 'sangat mahal (18× baja)' },
         eco:      { val: '24 kg CO₂/kg',   cue: 'Emisi tertinggi', plain: 'beremisi karbon sangat tinggi (24 kg CO₂/kg)' }
       }
     }
   ]);
 
   const CRITERIA = Object.freeze([
-    { key: 'strength', label: 'Kekuatan tarik',   rayLabel: 'Kuat',       propName: 'Kekuatan tarik', color: '#356a9c' },
-    { key: 'light',    label: 'Keringanan',       rayLabel: 'Ringan',     propName: 'Massa jenis',    color: '#267a6e' },
-    { key: 'cost',     label: 'Biaya',            rayLabel: 'Murah',      propName: 'Biaya produksi', color: '#b66c24' },
-    { key: 'eco',      label: 'Lingkungan',       rayLabel: 'Ramah alam', propName: 'Emisi karbon',   color: '#39824f' }
+    { key: 'strength', label: 'Kekuatan tarik', rayLabel: 'Kuat',       propName: 'Kekuatan tarik', color: '#356a9c' },
+    { key: 'light',    label: 'Keringanan',     rayLabel: 'Ringan',     propName: 'Massa jenis',    color: '#267a6e' },
+    { key: 'cost',     label: 'Biaya',          rayLabel: 'Murah',      propName: 'Biaya produksi', color: '#b66c24' },
+    { key: 'eco',      label: 'Lingkungan',     rayLabel: 'Ramah alam', propName: 'Emisi karbon',   color: '#39824f' }
   ]);
 
   const PRESETS = Object.freeze({
@@ -985,36 +981,46 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
   });
   const PRESET_ORDER = ['balanced', 'aero', 'cheap', 'eco'];
 
-  const SCENARIOS = {
+  const STORIES = Object.freeze({
     emission: {
-      name: 'Uji Emisi Kendaraan',
-      metricLabel: 'Angka di laporan uji lab (kelajuan tetap 50 km/jam)',
-      realLabel: 'Kebersihan emisi & efisiensi nyata di jalan raya',
-      summary: 'Alat uji hanya mengukur gas buang pada kelajuan tetap 50 km/jam di lintasan datar. Bila lulus uji dijadikan tujuan tunggal, mesin disetel khusus untuk kondisi uji semata sementara emisi nyata di jalan raya memburuk.',
-      healthyNote: 'Angka uji lab dipakai jujur untuk memperbaiki pembakaran mesin.',
-      driftNote: 'Setelan mesin mulai dimiringkan agar skor uji terlihat bagus.',
-      extremeNote: 'Mesin disetel khusus untuk lulus uji 50 km/jam; emisi jalan raya memburuk.'
+      name: 'Uji Emisi Mobil',
+      leftTitle: 'HASIL PENGUKURAN · RUANG UJI LAB',
+      leftSub: 'Uji kecepatan tetap 50 km/jam',
+      rightTitle: 'KONDISI NYATA · JALAN RAYA',
+      rightSub: 'Kondisi jalan menanjak & harian',
+      metricLabel: 'Skor Uji Lab',
+      realLabel: 'Kebersihan Emisi Nyata',
+      notes: {
+        none:    'Tanpa evaluasi emisi, mesin dibiarkan apa adanya—kinerja biasa saja.',
+        healthy: 'Angka uji dipakai jujur untuk menyempurnakan pembakaran mesin. Udara di jalan raya benar-benar bersih!',
+        drift:   'Tekanan skor membuat mesin mulai disetel miring demi ruang uji; asap di jalan raya mulai kotor.',
+        extreme: 'Mesin dipasangi mode khusus agar tampak bersih hanya di ruang uji 50 km/jam. Di jalan raya, asap hitam mengepul parah!'
+      }
     },
     exam: {
-      name: 'Ujian Soal Rutin Fisika',
-      metricLabel: 'Angka di laporan ujian (kecepatan soal rutin)',
-      realLabel: 'Pemahaman konsep & penalaran fisis sesungguhnya',
-      summary: 'Ujian hanya mengukur kecepatan mengerjakan soal berpola baku. Bila skor ujian dijadikan tujuan tunggal, belajar bergeser menjadi hafalan trik cepat sehingga pemahaman konsep untuk gejala fisis baru justru merosot.',
-      healthyNote: 'Nilai latihan dipakai untuk mendiagnosis konsep yang belum dipahami.',
-      driftNote: 'Waktu belajar mulai bergeser dari memahami konsep ke hafalan pola soal.',
-      extremeNote: 'Fokus penuh pada trik cepat; skor ujian tinggi, tetapi pemahaman konsep merosot.'
+      name: 'Ujian Soal Fisika',
+      leftTitle: 'HASIL PENGUKURAN · NILAI UJIAN',
+      leftSub: 'Soal hitungan pola rutin',
+      rightTitle: 'KONDISI NYATA · PEMAHAMAN KONSEP',
+      rightSub: 'Pertanyaan konsep sehari-hari',
+      metricLabel: 'Nilai Kertas Ujian',
+      realLabel: 'Pemahaman Konsep Nyata',
+      notes: {
+        none:    'Tanpa latihan atau umpan balik, pemahaman konsep berjalan lambat.',
+        healthy: 'Nilai latihan dipakai untuk menemukan bagian yang belum dipahami. Siswa mampu menjelaskan kejadian nyata dengan tenang!',
+        drift:   'Tekanan nilai membuat waktu belajar bergeser ke menghafal pola soal; siswa mulai ragu saat menghadapi situasi baru.',
+        extreme: 'Siswa hanya menghafal trik cepat demi nilai 94 di kertas ujian. Begitu bertemu masalah nyata baru, ia bingung total!'
+      }
     }
-  };
-  const GOODHART_PRESETS = {
-    healthy: { pressure: 20, title: 'Umpan Balik Sehat' },
-    drift:   { pressure: 55, title: 'Mulai Dikejar Target' },
-    extreme: { pressure: 90, title: 'Tujuan Tunggal Ekstrem' }
-  };
+  });
+
+  const GOODHART_PRESETS = Object.freeze({
+    healthy: { pressure: 20, label: 'Sehat' },
+    drift:   { pressure: 55, label: 'Mulai Dikejar' },
+    extreme: { pressure: 90, label: 'Ekstrem' }
+  });
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-  function fmt(v, d = 1) {
-    return Number(v).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
-  }
 
   const SUBSCORES = Object.fromEntries(MATERIALS.map((m) => [m.id, {
     strength: clamp(100 * (m.sigma / 600), 0, 100),
@@ -1028,7 +1034,6 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     const norm = totalW > 0
       ? { strength: w.strength / totalW, light: w.light / totalW, cost: w.cost / totalW, eco: w.eco / totalW }
       : { strength: 0, light: 0, cost: 0, eco: 0 };
-
     const trimmed = CRITERIA.filter((c) => w[c.key] === 0);
     const ranked = MATERIALS.map((m) => {
       const sub = SUBSCORES[m.id];
@@ -1041,35 +1046,36 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
       const score = totalW > 0 ? (parts.strength + parts.light + parts.cost + parts.eco) : null;
       return { mat: m, parts, score };
     });
-
     const sorted = [...ranked].sort((a, b) => {
       if (a.score === null && b.score === null) return 0;
       if (Math.abs(b.score - a.score) > 1e-9) return b.score - a.score;
       return a.mat.id.localeCompare(b.mat.id);
     });
-
     const rankById = {};
     sorted.forEach((it, idx) => { rankById[it.mat.id] = idx + 1; });
     const byId = Object.fromEntries(ranked.map((it) => [it.mat.id, it]));
     return { totalW, norm, trimmed, ranked, sorted, rankById, byId };
   }
 
-  function goodhartPoint(t, pressurePct) {
-    const p = pressurePct / 100;
-    const u = t / 20;
-    const base = 45;
-    const genuineGain = 14 + 34 * Math.exp(-Math.pow(p - 0.22, 2) / 0.055);
-    const erosion = p > 0.38 ? 68 * Math.pow(p - 0.38, 1.45) : 0;
-    const real = clamp(base + Math.pow(u, 0.85) * genuineGain - Math.pow(u, 1.35) * erosion, 10, 96);
-    const gaming = p > 0.32 ? 118 * Math.pow(p - 0.32, 1.25) : 0;
-    const metric = clamp(real + Math.pow(u, 1.1) * gaming, 10, 98);
-    return { t, metric, real, gap: metric - real };
-  }
-
-  function calcMode2() {
-    const series = [];
-    for (let t = 0; t <= 20; t++) series.push(goodhartPoint(t, state.pressure));
-    return { series, current: series[Math.round(clamp(state.cycle, 0, 20))] };
+  function evaluateMode2(pressurePct) {
+    const p = clamp(pressurePct, 0, 100) / 100;
+    let real, metric;
+    if (p <= 0.20) {
+      const u = p / 0.20;
+      real = 58 + 35 * Math.sin((u * Math.PI) / 2);
+      metric = real;
+    } else {
+      const u = (p - 0.20) / 0.80;
+      real = 93 - 69 * Math.pow(u, 1.15);
+      metric = 93 - 3.5 * Math.sin(u * Math.PI) + 3.0 * Math.pow(u, 1.5);
+    }
+    const gap = Math.max(0, metric - real);
+    const severity = clamp((93 - real) / 69, 0, 1);
+    let zone = 'healthy';
+    if (pressurePct < 8) zone = 'none';
+    else if (pressurePct >= 70) zone = 'extreme';
+    else if (pressurePct >= 38) zone = 'drift';
+    return { metric, real, gap, severity, zone };
   }
 
   const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1083,7 +1089,6 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     scenario: 'emission',
     gpreset: 'healthy',
     pressure: 20,
-    cycle: 20,
     revealCurtain: false
   };
 
@@ -1095,12 +1100,17 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     pulsePhase: 0,
     displayScores: Object.fromEntries(MATERIALS.map((m) => [m.id, initRes.byId[m.id].score])),
     displayRow:    Object.fromEntries(MATERIALS.map((m) => [m.id, initRes.rankById[m.id] - 1])),
-    displayWeights: { ...state.weights }
+    displayWeights: { ...state.weights },
+    curtainOpen: 0,
+    displayMetric: 93,
+    displayReal: 93,
+    demoStep: -1
   };
 
   let dimensions = { w: 720, h: 545, dpr: 1 };
   let mode1HitRects = [];
   let specimenHitRect = null;
+  let curtainHitRect = null;
   let rafId = null;
 
   const $ = (id) => document.getElementById(id);
@@ -1118,6 +1128,16 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     c.closePath();
   }
 
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function lerpColor(hexA, hexB, t) {
+    const f = clamp(t, 0, 1);
+    const a = parseInt(hexA.slice(1), 16), b = parseInt(hexB.slice(1), 16);
+    const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, f));
+    const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, f));
+    const bl = Math.round(lerp(a & 255, b & 255, f));
+    return `rgb(${r},${g},${bl})`;
+  }
+
   function wrapLines(c, text, maxWidth) {
     const words = String(text).split(/\s+/);
     const lines = [];
@@ -1132,9 +1152,7 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
   }
 
   function drawSpecimenCanvas(c, matId, cx, cy, size) {
-    const s = size;
-    const x0 = cx - s / 2;
-    const y0 = cy - s / 2;
+    const s = size, x0 = cx - s / 2, y0 = cy - s / 2;
     c.save();
     if (matId === 'steel') {
       const flH = s * 0.21, webW = s * 0.22;
@@ -1193,15 +1211,9 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
   }
 
   function specimenThumbSvg(matId) {
-    if (matId === 'steel') {
-      return `<svg viewBox="0 0 36 36" width="28" height="28"><path d="M5 4h26v7h-9v14h9v7H5v-7h9V11H5z" fill="#738b9d" stroke="#2e4150" stroke-width="1.5"/></svg>`;
-    }
-    if (matId === 'alu') {
-      return `<svg viewBox="0 0 36 36" width="28" height="28"><rect x="4" y="4" width="28" height="28" rx="4" fill="#d7e6ed" stroke="#537282" stroke-width="1.5"/><rect x="9" y="9" width="7" height="18" rx="1.5" fill="#fbfdfb" stroke="#6f8d9c" stroke-width="1.1"/><rect x="20" y="9" width="7" height="18" rx="1.5" fill="#fbfdfb" stroke="#6f8d9c" stroke-width="1.1"/></svg>`;
-    }
-    if (matId === 'wood') {
-      return `<svg viewBox="0 0 36 36" width="28" height="28"><clipPath id="wdS"><rect x="5" y="4" width="26" height="28" rx="3"/></clipPath><g clip-path="url(#wdS)"><rect x="5" y="4" width="26" height="6" fill="#d8ae78"/><rect x="5" y="10" width="26" height="5.5" fill="#c7975f"/><rect x="5" y="15.5" width="26" height="5.5" fill="#dfb784"/><rect x="5" y="21" width="26" height="5.5" fill="#c3925b"/><rect x="5" y="26.5" width="26" height="6" fill="#d6ab75"/></g><rect x="5" y="4" width="26" height="28" rx="3" fill="none" stroke="#7c4f26" stroke-width="1.4"/></svg>`;
-    }
+    if (matId === 'steel') return `<svg viewBox="0 0 36 36" width="28" height="28"><path d="M5 4h26v7h-9v14h9v7H5v-7h9V11H5z" fill="#738b9d" stroke="#2e4150" stroke-width="1.5"/></svg>`;
+    if (matId === 'alu') return `<svg viewBox="0 0 36 36" width="28" height="28"><rect x="4" y="4" width="28" height="28" rx="4" fill="#d7e6ed" stroke="#537282" stroke-width="1.5"/><rect x="9" y="9" width="7" height="18" rx="1.5" fill="#fbfdfb" stroke="#6f8d9c" stroke-width="1.1"/><rect x="20" y="9" width="7" height="18" rx="1.5" fill="#fbfdfb" stroke="#6f8d9c" stroke-width="1.1"/></svg>`;
+    if (matId === 'wood') return `<svg viewBox="0 0 36 36" width="28" height="28"><clipPath id="wdS"><rect x="5" y="4" width="26" height="28" rx="3"/></clipPath><g clip-path="url(#wdS)"><rect x="5" y="4" width="26" height="6" fill="#d8ae78"/><rect x="5" y="10" width="26" height="5.5" fill="#c7975f"/><rect x="5" y="15.5" width="26" height="5.5" fill="#dfb784"/><rect x="5" y="21" width="26" height="5.5" fill="#c3925b"/><rect x="5" y="26.5" width="26" height="6" fill="#d6ab75"/></g><rect x="5" y="4" width="26" height="28" rx="3" fill="none" stroke="#7c4f26" stroke-width="1.4"/></svg>`;
     return `<svg viewBox="0 0 36 36" width="28" height="28"><defs><pattern id="cfS" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#1e252c"/><rect width="4" height="4" fill="#46535e"/><rect x="4" y="4" width="4" height="4" fill="#46535e"/></pattern></defs><rect x="4" y="4" width="28" height="28" rx="4" fill="url(#cfS)" stroke="#141a1f" stroke-width="1.5"/></svg>`;
   }
 
@@ -1222,20 +1234,15 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     const lensBottom = lensY + lensH;
 
     roundRectPath(c, padX, lensY, innerW, lensH, 12);
-    c.fillStyle = '#f5f9f6';
-    c.fill();
-    c.strokeStyle = '#d7e4dc';
-    c.lineWidth = 1.1;
-    c.stroke();
+    c.fillStyle = '#f5f9f6'; c.fill();
+    c.strokeStyle = '#d7e4dc'; c.lineWidth = 1.1; c.stroke();
 
-    c.textAlign = 'left';
-    c.textBaseline = 'top';
+    c.textAlign = 'left'; c.textBaseline = 'top';
     c.fillStyle = '#2c5449';
     c.font = `750 ${compact ? 10.5 : 11.5}px "Segoe UI", system-ui, sans-serif`;
     c.fillText(`Cara kerja Lensa Praecisio · ${selMat.name}`, padX + 12, lensY + 9);
     if (!compact) {
-      c.textAlign = 'right';
-      c.fillStyle = '#60776d';
+      c.textAlign = 'right'; c.fillStyle = '#60776d';
       c.font = '600 11px "Segoe UI", system-ui, sans-serif';
       c.fillText('Sifat nyata tetap ada  →  Lensa memilih/memangkas  →  Skor', padX + innerW - 12, lensY + 9);
     }
@@ -1248,12 +1255,10 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     const focusX = padX + innerW - (compact ? 42 : 60);
     const focusY = specCY;
 
-    const sbW = compact ? 66 : 92;
-    const sbH = compact ? 96 : 104;
+    const sbW = compact ? 66 : 92, sbH = compact ? 96 : 104;
     specimenHitRect = { x: specCX - sbW / 2, y: specCY - sbH / 2 + 4, w: sbW, h: sbH };
     roundRectPath(c, specimenHitRect.x, specimenHitRect.y, sbW, sbH, 10);
-    c.fillStyle = '#ffffff'; c.fill();
-    c.strokeStyle = '#c8dcd0'; c.lineWidth = 1.2; c.stroke();
+    c.fillStyle = '#ffffff'; c.fill(); c.strokeStyle = '#c8dcd0'; c.lineWidth = 1.2; c.stroke();
 
     drawSpecimenCanvas(c, selMat.id, specCX, specCY - 8, specSize);
     c.textAlign = 'center'; c.textBaseline = 'top';
@@ -1264,13 +1269,9 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     c.font = `650 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
     c.fillText('Sifat tetap', specCX, specCY + specSize / 2 + 13);
 
-    const laneTop = lensY + (compact ? 44 : 44);
-    const laneSpan = lensH - (compact ? 78 : 76);
+    const laneTop = lensY + 44, laneSpan = lensH - (compact ? 78 : 76);
     const laneY = CRITERIA.map((_, i) => laneTop + (i * laneSpan) / 3);
-
-    const lensTopY = laneY[0] - 13;
-    const lensBotY = laneY[3] + 13;
-    const lensBulge = compact ? 12 : 16;
+    const lensTopY = laneY[0] - 13, lensBotY = laneY[3] + 13, lensBulge = compact ? 12 : 16;
 
     c.save();
     c.beginPath();
@@ -1279,20 +1280,15 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     c.quadraticCurveTo(lensCX - lensBulge, (lensTopY + lensBotY) / 2, lensCX, lensTopY);
     c.closePath();
     const lg = c.createLinearGradient(lensCX - lensBulge, lensTopY, lensCX + lensBulge, lensBotY);
-    lg.addColorStop(0, 'rgba(209,237,232,0.72)');
-    lg.addColorStop(0.5, 'rgba(246,253,251,0.9)');
-    lg.addColorStop(1, 'rgba(181,224,216,0.72)');
-    c.fillStyle = lg; c.fill();
-    c.strokeStyle = '#56978b'; c.lineWidth = 1.5; c.stroke();
+    lg.addColorStop(0, 'rgba(209,237,232,0.72)'); lg.addColorStop(0.5, 'rgba(246,253,251,0.9)'); lg.addColorStop(1, 'rgba(181,224,216,0.72)');
+    c.fillStyle = lg; c.fill(); c.strokeStyle = '#56978b'; c.lineWidth = 1.5; c.stroke();
     c.restore();
 
-    c.textAlign = 'center'; c.textBaseline = 'top';
-    c.fillStyle = '#2d6d61';
+    c.textAlign = 'center'; c.textBaseline = 'top'; c.fillStyle = '#2d6d61';
     c.font = `750 ${compact ? 8.8 : 9.5}px "Segoe UI", system-ui, sans-serif`;
     c.fillText('LENSA NILAI', lensCX, lensBotY + 5);
 
-    const shutterHalfW = compact ? 8 : 11;
-    const detR = compact ? 26 : 32;
+    const shutterHalfW = compact ? 8 : 11, detR = compact ? 26 : 32;
 
     CRITERIA.forEach((cr, idx) => {
       const ly = laneY[idx];
@@ -1302,16 +1298,10 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
       const share = res.norm[cr.key];
 
       c.save();
-      c.beginPath();
-      c.moveTo(rayStartX, ly);
-      c.lineTo(lensCX - shutterHalfW - 2, ly);
-      c.strokeStyle = cr.color;
-      c.lineWidth = 2.6;
-      c.stroke();
+      c.beginPath(); c.moveTo(rayStartX, ly); c.lineTo(lensCX - shutterHalfW - 2, ly);
+      c.strokeStyle = cr.color; c.lineWidth = 2.6; c.stroke();
       const ax = lensCX - shutterHalfW - 5;
-      c.beginPath();
-      c.moveTo(ax - 4, ly - 3.5); c.lineTo(ax + 1, ly); c.lineTo(ax - 4, ly + 3.5);
-      c.stroke();
+      c.beginPath(); c.moveTo(ax - 4, ly - 3.5); c.lineTo(ax + 1, ly); c.lineTo(ax - 4, ly + 3.5); c.stroke();
       c.restore();
 
       const pillTxt = cr.rayLabel;
@@ -1320,38 +1310,23 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
       const th = compact ? 16 : 18;
       const tx = rayStartX + ((lensCX - shutterHalfW - 10) - rayStartX - tw) * 0.45;
       roundRectPath(c, tx, ly - th / 2, tw, th, 6);
-      c.fillStyle = '#ffffff'; c.fill();
-      c.strokeStyle = cr.color; c.lineWidth = 1.1; c.stroke();
+      c.fillStyle = '#ffffff'; c.fill(); c.strokeStyle = cr.color; c.lineWidth = 1.1; c.stroke();
       c.fillStyle = '#1f332f'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(pillTxt, tx + tw / 2, ly + 0.5);
 
-      const exitX = lensCX + shutterHalfW + 2;
-      const targetFocusX = focusX - detR - 3;
-
+      const exitX = lensCX + shutterHalfW + 2, targetFocusX = focusX - detR - 3;
       if (!isTrim && res.totalW > 0) {
         const bw = 1.5 + share * (compact ? 5.2 : 7.0);
         c.save();
-        c.beginPath();
-        c.moveTo(exitX, ly);
-        c.quadraticCurveTo((exitX + targetFocusX) * 0.56, ly, targetFocusX, focusY);
-        c.strokeStyle = cr.color;
-        c.globalAlpha = 0.28 + share * 0.68;
-        c.lineWidth = bw;
-        c.lineCap = 'round';
-        c.stroke();
-        c.globalAlpha = 0.92;
-        c.lineWidth = Math.max(1.2, bw * 0.36);
-        c.stroke();
-
+        c.beginPath(); c.moveTo(exitX, ly); c.quadraticCurveTo((exitX + targetFocusX) * 0.56, ly, targetFocusX, focusY);
+        c.strokeStyle = cr.color; c.globalAlpha = 0.28 + share * 0.68; c.lineWidth = bw; c.lineCap = 'round'; c.stroke();
+        c.globalAlpha = 0.92; c.lineWidth = Math.max(1.2, bw * 0.36); c.stroke();
         if (!prefersReducedMotion()) {
-          const u = (anim.pulsePhase * 0.40 + idx * 0.24) % 1;
-          const inv = 1 - u;
-          const midX = (exitX + targetFocusX) * 0.56;
+          const u = (anim.pulsePhase * 0.40 + idx * 0.24) % 1, inv = 1 - u, midX = (exitX + targetFocusX) * 0.56;
           const px = inv * inv * exitX + 2 * inv * u * midX + u * u * targetFocusX;
           const py = inv * inv * ly + 2 * inv * u * ly + u * u * focusY;
           c.beginPath(); c.arc(px, py, Math.max(2, bw * 0.34), 0, Math.PI * 2);
-          c.fillStyle = '#ffffff'; c.fill();
-          c.strokeStyle = cr.color; c.lineWidth = 1.2; c.stroke();
+          c.fillStyle = '#ffffff'; c.fill(); c.strokeStyle = cr.color; c.lineWidth = 1.2; c.stroke();
         }
         c.restore();
       } else {
@@ -1360,32 +1335,24 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
         c.beginPath(); c.moveTo(exitX + 2, ly); c.lineTo(exitX + (compact ? 14 : 22), ly);
         c.strokeStyle = 'rgba(180,43,35,0.38)'; c.lineWidth = 1.6; c.stroke();
         c.setLineDash([]);
-
         const cutLbl = compact ? '✕ 0%' : '✕ TERPANGKAS';
         c.font = `800 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
         const cw = Math.ceil(c.measureText(cutLbl).width) + 10;
         const bx = exitX + (compact ? 4 : 10);
         roundRectPath(c, bx, ly - 8, cw, 16, 4);
-        c.fillStyle = '#fdf1ef'; c.fill();
-        c.strokeStyle = '#b42b23'; c.lineWidth = 1.1; c.stroke();
+        c.fillStyle = '#fdf1ef'; c.fill(); c.strokeStyle = '#b42b23'; c.lineWidth = 1.1; c.stroke();
         c.fillStyle = '#b42b23'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillText(cutLbl, bx + cw / 2, ly + 0.5);
         c.restore();
       }
 
-      const maxGap = compact ? 9 : 11;
-      const gapHalf = (maxGap * clamp(dispW / 100, 0, 1)) / 2;
-      const leafH = 5.5;
-      const sx = lensCX - shutterHalfW / 2;
+      const maxGap = compact ? 9 : 11, gapHalf = (maxGap * clamp(dispW / 100, 0, 1)) / 2, leafH = 5.5, sx = lensCX - shutterHalfW / 2;
       c.save();
       if (isTrim) {
         roundRectPath(c, sx - 1, ly - 7.5, shutterHalfW + 2, 15, 3);
         c.fillStyle = '#b42b23'; c.fill();
         c.strokeStyle = '#ffffff'; c.lineWidth = 1.6;
-        c.beginPath();
-        c.moveTo(lensCX - 3, ly - 3); c.lineTo(lensCX + 3, ly + 3);
-        c.moveTo(lensCX + 3, ly - 3); c.lineTo(lensCX - 3, ly + 3);
-        c.stroke();
+        c.beginPath(); c.moveTo(lensCX - 3, ly - 3); c.lineTo(lensCX + 3, ly + 3); c.moveTo(lensCX + 3, ly - 3); c.lineTo(lensCX - 3, ly + 3); c.stroke();
       } else {
         c.fillStyle = '#335950';
         roundRectPath(c, sx, ly - gapHalf - leafH, shutterHalfW, leafH, 2); c.fill();
@@ -1400,56 +1367,37 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     c.beginPath(); c.arc(focusX, focusY, detR, 0, Math.PI * 2);
     c.fillStyle = '#ffffff'; c.fill();
     c.strokeStyle = res.totalW > 0 ? (selRank === 1 ? '#26776a' : '#89aa9e') : '#d59f9a';
-    c.lineWidth = selRank === 1 && res.totalW > 0 ? 3 : 2;
-    c.stroke();
-
+    c.lineWidth = selRank === 1 && res.totalW > 0 ? 3 : 2; c.stroke();
     c.textAlign = 'center'; c.textBaseline = 'middle';
     if (res.totalW > 0) {
       const ds = anim.displayScores[selMat.id] ?? selItem.score;
-      c.beginPath();
-      c.arc(focusX, focusY, detR - 4, -Math.PI / 2, -Math.PI / 2 + (ds / 100) * Math.PI * 2);
-      c.strokeStyle = selRank === 1 ? '#26776a' : '#658f83';
-      c.lineWidth = 3; c.lineCap = 'round'; c.stroke();
-
+      c.beginPath(); c.arc(focusX, focusY, detR - 4, -Math.PI / 2, -Math.PI / 2 + (ds / 100) * Math.PI * 2);
+      c.strokeStyle = selRank === 1 ? '#26776a' : '#658f83'; c.lineWidth = 3; c.lineCap = 'round'; c.stroke();
       c.fillStyle = selRank === 1 ? '#175449' : '#263d37';
       c.font = `800 ${compact ? 14 : 16.5}px "Segoe UI", system-ui, sans-serif`;
       c.fillText(String(Math.round(ds)), focusX, focusY - 4);
-      c.fillStyle = '#5c726a';
-      c.font = `700 ${compact ? 9 : 10}px "Segoe UI", system-ui, sans-serif`;
+      c.fillStyle = '#5c726a'; c.font = `700 ${compact ? 9 : 10}px "Segoe UI", system-ui, sans-serif`;
       c.fillText(`#${selRank}`, focusX, focusY + 12);
     } else {
-      c.fillStyle = '#b42b23';
-      c.font = '800 15px "Segoe UI", system-ui, sans-serif';
-      c.fillText('—', focusX, focusY - 3);
-      c.font = '700 8.5px "Segoe UI", system-ui, sans-serif';
-      c.fillText('Kosong', focusX, focusY + 11);
+      c.fillStyle = '#b42b23'; c.font = '800 15px "Segoe UI", system-ui, sans-serif'; c.fillText('—', focusX, focusY - 3);
+      c.font = '700 8.5px "Segoe UI", system-ui, sans-serif'; c.fillText('Kosong', focusX, focusY + 11);
     }
-    c.textBaseline = 'top';
-    c.fillStyle = '#5c736a';
-    c.font = `700 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
+    c.textBaseline = 'top'; c.fillStyle = '#5c736a'; c.font = `700 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
     c.fillText('SKOR', focusX, focusY + detR + 5);
     c.restore();
 
     const chartTop = lensBottom + 14;
-    c.textAlign = 'left'; c.textBaseline = 'top';
-    c.fillStyle = '#24413b';
+    c.textAlign = 'left'; c.textBaseline = 'top'; c.fillStyle = '#24413b';
     c.font = `760 ${compact ? 11 : 12.5}px "Segoe UI", system-ui, sans-serif`;
     c.fillText('Peringkat bahan terbaik (skor 0–100)', padX + 2, chartTop);
-
-    c.textAlign = 'right';
-    c.fillStyle = '#60776e';
+    c.textAlign = 'right'; c.fillStyle = '#60776e';
     c.font = `600 ${compact ? 9.5 : 11}px "Segoe UI", system-ui, sans-serif`;
     c.fillText(compact ? 'Ketuk untuk periksa' : 'Klik bahan untuk periksa sifat nyatanya', padX + innerW - 2, chartTop + 1);
 
-    const listTop = chartTop + 22;
-    const listBottom = h - 22;
-    const rowStep = (listBottom - listTop) / MATERIALS.length;
-    const rowH = Math.max(46, rowStep - 8);
-
-    const labelW = compact ? 104 : 158;
-    const scoreW = compact ? 38 : 48;
-    const plotX = padX + labelW;
-    const plotW = Math.max(96, innerW - labelW - scoreW);
+    const listTop = chartTop + 22, listBottom = h - 22;
+    const rowStep = (listBottom - listTop) / MATERIALS.length, rowH = Math.max(46, rowStep - 8);
+    const labelW = compact ? 104 : 158, scoreW = compact ? 38 : 48;
+    const plotX = padX + labelW, plotW = Math.max(96, innerW - labelW - scoreW);
 
     c.save();
     [0, 50, 100].forEach((tick) => {
@@ -1457,84 +1405,58 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
       c.beginPath(); c.moveTo(tx, listTop - 2); c.lineTo(tx, listBottom - 5);
       c.strokeStyle = 'rgba(182,200,190,0.45)'; c.lineWidth = 1;
       if (tick > 0) c.setLineDash([3, 3]); else c.setLineDash([]);
-      c.stroke();
-      c.setLineDash([]);
-      c.fillStyle = '#73887e';
-      c.font = '600 10px "Segoe UI", system-ui, sans-serif';
-      c.textAlign = 'center'; c.textBaseline = 'top';
-      c.fillText(String(tick), tx, listBottom - 3);
+      c.stroke(); c.setLineDash([]);
+      c.fillStyle = '#73887e'; c.font = '600 10px "Segoe UI", system-ui, sans-serif';
+      c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(String(tick), tx, listBottom - 3);
     });
     c.restore();
 
     mode1HitRects = [];
     const drawOrder = [...res.ranked].sort((a, b) => (a.mat.id === state.selectedId ? 1 : (b.mat.id === state.selectedId ? -1 : 0)));
-
     drawOrder.forEach((item) => {
-      const m = item.mat;
-      const rank = res.rankById[m.id];
-      const vRow = anim.displayRow[m.id] ?? (rank - 1);
+      const m = item.mat, rank = res.rankById[m.id], vRow = anim.displayRow[m.id] ?? (rank - 1);
       const ry = listTop + vRow * rowStep;
-      const isTop = res.totalW > 0 && rank === 1;
-      const isSel = m.id === state.selectedId;
-      const isHov = m.id === state.hoveredId;
-
+      const isTop = res.totalW > 0 && rank === 1, isSel = m.id === state.selectedId, isHov = m.id === state.hoveredId;
       mode1HitRects.push({ id: m.id, x: padX, y: ry, w: innerW, h: rowH });
 
       roundRectPath(c, padX, ry, innerW, rowH, 11);
-      c.fillStyle = isSel ? '#edf7f3' : (isHov ? '#f5faf7' : (isTop ? '#f7fcf9' : '#ffffff'));
-      c.fill();
+      c.fillStyle = isSel ? '#edf7f3' : (isHov ? '#f5faf7' : (isTop ? '#f7fcf9' : '#ffffff')); c.fill();
       c.strokeStyle = isSel ? '#26776a' : (isTop ? '#7db39f' : (isHov ? '#a3c7b7' : '#dce6df'));
-      c.lineWidth = isSel ? 2 : (isTop ? 1.4 : 1);
-      c.stroke();
+      c.lineWidth = isSel ? 2 : (isTop ? 1.4 : 1); c.stroke();
 
-      const midY = ry + rowH / 2;
-
-      const rx = padX + 18;
+      const midY = ry + rowH / 2, rx = padX + 18;
       c.beginPath(); c.arc(rx, midY, 11.5, 0, Math.PI * 2);
-      c.fillStyle = isTop ? '#26776a' : (rank === 2 && res.totalW > 0 ? '#658f83' : '#e6eee9');
-      c.fill();
+      c.fillStyle = isTop ? '#26776a' : (rank === 2 && res.totalW > 0 ? '#658f83' : '#e6eee9'); c.fill();
       c.fillStyle = (isTop || (rank === 2 && res.totalW > 0)) ? '#ffffff' : '#4a645b';
-      c.font = '800 11px "Segoe UI", system-ui, sans-serif';
-      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '800 11px "Segoe UI", system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(res.totalW > 0 ? `#${rank}` : '–', rx, midY + 0.5);
 
       if (!compact) drawSpecimenCanvas(c, m.id, padX + 46, midY, 22);
-
       const nx = padX + (compact ? 36 : 65);
       c.textAlign = 'left'; c.textBaseline = 'middle';
       c.fillStyle = isSel || isTop ? '#163f36' : '#273f39';
       c.font = `${isSel || isTop ? 760 : 680} ${compact ? 12 : 13.5}px "Segoe UI", system-ui, sans-serif`;
       c.fillText(compact ? m.short : m.name, nx, midY - (isSel ? 6 : 0));
       if (isSel) {
-        c.fillStyle = '#247164';
-        c.font = `700 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
+        c.fillStyle = '#247164'; c.font = `700 ${compact ? 8.5 : 9.5}px "Segoe UI", system-ui, sans-serif`;
         c.fillText('● Diperiksa', nx, midY + 8);
       }
 
-      const barH = compact ? 18 : 22;
-      const barY = midY - barH / 2;
+      const barH = compact ? 18 : 22, barY = midY - barH / 2;
       roundRectPath(c, plotX, barY, plotW, barH, 7);
-      c.fillStyle = isSel ? '#dcece5' : '#eef4f0';
-      c.fill();
+      c.fillStyle = isSel ? '#dcece5' : '#eef4f0'; c.fill();
 
       if (res.totalW > 0) {
         const ds = clamp(anim.displayScores[m.id] ?? item.score, 0, 100);
-        const totalBarW = (ds / 100) * plotW;
-        const ratio = item.score > 1e-6 ? ds / item.score : 0;
+        const totalBarW = (ds / 100) * plotW, ratio = item.score > 1e-6 ? ds / item.score : 0;
         if (totalBarW > 1) {
-          c.save();
-          roundRectPath(c, plotX, barY, Math.max(5, totalBarW), barH, 7);
-          c.clip();
+          c.save(); roundRectPath(c, plotX, barY, Math.max(5, totalBarW), barH, 7); c.clip();
           let curX = plotX;
           CRITERIA.forEach((cr) => {
             const segW = ((item.parts[cr.key] * ratio) / 100) * plotW;
             if (segW > 0.4) {
-              c.fillStyle = cr.color;
-              c.fillRect(curX, barY, segW + 0.6, barH);
-              if (curX > plotX + 1) {
-                c.fillStyle = 'rgba(255,255,255,0.6)';
-                c.fillRect(curX, barY, 1.2, barH);
-              }
+              c.fillStyle = cr.color; c.fillRect(curX, barY, segW + 0.6, barH);
+              if (curX > plotX + 1) { c.fillStyle = 'rgba(255,255,255,0.6)'; c.fillRect(curX, barY, 1.2, barH); }
               curX += segW;
             }
           });
@@ -1549,145 +1471,482 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
         c.font = `800 ${compact ? 13 : 15}px "Segoe UI", system-ui, sans-serif`;
         c.fillText(String(Math.round(ds)), padX + innerW - 10, midY);
       } else {
-        c.fillStyle = '#b42b23';
-        c.font = '800 13px "Segoe UI", system-ui, sans-serif';
+        c.fillStyle = '#b42b23'; c.font = '800 13px "Segoe UI", system-ui, sans-serif';
         c.fillText('—', padX + innerW - 10, midY);
       }
     });
   }
 
-  function paintMode2(c, w, h) {
-    const { series, current } = calcMode2();
-    const sc = SCENARIOS[state.scenario];
-    const compact = w < 540;
-    c.fillStyle = '#fbfcf9'; c.fillRect(0, 0, w, h);
+  function drawCar(c, x, y, scale, wheelAngle, bodyColor, isCheatTag) {
+    c.save();
+    c.translate(x, y);
+    c.scale(scale, scale);
 
-    const padL = compact ? 50 : 62, padR = compact ? 18 : 30;
-    c.fillStyle = '#25423b';
-    c.font = `760 ${compact ? 13.5 : 15}px "Segoe UI", system-ui, sans-serif`;
-    c.textAlign = 'left'; c.textBaseline = 'top';
-    c.fillText(`${sc.name} · ${GOODHART_PRESETS[state.gpreset].title}`, padL, 14);
+    c.fillStyle = '#5f6f75';
+    c.fillRect(-58, -11, 10, 5);
 
-    c.fillStyle = '#62766d';
-    c.font = `500 ${compact ? 11 : 12}px "Segoe UI", system-ui, sans-serif`;
-    const subMsg = state.gpreset === 'healthy' ? sc.healthyNote : (state.gpreset === 'drift' ? sc.driftNote : sc.extremeNote);
-    const subLines = wrapLines(c, subMsg, w - padL - padR);
-    subLines.forEach((ln, idx) => c.fillText(ln, padL, 35 + idx * 15));
+    c.beginPath();
+    c.moveTo(-52, -8); c.lineTo(-50, -24); c.lineTo(-28, -26);
+    c.lineTo(-14, -44); c.lineTo(20, -44); c.lineTo(36, -26);
+    c.lineTo(52, -22); c.quadraticCurveTo(56, -21, 56, -14); c.lineTo(56, -8);
+    c.closePath();
+    c.fillStyle = bodyColor; c.fill();
+    c.strokeStyle = '#24413c'; c.lineWidth = 1.6; c.stroke();
 
-    const padT = 40 + subLines.length * 15 + 14, padB = 48;
-    const gw = w - padL - padR, gh = Math.max(140, h - padT - padB);
-    const xOf = (t) => padL + (t / 20) * gw;
-    const yOf = (val) => padT + gh - (val / 100) * gh;
+    c.fillStyle = '#dff1f4';
+    c.beginPath(); c.moveTo(-22, -26); c.lineTo(-11, -40); c.lineTo(2, -40); c.lineTo(2, -26); c.closePath();
+    c.fill(); c.strokeStyle = '#3c615b'; c.lineWidth = 1; c.stroke();
 
-    for (let yv = 0; yv <= 100; yv += 20) {
-      const yy = yOf(yv);
-      c.beginPath(); c.moveTo(padL, yy); c.lineTo(padL + gw, yy);
-      c.strokeStyle = yv === 0 ? '#baccc1' : 'rgba(204,218,210,0.65)';
-      c.lineWidth = yv === 0 ? 1.5 : 1; c.stroke();
-      c.fillStyle = '#6d8076'; c.font = '600 11px "Segoe UI", system-ui, sans-serif';
-      c.textAlign = 'right'; c.textBaseline = 'middle';
-      c.fillText(String(yv), padL - 9, yy);
-    }
-    for (let t = 0; t <= 20; t += 5) {
-      const xx = xOf(t);
-      c.beginPath(); c.moveTo(xx, padT); c.lineTo(xx, padT + gh);
-      c.strokeStyle = t === 0 ? '#baccc1' : 'rgba(204,218,210,0.45)';
-      c.lineWidth = t === 0 ? 1.5 : 1; c.stroke();
-      c.fillStyle = '#6d8076'; c.font = '600 11px "Segoe UI", system-ui, sans-serif';
-      c.textAlign = 'center'; c.textBaseline = 'top';
-      c.fillText(t === 0 ? 'Awal' : `Tahap ${t}`, xx, padT + gh + 9);
-    }
-    c.fillStyle = '#476258'; c.font = '700 11.5px "Segoe UI", system-ui, sans-serif';
-    c.textAlign = 'center'; c.textBaseline = 'top';
-    c.fillText('Perjalanan Evaluasi', padL + gw / 2, h - 18);
-    c.save(); c.translate(14, padT + gh / 2); c.rotate(-Math.PI / 2); c.fillText('Skor (0–100)', 0, 0); c.restore();
+    c.beginPath(); c.moveTo(6, -26); c.lineTo(6, -40); c.lineTo(18, -40); c.lineTo(31, -26); c.closePath();
+    c.fill(); c.stroke();
 
-    const maxIdx = Math.round(clamp(state.cycle, 1, 20));
-    if (state.revealCurtain) {
-      c.save(); c.beginPath();
-      for (let i = 0; i <= maxIdx; i++) {
-        const pt = series[i];
-        if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.metric)); else c.lineTo(xOf(pt.t), yOf(pt.metric));
-      }
-      for (let i = maxIdx; i >= 0; i--) c.lineTo(xOf(series[i].t), yOf(series[i].real));
-      c.closePath();
-      c.fillStyle = current.gap > 8 ? 'rgba(184,76,61,0.14)' : 'rgba(53,121,110,0.10)';
-      c.fill(); c.restore();
+    c.fillStyle = '#fde68a'; c.fillRect(49, -20, 6, 5);
+    c.fillStyle = '#e0584c'; c.fillRect(-52, -21, 4, 6);
+
+    if (isCheatTag) {
+      c.strokeStyle = '#b42b23'; c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(36, -24); c.lineTo(36, -50); c.stroke();
+
+      c.font = '800 8.5px "Segoe UI", sans-serif';
+      const tag = 'SETELAN CURANG';
+      const tw = Math.ceil(c.measureText(tag).width) + 12;
+      roundRectPath(c, 36 - tw / 2, -65, tw, 16, 4);
+      c.fillStyle = '#b42b23'; c.fill();
+      c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(tag, 36, -56.5);
     }
 
-    c.save(); c.beginPath();
-    for (let i = 0; i <= maxIdx; i++) {
-      const pt = series[i];
-      if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.metric)); else c.lineTo(xOf(pt.t), yOf(pt.metric));
-    }
-    c.strokeStyle = '#26776a'; c.lineWidth = 3.2; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); c.restore();
-
-    if (state.revealCurtain) {
-      c.save(); c.beginPath();
-      for (let i = 0; i <= maxIdx; i++) {
-        const pt = series[i];
-        if (i === 0) c.moveTo(xOf(pt.t), yOf(pt.real)); else c.lineTo(xOf(pt.t), yOf(pt.real));
-      }
-      c.strokeStyle = '#b42b23'; c.lineWidth = 3; c.setLineDash([7, 5]); c.lineCap = 'round'; c.stroke(); c.restore();
-    }
-
-    const cx = xOf(current.t), my = yOf(current.metric), ry = yOf(current.real);
-    const minY = padT + 14, maxY = padT + gh - 14;
-    let mLY = clamp(my - (state.revealCurtain ? 16 : 0), minY, maxY);
-    let rLY = clamp(ry + 16, minY, maxY);
-    if (state.revealCurtain && rLY - mLY < 28) {
-      const mid = (mLY + rLY) / 2;
-      mLY = clamp(mid - 15, minY, maxY - 28);
-      rLY = clamp(mLY + 30, minY + 28, maxY);
-    }
-
-    if (state.revealCurtain && current.gap > 6) {
-      c.save(); c.beginPath(); c.moveTo(cx, my + 7); c.lineTo(cx, ry - 7);
-      c.strokeStyle = '#b42b23'; c.lineWidth = 2; c.stroke();
-      const midY = (my + ry) / 2;
-      if (Math.abs(ry - my) >= 56) {
-        const dText = `Distorsi +${fmt(current.gap, 1)}`;
-        c.font = '740 11.5px "Segoe UI", system-ui, sans-serif';
-        const bw = Math.ceil(c.measureText(dText).width) + 20, bh = 24;
-        const bx = cx > padL + gw * 0.62 ? cx - bw - 12 : cx + 12;
-        roundRectPath(c, bx, midY - bh / 2, bw, bh, 8);
-        c.fillStyle = '#fdf1ee'; c.fill(); c.strokeStyle = '#e5b8b0'; c.lineWidth = 1; c.stroke();
-        c.fillStyle = '#9e382a'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(dText, bx + bw / 2, midY + 0.5);
-      }
+    [-29, 30].forEach((wx) => {
+      c.save(); c.translate(wx, -8);
+      c.beginPath(); c.arc(0, 0, 12, 0, Math.PI * 2); c.fillStyle = '#273532'; c.fill();
+      c.beginPath(); c.arc(0, 0, 6.2, 0, Math.PI * 2); c.fillStyle = '#d3dfdb'; c.fill();
+      c.rotate(wheelAngle);
+      c.strokeStyle = '#4c635e'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(-5, 0); c.lineTo(5, 0); c.moveTo(0, -5); c.lineTo(0, 5); c.stroke();
       c.restore();
-    }
-
-    drawPointLabel(c, cx, my, '#26776a', `Laporan: ${fmt(current.metric, 1)}`, padL, padL + gw, mLY);
-    if (state.revealCurtain) {
-      drawPointLabel(c, cx, ry, '#b42b23', `Nyata: ${fmt(current.real, 1)}`, padL, padL + gw, rLY);
-    } else {
-      const hint = 'Nyalakan "Buka tirai" di kanan untuk melihat kualitas nyata';
-      c.font = `680 ${compact ? 11 : 12}px "Segoe UI", system-ui, sans-serif`;
-      const maxHW = Math.min(310, gw - 16);
-      const hLines = wrapLines(c, hint, maxHW - 20);
-      const bw = Math.min(maxHW, Math.ceil(Math.max(...hLines.map((l) => c.measureText(l).width))) + 22);
-      const bh = hLines.length * 15 + 14;
-      const bx = padL + gw - bw - 8, by = padT + gh - bh - 8;
-      roundRectPath(c, bx, by, bw, bh, 9);
-      c.fillStyle = 'rgba(249,243,232,0.96)'; c.fill(); c.strokeStyle = '#dfc8a8'; c.lineWidth = 1.2; c.stroke();
-      c.fillStyle = '#8b5c2b'; c.textAlign = 'center'; c.textBaseline = 'top';
-      hLines.forEach((ln, idx) => c.fillText(ln, bx + bw / 2, by + 7 + idx * 15));
-    }
+    });
+    c.restore();
   }
 
-  function drawPointLabel(c, x, y, color, text, minX, maxX, pillCenterY) {
+  function drawEmissionLabScene(c, box, metricScore, phase) {
+    const { x, y, w, h } = box;
     c.save();
-    c.beginPath(); c.arc(x, y, 6, 0, Math.PI * 2);
-    c.fillStyle = '#ffffff'; c.fill(); c.strokeStyle = color; c.lineWidth = 3; c.stroke();
-    c.font = '740 12px "Segoe UI", system-ui, sans-serif';
-    const tw = Math.ceil(c.measureText(text).width) + 18;
-    const lx = x + tw + 12 > maxX ? Math.max(minX + 4, x - tw - 10) : x + 10;
-    roundRectPath(c, lx, pillCenterY - 12, tw, 24, 7);
-    c.fillStyle = 'rgba(255,255,255,0.96)'; c.fill(); c.strokeStyle = color; c.lineWidth = 1.2; c.stroke();
-    c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(text, lx + tw / 2, pillCenterY + 0.5);
+    roundRectPath(c, x, y, w, h, 10); c.clip();
+
+    c.fillStyle = '#f2f8f6'; c.fillRect(x, y, w, h);
+    c.strokeStyle = 'rgba(130,170,158,0.16)'; c.lineWidth = 1;
+    for (let gx = x + 22; gx < x + w; gx += 22) { c.beginPath(); c.moveTo(gx, y); c.lineTo(gx, y + h); c.stroke(); }
+    for (let gy = y + 22; gy < y + h; gy += 22) { c.beginPath(); c.moveTo(x, gy); c.lineTo(x + w, gy); c.stroke(); }
+
+    const floorY = y + h * 0.78;
+    c.fillStyle = '#dce8e3'; c.fillRect(x, floorY, w, h - (floorY - y));
+    c.strokeStyle = '#9db7ad'; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(x, floorY); c.lineTo(x + w, floorY); c.stroke();
+
+    const carScale = clamp(w / 245, 0.78, 1.15);
+    const carX = x + w * 0.56, carY = floorY - 3;
+
+    [-29, 30].forEach((offset) => {
+      const rx = carX + offset * carScale;
+      c.beginPath(); c.arc(rx, floorY + 4, 8 * carScale, 0, Math.PI * 2);
+      c.fillStyle = '#6f8780'; c.fill(); c.strokeStyle = '#38524b'; c.lineWidth = 1.2; c.stroke();
+    });
+
+    const pipeX = carX - 58 * carScale, pipeY = carY - 9 * carScale;
+    const meterX = x + 12, meterY = floorY - 58;
+    c.beginPath(); c.moveTo(pipeX, pipeY); c.quadraticCurveTo(pipeX - 18, pipeY + 12, meterX + 46, meterY + 34);
+    c.strokeStyle = '#4e796e'; c.lineWidth = 3; c.stroke();
+
+    for (let i = 0; i < 2; i++) {
+      const u = (phase * 0.7 + i * 0.5) % 1;
+      c.beginPath(); c.arc(pipeX - 6 - u * 16, pipeY - u * 8, 3 + u * 4, 0, Math.PI * 2);
+      c.fillStyle = `rgba(170, 218, 206, ${(1 - u) * 0.45})`; c.fill();
+    }
+
+    roundRectPath(c, meterX, meterY, 50, 56, 7);
+    c.fillStyle = '#ffffff'; c.fill(); c.strokeStyle = '#89b3a5'; c.lineWidth = 1.4; c.stroke();
+    roundRectPath(c, meterX + 5, meterY + 6, 40, 22, 4);
+    c.fillStyle = '#e4f5ee'; c.fill();
+    c.fillStyle = '#1b6456'; c.font = '800 12px "Segoe UI", sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(String(Math.round(metricScore)), meterX + 25, meterY + 17);
+    c.fillStyle = '#59756b'; c.font = '700 8px "Segoe UI", sans-serif';
+    c.fillText('ALAT UJI', meterX + 25, meterY + 42);
+
+    drawCar(c, carX, carY, carScale, phase * 3.8, '#3b8375', false);
+
+    roundRectPath(c, x + 12, y + 10, 96, 22, 6);
+    c.fillStyle = '#ffffff'; c.fill(); c.strokeStyle = '#c5dbd1'; c.lineWidth = 1; c.stroke();
+    c.fillStyle = '#2d584d'; c.font = '700 10.5px "Segoe UI", sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('Tetap 50 km/jam', x + 60, y + 21);
+
+    const passed = metricScore >= 75;
+    const stampTxt = passed ? '✓ LULUS UJI' : 'BIASANYA SAJA';
+    roundRectPath(c, x + w - 92, y + 10, 80, 22, 6);
+    c.fillStyle = passed ? '#dff4ea' : '#f4f0e6'; c.fill();
+    c.strokeStyle = passed ? '#4da386' : '#cbb896'; c.lineWidth = 1.2; c.stroke();
+    c.fillStyle = passed ? '#185e4e' : '#7b5f35'; c.font = '800 10px "Segoe UI", sans-serif';
+    c.fillText(stampTxt, x + w - 52, y + 21);
+
     c.restore();
+  }
+
+  function drawEmissionRoadScene(c, box, m2, phase) {
+    const { x, y, w, h } = box;
+    const sev = m2.severity;
+    c.save();
+    roundRectPath(c, x, y, w, h, 10); c.clip();
+
+    const skyTop = lerpColor('#cdeaf5', '#8f8479', sev);
+    const skyBot = lerpColor('#eef8f5', '#c8beb2', sev);
+    const skyG = c.createLinearGradient(x, y, x, y + h * 0.78);
+    skyG.addColorStop(0, skyTop); skyG.addColorStop(1, skyBot);
+    c.fillStyle = skyG; c.fillRect(x, y, w, h);
+
+    const sunX = x + w - 34, sunY = y + 30;
+    c.beginPath(); c.arc(sunX, sunY, 14, 0, Math.PI * 2);
+    c.fillStyle = lerpColor('#fde073', '#c7b8a3', sev);
+    c.globalAlpha = lerp(0.95, 0.45, sev); c.fill(); c.globalAlpha = 1;
+
+    const roadY = y + h * 0.76;
+    c.fillStyle = lerpColor('#a8d4b2', '#8e8a7d', sev);
+    c.beginPath(); c.moveTo(x, roadY);
+    c.quadraticCurveTo(x + w * 0.28, roadY - 46, x + w * 0.56, roadY - 14);
+    c.quadraticCurveTo(x + w * 0.82, roadY - 40, x + w, roadY - 8);
+    c.lineTo(x + w, roadY); c.closePath(); c.fill();
+
+    const treeScroll = prefersReducedMotion() ? 0 : (phase * 48) % 90;
+    const leafCol = lerpColor('#3f965d', '#6e6a59', sev);
+    for (let tx = x - treeScroll + 18; tx < x + w + 40; tx += 90) {
+      c.fillStyle = '#735439'; c.fillRect(tx - 2.5, roadY - 18, 5, 18);
+      c.beginPath(); c.arc(tx, roadY - 24, 12, 0, Math.PI * 2);
+      c.fillStyle = leafCol; c.fill();
+    }
+
+    c.fillStyle = '#535e5c'; c.fillRect(x, roadY, w, h - (roadY - y));
+    c.strokeStyle = '#e5e7df'; c.lineWidth = 2; c.setLineDash([14, 12]);
+    c.lineDashOffset = prefersReducedMotion() ? 0 : phase * 55;
+    c.beginPath(); c.moveTo(x, roadY + (h - (roadY - y)) * 0.52); c.lineTo(x + w, roadY + (h - (roadY - y)) * 0.52); c.stroke();
+    c.setLineDash([]);
+
+    const carScale = clamp(w / 245, 0.78, 1.15);
+    const carX = x + w * 0.62, carY = roadY + 2;
+    const pipeX = carX - 58 * carScale, pipeY = carY - 9 * carScale;
+
+    const puffCount = Math.round(lerp(2, 16, sev));
+    for (let i = 0; i < puffCount; i++) {
+      const u = ((prefersReducedMotion() ? 0.35 : phase * 0.65) + i / puffCount) % 1;
+      const spreadX = u * (lerp(28, w * 0.64, sev));
+      const riseY = u * lerp(10, 56, sev) + Math.sin(i * 2.1 + u * 5) * lerp(2, 11, sev);
+      const rad = lerp(4, 10, sev) + u * lerp(5, 22, sev);
+      const px = pipeX - spreadX, py = pipeY - riseY;
+      c.beginPath(); c.arc(px, py, rad, 0, Math.PI * 2);
+      const alpha = (1 - u * 0.82) * lerp(0.28, 0.78, sev);
+      const smokeCol = sev < 0.25 ? `rgba(215, 240, 232, ${alpha})` : `rgba(${Math.round(lerp(140, 52, sev))}, ${Math.round(lerp(135, 45, sev))}, ${Math.round(lerp(128, 42, sev))}, ${alpha})`;
+      c.fillStyle = smokeCol; c.fill();
+    }
+
+    drawCar(c, carX, carY, carScale, prefersReducedMotion() ? 0 : phase * 4.5, '#3b8375', sev > 0.58);
+
+    const statusTxt = sev < 0.20 ? 'Udara bersih di jalan' : (sev < 0.58 ? 'Asap mulai pekat' : 'Polusi parah di jalan!');
+    c.font = '800 10px "Segoe UI", sans-serif';
+    const sw = Math.ceil(c.measureText(statusTxt).width) + 18;
+    roundRectPath(c, x + 12, y + 10, sw, 22, 6);
+    c.fillStyle = sev < 0.20 ? '#dff4ea' : (sev < 0.58 ? '#fdf2df' : '#fde8e6'); c.fill();
+    c.strokeStyle = sev < 0.20 ? '#4da386' : (sev < 0.58 ? '#d69c52' : '#c94c42'); c.lineWidth = 1.2; c.stroke();
+    c.fillStyle = sev < 0.20 ? '#185e4e' : (sev < 0.58 ? '#875114' : '#962018');
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(statusTxt, x + 12 + sw / 2, y + 21);
+
+    c.restore();
+  }
+
+  function drawExamPaperScene(c, box, metricScore) {
+    const { x, y, w, h } = box;
+    c.save();
+    roundRectPath(c, x, y, w, h, 10); c.clip();
+
+    c.fillStyle = '#f3f7f4'; c.fillRect(x, y, w, h);
+
+    const pw = Math.min(w - 36, 210), ph = h - 26;
+    const px = x + (w - pw) / 2, py = y + 13;
+    roundRectPath(c, px, py, pw, ph, 8);
+    c.fillStyle = '#ffffff'; c.fill(); c.strokeStyle = '#c8dbd0'; c.lineWidth = 1.4; c.stroke();
+
+    c.fillStyle = '#26463f'; c.font = '800 10.5px "Segoe UI", sans-serif';
+    c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillText('UJIAN SOAL RUTIN', px + 12, py + 11);
+
+    const passed = metricScore >= 75;
+    c.beginPath(); c.arc(px + pw - 26, py + 24, 16, 0, Math.PI * 2);
+    c.fillStyle = passed ? '#e2f5ec' : '#f7efe0'; c.fill();
+    c.strokeStyle = passed ? '#26776a' : '#b8863b'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = passed ? '#185e4e' : '#855a1c'; c.font = '800 13px "Segoe UI", sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(String(Math.round(metricScore)), px + pw - 26, py + 24.5);
+
+    const items = ['1. v = s / t  = 20 m/s', '2. F = m · a  = 50 N', '3. Ek = ½mv² = 100 J', '4. P = W / t  = 40 W'];
+    const rowStart = py + 48, rowGap = Math.min(26, (ph - 76) / 4);
+    items.forEach((txt, i) => {
+      const ry = rowStart + i * rowGap;
+      c.fillStyle = '#f5f9f6';
+      roundRectPath(c, px + 11, ry, pw - 22, rowGap - 5, 5); c.fill();
+      c.fillStyle = '#36524b'; c.font = '600 10.5px "Segoe UI", sans-serif';
+      c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillText(txt, px + 18, ry + (rowGap - 5) / 2);
+      if (passed || i < 2) {
+        c.fillStyle = '#248266'; c.font = '800 12px "Segoe UI", sans-serif';
+        c.textAlign = 'right';
+        c.fillText('✓', px + pw - 17, ry + (rowGap - 5) / 2);
+      }
+    });
+
+    const stText = passed ? '✓ NILAI RAPI & LULUS' : 'NILAI CUKUP';
+    roundRectPath(c, px + 12, py + ph - 26, pw - 24, 19, 5);
+    c.fillStyle = passed ? '#dff4ea' : '#f7efe0'; c.fill();
+    c.fillStyle = passed ? '#195e4e' : '#7b5b2a'; c.font = '800 9.5px "Segoe UI", sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(stText, px + pw / 2, py + ph - 16.5);
+
+    c.restore();
+  }
+
+  function drawExamRealScene(c, box, m2, phase) {
+    const { x, y, w, h } = box;
+    const sev = m2.severity;
+    c.save();
+    roundRectPath(c, x, y, w, h, 10); c.clip();
+
+    c.fillStyle = lerpColor('#f1f8f5', '#f7f1ee', sev);
+    c.fillRect(x, y, w, h);
+
+    const bw = w - 20;
+    const qText = '“Saat bus direm mendadak, kenapa badan penumpang terdorong ke depan?”';
+    c.font = '600 10.5px "Segoe UI", sans-serif';
+    const qLines = wrapLines(c, qText, bw - 18).slice(0, 2);
+    const bh = 26 + qLines.length * 14 + 8;
+    roundRectPath(c, x + 10, y + 8, bw, bh, 8);
+    c.fillStyle = '#ffffff'; c.fill();
+    c.strokeStyle = '#c4d8ce'; c.lineWidth = 1.4; c.stroke();
+    c.fillStyle = '#2d584d'; c.font = '800 9px "Segoe UI", sans-serif';
+    c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillText('MASALAH NYATA BARU (TANPA POLA HAFALAN):', x + 19, y + 14);
+    c.fillStyle = '#2b3f3a'; c.font = '600 10.5px "Segoe UI", sans-serif';
+    qLines.forEach((ln, idx) => c.fillText(ln, x + 19, y + 29 + idx * 14));
+
+    const sx = x + Math.max(46, w * 0.24);
+    const sy = y + Math.max(bh + 66, h * 0.76);
+    c.beginPath(); c.arc(sx, sy + 26, 25, Math.PI, 0);
+    c.fillStyle = '#477c72'; c.fill();
+    c.beginPath(); c.arc(sx, sy - 6, 16.5, 0, Math.PI * 2);
+    c.fillStyle = '#f3d1b3'; c.fill();
+    c.strokeStyle = '#c49d7d'; c.lineWidth = 1.2; c.stroke();
+    c.beginPath(); c.arc(sx, sy - 10, 17, Math.PI * 1.05, Math.PI * 1.95);
+    c.fillStyle = '#2f3d3a'; c.fill();
+    c.fillStyle = '#243330';
+    c.beginPath(); c.arc(sx - 5.5, sy - 7, 2, 0, Math.PI * 2); c.arc(sx + 5.5, sy - 7, 2, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#4f3628'; c.lineWidth = 1.6; c.lineCap = 'round';
+    c.beginPath();
+    if (sev < 0.25) c.arc(sx, sy - 2, 5.5, 0.2 * Math.PI, 0.8 * Math.PI);
+    else if (sev < 0.58) { c.moveTo(sx - 5, sy + 2); c.lineTo(sx + 5, sy + 2); }
+    else c.arc(sx, sy + 5.5, 5, 1.2 * Math.PI, 1.8 * Math.PI);
+    c.stroke();
+
+    const bob = prefersReducedMotion() ? 0 : Math.sin(phase * 3.2) * 2.5;
+    if (sev < 0.30) {
+      const lx = sx, ly = sy - 40 + bob;
+      c.beginPath(); c.arc(lx, ly, 14, 0, Math.PI * 2);
+      c.fillStyle = 'rgba(250, 204, 21, 0.28)'; c.fill();
+      c.beginPath(); c.arc(lx, ly, 8.5, 0, Math.PI * 2);
+      c.fillStyle = '#fbbf24'; c.fill(); c.strokeStyle = '#b45309'; c.lineWidth = 1.2; c.stroke();
+      c.fillStyle = '#64748b'; c.fillRect(lx - 3, ly + 8, 6, 4);
+    } else {
+      const cues = sev < 0.58
+        ? [{ dx: -14, dy: -36, txt: '?' }, { dx: 14, dy: -42, txt: 'rumus?' }]
+        : [{ dx: -20, dy: -34, txt: 'rumus?' }, { dx: 16, dy: -36, txt: 'trik?' }, { dx: -2, dy: -50, txt: '???' }];
+      c.fillStyle = sev >= 0.58 ? '#b42b23' : '#b86f23';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      cues.forEach((q, idx) => {
+        const qBob = prefersReducedMotion() ? 0 : Math.sin(phase * 2.6 + idx * 1.4) * 2;
+        c.font = `800 ${q.txt.includes('?') && q.txt.length <= 3 ? 13 : 10}px "Segoe UI", sans-serif`;
+        c.fillText(q.txt, sx + q.dx, sy + q.dy + qBob);
+      });
+    }
+
+    const spX = x + Math.max(96, w * 0.44);
+    const spW = Math.max(100, (x + w - 10) - spX);
+    const respTxt = sev < 0.25
+      ? '“Karena badan cenderung mempertahankan geraknya (kelembaman)!”'
+      : (sev < 0.58
+        ? '“Hmm… ini pakai rumus F = m·a atau v = s/t ya? Aku lupa polanya…”'
+        : '“Trik cepat yang kuhafal tidak cocok di sini! Aku tidak paham maksudnya…”');
+    c.font = '650 10.5px "Segoe UI", sans-serif';
+    const spLines = wrapLines(c, respTxt, spW - 18).slice(0, 5);
+    const spH = Math.max(54, spLines.length * 14 + 18);
+    const spY = Math.max(y + bh + 16, sy - spH * 0.55);
+    roundRectPath(c, spX, spY, spW, spH, 10);
+    c.fillStyle = '#ffffff'; c.fill();
+    c.strokeStyle = sev < 0.25 ? '#4da386' : (sev < 0.58 ? '#d69c52' : '#d16056');
+    c.lineWidth = 1.5; c.stroke();
+
+    c.fillStyle = sev < 0.25 ? '#1b594b' : (sev < 0.58 ? '#7a4a12' : '#8c221b');
+    c.textAlign = 'left'; c.textBaseline = 'top';
+    spLines.forEach((ln, i) => c.fillText(ln, spX + 9, spY + 9 + i * 14));
+
+    c.restore();
+  }
+
+  function drawMeterBlock(c, x, y, w, label, score, color, verdict) {
+    c.save();
+    c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillStyle = '#334d46'; c.font = '740 12px "Segoe UI", system-ui, sans-serif';
+    c.fillText(label, x, y);
+
+    c.textAlign = 'right'; c.fillStyle = color;
+    c.font = '800 15px "Segoe UI", system-ui, sans-serif';
+    c.fillText(`${Math.round(score)} / 100`, x + w, y - 2);
+
+    const barY = y + 20, barH = 14;
+    roundRectPath(c, x, barY, w, barH, 7);
+    c.fillStyle = '#e7efea'; c.fill();
+    const fillW = Math.max(6, (clamp(score, 0, 100) / 100) * w);
+    roundRectPath(c, x, barY, fillW, barH, 7);
+    c.fillStyle = color; c.fill();
+
+    if (verdict) {
+      c.textAlign = 'left'; c.textBaseline = 'top'; c.fillStyle = color;
+      c.font = '720 11px "Segoe UI", system-ui, sans-serif';
+      c.fillText(verdict, x, barY + barH + 7);
+    }
+    c.restore();
+  }
+
+  function drawSlidingCurtain(c, rect, openFrac, metricScore) {
+    const { x, y, w, h } = rect;
+    const coverW = w * (1 - clamp(openFrac, 0, 1));
+    if (coverW < 2) return;
+
+    c.save();
+    roundRectPath(c, x, y, w, h, 12); c.clip();
+
+    const cx = x + (w - coverW);
+    const bgG = c.createLinearGradient(cx, y, cx + coverW, y + h);
+    bgG.addColorStop(0, '#eef3f0');
+    bgG.addColorStop(1, '#e1eae5');
+    c.fillStyle = bgG;
+    c.fillRect(cx, y, coverW + 1, h);
+
+    c.strokeStyle = 'rgba(72, 108, 96, 0.11)'; c.lineWidth = 1.2;
+    for (let d = -h; d < coverW + h; d += 14) {
+      c.beginPath(); c.moveTo(cx + d, y); c.lineTo(cx + d - h * 0.65, y + h); c.stroke();
+    }
+
+    c.fillStyle = '#3b6b5e';
+    c.fillRect(cx, y, 4, h);
+
+    c.fillStyle = '#d3e1d9';
+    c.fillRect(cx + 4, y, coverW - 4, 28);
+    if (coverW > 130) {
+      c.fillStyle = '#37594e';
+      c.font = '800 10px "Segoe UI", system-ui, sans-serif';
+      c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillText('DATA KONDISI NYATA · TERSEMBUNYI', cx + 14, y + 14.5);
+    }
+
+    const cardAlpha = clamp(1 - openFrac * 2.4, 0, 1);
+    if (cardAlpha > 0.05) {
+      c.globalAlpha = cardAlpha;
+      const cardW = Math.min(coverW - 26, 246), cardH = 126;
+      const cardX = cx + (coverW - cardW) / 2, cardY = y + (h - cardH) / 2 + 10;
+
+      roundRectPath(c, cardX, cardY, cardW, cardH, 12);
+      c.fillStyle = 'rgba(255, 255, 255, 0.97)'; c.fill();
+      c.strokeStyle = '#b9cfc3'; c.lineWidth = 1.5; c.stroke();
+
+      c.textAlign = 'center'; c.textBaseline = 'top';
+      c.fillStyle = '#244b41'; c.font = '800 11px "Segoe UI", system-ui, sans-serif';
+      c.fillText('KONDISI NYATA BELUM DITAMPILKAN', cardX + cardW / 2, cardY + 14);
+
+      c.fillStyle = '#4f655e'; c.font = '500 11.5px "Segoe UI", system-ui, sans-serif';
+      const tease = `Hasil pengukuran terbaca ${Math.round(metricScore)}/100. Bagaimana kondisi nyatanya di lapangan?`;
+      wrapLines(c, tease, cardW - 24).slice(0, 3).forEach((ln, idx) => {
+        c.fillText(ln, cardX + cardW / 2, cardY + 34 + idx * 15);
+      });
+
+      const btnW = Math.min(cardW - 28, 188), btnH = 31;
+      const btnX = cardX + (cardW - btnW) / 2, btnY = cardY + cardH - 40;
+      roundRectPath(c, btnX, btnY, btnW, btnH, 999);
+      c.fillStyle = '#26776a'; c.fill();
+      c.fillStyle = '#ffffff'; c.font = '760 11.5px "Segoe UI", system-ui, sans-serif';
+      c.textBaseline = 'middle';
+      c.fillText('▶ Tampilkan Kondisi Nyata', cardX + cardW / 2, btnY + btnH / 2 + 0.5);
+    }
+    c.restore();
+  }
+
+  function paintMode2(c, w, h) {
+    const story = STORIES[state.scenario];
+    const m2 = evaluateMode2(state.pressure);
+    const stacked = w < 540;
+    const pad = stacked ? 10 : 14, gap = stacked ? 10 : 12;
+
+    c.fillStyle = '#fbfcf9'; c.fillRect(0, 0, w, h);
+
+    let leftRect, rightRect;
+    if (stacked) {
+      const paneH = (h - pad * 2 - gap) / 2;
+      leftRect  = { x: pad, y: pad, w: w - pad * 2, h: paneH };
+      rightRect = { x: pad, y: pad + paneH + gap, w: w - pad * 2, h: paneH };
+    } else {
+      const paneW = (w - pad * 2 - gap) / 2;
+      leftRect  = { x: pad, y: pad, w: paneW, h: h - pad * 2 };
+      rightRect = { x: pad + paneW + gap, y: pad, w: paneW, h: h - pad * 2 };
+    }
+    curtainHitRect = rightRect;
+
+    roundRectPath(c, leftRect.x, leftRect.y, leftRect.w, leftRect.h, 12);
+    c.fillStyle = '#ffffff'; c.fill(); c.strokeStyle = '#cfe0d6'; c.lineWidth = 1.3; c.stroke();
+
+    c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillStyle = '#1f6457'; c.font = `800 ${stacked ? 10.5 : 11}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText(story.leftTitle, leftRect.x + 12, leftRect.y + 10);
+    c.fillStyle = '#62786f'; c.font = `500 ${stacked ? 10 : 11}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText(story.leftSub, leftRect.x + 12, leftRect.y + 25);
+
+    const meterAreaH = stacked ? 54 : 66;
+    const sceneA = { x: leftRect.x + 10, y: leftRect.y + 44, w: leftRect.w - 20, h: Math.max(96, leftRect.h - 44 - meterAreaH - 12) };
+    if (state.scenario === 'emission') drawEmissionLabScene(c, sceneA, anim.displayMetric, anim.pulsePhase);
+    else drawExamPaperScene(c, sceneA, anim.displayMetric);
+
+    const reportVerdict = anim.displayMetric >= 85 ? 'Di kertas tampak sukses & gemilang' : 'Angka laporan biasa saja';
+    drawMeterBlock(c, leftRect.x + 12, sceneA.y + sceneA.h + 10, leftRect.w - 24, story.metricLabel, anim.displayMetric, '#26776a', reportVerdict);
+
+    const realCol = m2.severity < 0.25 ? '#26776a' : (m2.severity < 0.58 ? '#b86f23' : '#b42b23');
+    const borderCol = state.revealCurtain
+      ? (m2.severity < 0.25 ? '#9acbbd' : (m2.severity < 0.58 ? '#e2be8d' : '#e0a59f'))
+      : '#d5c09e';
+
+    roundRectPath(c, rightRect.x, rightRect.y, rightRect.w, rightRect.h, 12);
+    c.fillStyle = '#ffffff'; c.fill(); c.strokeStyle = borderCol; c.lineWidth = 1.4; c.stroke();
+
+    c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillStyle = realCol; c.font = `800 ${stacked ? 10.5 : 11}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText(story.rightTitle, rightRect.x + 12, rightRect.y + 10);
+    c.fillStyle = '#62786f'; c.font = `500 ${stacked ? 10 : 11}px "Segoe UI", system-ui, sans-serif`;
+    c.fillText(story.rightSub, rightRect.x + 12, rightRect.y + 25);
+
+    const sceneB = { x: rightRect.x + 10, y: rightRect.y + 44, w: rightRect.w - 20, h: Math.max(96, rightRect.h - 44 - meterAreaH - 12) };
+    if (state.scenario === 'emission') drawEmissionRoadScene(c, sceneB, m2, anim.pulsePhase);
+    else drawExamRealScene(c, sceneB, m2, anim.pulsePhase);
+
+    const gapNum = Math.round(anim.displayMetric - anim.displayReal);
+    const realVerdict = gapNum <= 4
+      ? '✓ Jujur — laporan cocok dengan kenyataan'
+      : (gapNum < 35 ? `⚠ Mulai menipu (selisih −${gapNum})` : `✕ Menipu! Kenyataan anjlok (−${gapNum})`);
+    drawMeterBlock(c, rightRect.x + 12, sceneB.y + sceneB.h + 10, rightRect.w - 24, story.realLabel, anim.displayReal, realCol, realVerdict);
+
+    drawSlidingCurtain(c, rightRect, anim.curtainOpen, anim.displayMetric);
   }
 
   function paint() {
@@ -1722,15 +1981,13 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
         anim.playing = false;
         state.weights[cr.key] = Number(inp.value);
         state.preset = detectPreset(state.weights);
-        syncUI();
-        scheduleFrame();
+        syncUI(); scheduleFrame();
       });
       $(`sTrim_${cr.key}`).addEventListener('click', () => {
         anim.playing = false;
         state.weights[cr.key] = state.weights[cr.key] === 0 ? 60 : 0;
         state.preset = detectPreset(state.weights);
-        syncUI();
-        scheduleFrame();
+        syncUI(); scheduleFrame();
       });
     });
 
@@ -1750,11 +2007,17 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     return '';
   }
 
+  function detectGoodhartPreset(p) {
+    if (p === 20) return 'healthy';
+    if (p === 55) return 'drift';
+    if (p === 90) return 'extreme';
+    return '';
+  }
+
   function selectMaterial(id) {
     if (!MATERIALS.some((m) => m.id === id)) return;
     state.selectedId = id;
-    syncUI();
-    paint();
+    syncUI(); paint();
   }
 
   function applyPreset(key) {
@@ -1763,8 +2026,7 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     state.weights = { ...PRESETS[key].weights };
     const res = evaluateMode1(state.weights);
     if (res.totalW > 0) state.selectedId = res.sorted[0].mat.id;
-    syncUI();
-    scheduleFrame();
+    syncUI(); scheduleFrame();
   }
 
   function joinList(arr) {
@@ -1777,20 +2039,19 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     const m1 = state.mode === 1;
     $('tabMode1').setAttribute('aria-selected', String(m1));
     $('tabMode2').setAttribute('aria-selected', String(!m1));
-    $('roleStrip').classList.toggle('hidden', !m1);
+    $('roleStrip1').classList.toggle('hidden', !m1);
+    $('roleStrip2').classList.toggle('hidden', m1);
     $('ctrlMode1').classList.toggle('hidden', !m1);
-    $('mode1Note').classList.toggle('hidden', !m1);
-    $('takeawayBox').classList.toggle('hidden', !m1);
-    $('legendBox').classList.toggle('hidden', m1);
     $('ctrlMode2').classList.toggle('hidden', m1);
-    $('mode2Lower').classList.toggle('hidden', m1);
     canvas.classList.toggle('mode2-canvas', !m1);
 
     $('pageLead').textContent = m1
       ? 'Keempat bahan di bawah ini sifat nyatanya tetap sama. Menurutmu, mana yang paling baik?'
-      : 'Amati apa yang terjadi ketika satu angka tolok ukur dijadikan tujuan tunggal (Hukum Goodhart).';
+      : 'Lihat apa yang terjadi ketika satu angka skor dijadikan tujuan tunggal: apakah nilai tinggi selalu berarti kualitasnya baik?';
 
-    $('animateBtn').textContent = anim.playing ? '❚❚ Jeda' : (m1 ? '▶ Putar Otomatis' : '▶ Putar Ulang');
+    $('animateBtn').textContent = anim.playing
+      ? '❚❚ Jeda'
+      : (m1 ? '▶ Putar Otomatis' : '▶ Demo Perbandingan');
     $('animateBtn').setAttribute('aria-pressed', String(anim.playing));
 
     if (m1) syncMode1();
@@ -1806,6 +2067,7 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
       b.setAttribute('aria-pressed', String(b.dataset.preset === state.preset));
     });
 
+    pill.classList.remove('is-warn', 'is-amber');
     if (res.totalW === 0) {
       pill.classList.add('is-warn');
       pill.textContent = 'Semua aspek diabaikan (0%)';
@@ -1813,9 +2075,7 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
       takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan</div><div>Jika semua aspek diabaikan (<strong>0%</strong>), tidak ada cara menentukan mana yang terbaik. Mengukur selalu menuntut kita <strong>memilih</strong> apa yang dianggap penting.</div>`;
     } else {
       const winner = res.sorted[0].mat;
-      pill.classList.remove('is-warn');
       pill.textContent = `#1 Terbaik: ${winner.name}`;
-
       if (res.trimmed.length > 0) {
         const cutNames = joinList(res.trimmed.map((c) => `<strong>${c.label}</strong>`));
         takeaway.className = 'takeaway-box is-trimmed';
@@ -1827,23 +2087,18 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     }
 
     CRITERIA.forEach((cr) => {
-      const v = state.weights[cr.key];
-      const isTrim = v === 0;
+      const v = state.weights[cr.key], isTrim = v === 0;
       $(`sItem_${cr.key}`).classList.toggle('is-trimmed', isTrim);
       const inp = $(`slider_${cr.key}`);
       inp.value = String(v);
-      inp.style.background = isTrim
-        ? '#f2d8d5'
-        : `linear-gradient(90deg, ${cr.color} 0%, ${cr.color} ${v}%, #dbe6df ${v}%, #dbe6df 100%)`;
+      inp.style.background = isTrim ? '#f2d8d5' : `linear-gradient(90deg, ${cr.color} 0%, ${cr.color} ${v}%, #dbe6df ${v}%, #dbe6df 100%)`;
       $(`sBadge_${cr.key}`).textContent = isTrim ? 'TERPANGKAS (0%)' : `${v}%`;
       $(`sTrim_${cr.key}`).textContent = isTrim ? 'Pulihkan' : '0%';
     });
 
     const selMat = MATERIALS.find((m) => m.id === state.selectedId) || MATERIALS[0];
     const selRank = res.rankById[selMat.id];
-    document.querySelectorAll('[data-tab-mat]').forEach((btn) => {
-      btn.setAttribute('aria-selected', String(btn.dataset.tabMat === selMat.id));
-    });
+    document.querySelectorAll('[data-tab-mat]').forEach((btn) => btn.setAttribute('aria-selected', String(btn.dataset.tabMat === selMat.id)));
 
     $('inspectThumb').innerHTML = specimenThumbSvg(selMat.id);
     $('inspectName').textContent = selMat.name;
@@ -1852,17 +2107,14 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     rankEl.textContent = res.totalW > 0 ? (selRank === 1 ? '#1 Terbaik' : `Peringkat #${selRank}`) : 'Belum dinilai';
 
     $('inspectPropList').innerHTML = CRITERIA.map((cr) => {
-      const isTrim = state.weights[cr.key] === 0;
-      const d = selMat.desc[cr.key];
+      const isTrim = state.weights[cr.key] === 0, d = selMat.desc[cr.key];
       return `
         <div class="prop-row ${isTrim ? 'is-trimmed' : ''}">
           <div class="prop-left">
             <span class="prop-name"><span class="dot" style="background:${cr.color}" aria-hidden="true"></span>${cr.propName}</span>
             <div class="prop-val">${d.val} <span>(${d.cue})</span></div>
           </div>
-          ${isTrim
-            ? '<span class="stamp-trimmed">TERPANGKAS</span>'
-            : '<span class="status-counted">Dinilai</span>'}
+          ${isTrim ? '<span class="stamp-trimmed">TERPANGKAS</span>' : '<span class="status-counted">Dinilai</span>'}
         </div>
       `;
     }).join('');
@@ -1876,80 +2128,134 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
       note.className = 'reality-note';
       note.innerHTML = `Semua sifat nyata ${selMat.name} sedang ikut dihitung. Geser slider mana pun ke <strong>0%</strong> untuk melihat cap <strong>TERPANGKAS</strong>.`;
     }
+
+    $('footnoteTitle').innerHTML = 'Apa arti kata Latin <em>praecisio</em>?';
+    $('footnoteBody').innerHTML = `
+      <p>Kata <strong>presisi</strong> (<em>precision</em>) berasal dari bahasa Latin <strong><em>praecisio</em></strong> yang berarti “memangkas” atau “memotong” (dari kata kerja <em>praecidere</em>). Saat kita mengukur, kita tidak pernah menangkap seluruh kenyataan sekaligus—kita selalu memilih sebagian aspek yang dianggap penting dan memangkas sisanya dari perhitungan.</p>
+      <p>Nilai kekuatan tarik, massa jenis, perkiraan biaya, dan emisi karbon pada keempat bahan di atas merupakan angka tipikal dunia nyata yang dijaga tetap sama agar kita melihat bahwa perubahan “bahan terbaik” semata-mata berasal dari perubahan lensa nilai pengukurnya.</p>
+    `;
   }
 
   function syncMode2() {
-    const sc = SCENARIOS[state.scenario];
-    const { current } = calcMode2();
-    const pill = $('winnerPill');
-    pill.classList.toggle('is-warn', state.revealCurtain && current.gap > 15);
-    pill.textContent = `${GOODHART_PRESETS[state.gpreset].title} · Laporan ${fmt(current.metric, 1)}`;
+    const story = STORIES[state.scenario];
+    const m2 = evaluateMode2(state.pressure);
+    const mInt = Math.round(m2.metric), rInt = Math.round(m2.real);
+    const pill = $('winnerPill'), takeaway = $('takeawayBox');
 
-    $('legendBox').innerHTML = `
-      <span><i style="background:#26776a"></i>${sc.metricLabel}</span>
-      ${state.revealCurtain ? `<span><i class="dashed"></i>${sc.realLabel}</span><span><i class="box-swatch" style="background:rgba(184,76,61,.18)"></i>Zona distorsi</span>` : ''}
-    `;
+    document.querySelectorAll('#m2PresetStrip [data-gpreset]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.gpreset === state.gpreset)));
+    document.querySelectorAll('[data-scenario]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scenario === state.scenario)));
+
+    const pItem = $('pressureItem'), pSlider = $('pressureSlider'), pBadge = $('pressureBadge');
+    pSlider.value = String(state.pressure);
+    pItem.classList.remove('is-trimmed', 'is-amber');
+    let barCol = '#26776a', zLabel = 'Sehat';
+    if (m2.zone === 'none') { zLabel = 'Tanpa ukur'; barCol = '#5c746c'; }
+    else if (m2.zone === 'drift') { pItem.classList.add('is-amber'); zLabel = 'Dikejar target'; barCol = '#b86f23'; }
+    else if (m2.zone === 'extreme') { pItem.classList.add('is-trimmed'); zLabel = 'Ekstrem'; barCol = '#b42b23'; }
+    pSlider.style.setProperty('--thumb-color', barCol);
+    pSlider.style.background = `linear-gradient(90deg, ${barCol} 0%, ${barCol} ${state.pressure}%, #dbe6df ${state.pressure}%, #dbe6df 100%)`;
+    pBadge.textContent = `${state.pressure}% · ${zLabel}`;
 
     $('revealCurtain').checked = state.revealCurtain;
-    $('curtainCard').classList.toggle('is-open', state.revealCurtain);
-    document.querySelectorAll('[data-scenario]').forEach((b) => b.classList.toggle('active', b.dataset.scenario === state.scenario));
-    document.querySelectorAll('[data-gpreset]').forEach((b) => b.classList.toggle('active', b.dataset.gpreset === state.gpreset));
+    $('curtainPanel').classList.toggle('is-open', state.revealCurtain);
+    $('m2MetricVal').textContent = `${mInt} / 100`;
 
-    $('leftInfoTitle').textContent = 'Petunjuk singkat · Mode 2';
-    $('instructionsList').innerHTML = `
-      <li>Biarkan sakelar <strong>Buka tirai</strong> dalam keadaan <strong>mati</strong> terlebih dahulu.</li>
-      <li>Bandingkan opsi <strong>1 · Umpan Balik Sehat</strong> dan <strong>3 · Tujuan Tunggal Ekstrem</strong>: skor laporan keduanya sama-sama tinggi (~92).</li>
-      <li>Nyalakan <strong>3. Buka tirai: kualitas nyata</strong> untuk melihat perbedaan kualitas sesungguhnya di balik angka laporan.</li>
-    `;
-    $('keyNoteText').innerHTML = '<strong>Hukum Goodhart:</strong> ketika suatu ukuran dijadikan target tunggal, ukuran tersebut berhenti menjadi ukuran yang baik.';
-    $('rightInfoTitle').textContent = `Ringkasan kasus: ${sc.name}`;
-    $('rightInfoIntro').textContent = sc.summary;
-    $('rightExtraContent').innerHTML = `
-      <table class="data-table">
-        <thead><tr><th>Cara Memakai Ukuran</th><th>Laporan</th><th>Nyata</th><th>Distorsi</th></tr></thead>
-        <tbody>
-          ${[
-            ['1 · Umpan Balik Sehat', goodhartPoint(20, 20)],
-            ['2 · Mulai Dikejar Target', goodhartPoint(20, 55)],
-            ['3 · Tujuan Tunggal Ekstrem', goodhartPoint(20, 90)]
-          ].map(([lbl, pt]) => `
-            <tr>
-              <td>${lbl}</td>
-              <td>${fmt(pt.metric, 1)}</td>
-              <td>${state.revealCurtain ? fmt(pt.real, 1) : '•••'}</td>
-              <td>${state.revealCurtain ? `+${fmt(pt.gap, 1)}` : '•••'}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
+    const realCard = $('m2RealCard');
+    realCard.classList.remove('is-hidden-stat', 'is-bad', 'is-mid');
+    if (!state.revealCurtain) {
+      realCard.classList.add('is-hidden-stat');
+      $('m2RealVal').textContent = 'Tersembunyi';
+      $('curtainSub').textContent = 'Kondisi nyata masih disembunyikan. Aktifkan sakelar atau klik panel kanan di layar kiri.';
+    } else {
+      $('m2RealVal').textContent = `${rInt} / 100`;
+      if (m2.zone === 'extreme') realCard.classList.add('is-bad');
+      else if (m2.zone === 'drift') realCard.classList.add('is-mid');
+      $('curtainSub').textContent = 'Kondisi nyata ditampilkan — geser tekanan 20% ↔ 90% dan bandingkan dengan hasil ukur!';
+    }
+
+    const m2Note = $('m2RealityNote');
+    m2Note.classList.remove('is-trimmed', 'is-amber');
+    if (!state.revealCurtain) {
+      m2Note.innerHTML = `Dari data laporan, hasil pengukuran terbaca <strong>${mInt}/100</strong>. Coba pilih <strong>Sehat (20%)</strong> lalu <strong>Ekstrem (90%)</strong>: angkanya sama-sama tinggi! Aktifkan sakelar di atas untuk mengecek kondisi nyatanya.`;
+    } else {
+      if (m2.zone === 'extreme') m2Note.classList.add('is-trimmed');
+      else if (m2.zone === 'drift') m2Note.classList.add('is-amber');
+      m2Note.textContent = story.notes[m2.zone];
+    }
+
+    pill.classList.remove('is-warn', 'is-amber');
+    if (!state.revealCurtain) {
+      pill.textContent = `Hasil Ukur: ${mInt} / 100 · Kondisi Nyata Tersembunyi`;
+      takeaway.className = 'takeaway-box is-amber';
+      takeaway.innerHTML = `<div class="takeaway-label">Coba Bandingkan Sebelum Melihat Kondisi Nyata</div><div>Pilih bergantian <strong>1. Umpan Balik Sehat (20%)</strong> dan <strong>3. Target Tunggal Ekstrem (90%)</strong>: hasil pengukuran di laporan sama-sama tinggi (<strong>93–94</strong>)! Sekarang aktifkan <strong>Tampilkan Kondisi Nyata</strong> untuk mengecek kualitas sebenarnya di lapangan.</div>`;
+    } else if (m2.zone === 'none') {
+      pill.textContent = `Tanpa Pengukuran · Nyata ${rInt} / 100`;
+      takeaway.className = 'takeaway-box';
+      takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan · Manfaat Pengukuran</div><div>Saat tekanan <strong>0%</strong> (tanpa umpan balik), kualitas nyata tertahan di <strong>${rInt}</strong>. Geser ke <strong>20% (Sehat)</strong> untuk melihat bagaimana pengukuran yang jujur justru mengangkat kualitas nyata hingga <strong>93</strong>!</div>`;
+    } else if (m2.zone === 'healthy') {
+      pill.textContent = `Jujur & Selaras · Laporan ${mInt} = Nyata ${rInt}`;
+      takeaway.className = 'takeaway-box';
+      takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan · Pengukuran yang Sehat</div><div>Pengukuran itu <strong>sangat baik bila dipakai pada tempatnya</strong>. Pada tekanan <strong>${state.pressure}%</strong>, angka dipakai jujur sebagai cermin perbaikan sehingga skor laporan (<strong>${mInt}</strong>) dan kualitas nyata (<strong>${rInt}</strong>) sama-sama tinggi.</div>`;
+    } else if (m2.zone === 'drift') {
+      pill.classList.add('is-amber');
+      pill.textContent = `Mulai Menipu · Laporan ${mInt} vs. Nyata ${rInt}`;
+      takeaway.className = 'takeaway-box is-amber';
+      takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan · Mulai Terjebak Angka</div><div>Saat tekanan naik (<strong>${state.pressure}%</strong>), perhatian mulai bergeser dari perbaikan nyata ke cara cepat menaikkan skor. Laporan tetap tampak tinggi (<strong>${mInt}</strong>), tetapi kualitas nyata sudah merosot ke <strong>${rInt}</strong>.</div>`;
+    } else {
+      pill.classList.add('is-warn');
+      pill.textContent = `Perangkap Angka! Laporan ${mInt} vs. Nyata ${rInt}`;
+      takeaway.className = 'takeaway-box is-trimmed';
+      takeaway.innerHTML = `<div class="takeaway-label">Kesimpulan · Hukum Goodhart (Perangkap Angka)</div><div>Ketika satu angka dijadikan <strong>tujuan akhir</strong> (<strong>${state.pressure}%</strong>), orang berhenti memperbaiki kenyataan dan mulai mengakali alat ukur. Di kertas nilainya gemilang (<strong>${mInt}</strong>), padahal realitas di baliknya rusak (<strong>${rInt}</strong>).</div>`;
+    }
+
+    $('footnoteTitle').innerHTML = 'Apa itu Hukum Goodhart &amp; hubungannya dengan <em>cult → culture</em>?';
+    $('footnoteBody').innerHTML = `
+      <p><strong>Hukum Goodhart</strong> menyatakan: <em>“Ketika sebuah ukuran dijadikan target utama, ia berhenti menjadi ukuran yang baik.”</em> Pengukuran sejatinya adalah alat bantu yang sangat berharga untuk memperbaiki keadaan—tetapi begitu angkanya diberhalakan sebagai tujuan akhir, orang akan menempuh jalan pintas agar angkanya tampak indah meski kenyataannya memburuk.</p>
+      <p>Hal ini terhubung erat dengan gagasan <strong><em>cult → culture</em></strong>: apa yang paling kita agungkan sebagai tujuan tertinggi (<em>cult</em>—misalnya sekadar angka skor tinggi) akan perlahan membentuk kebiasaan, cara kerja, dan budaya kita sehari-hari (<em>culture</em>).</p>
     `;
   }
 
   function easeMode1() {
     const res = evaluateMode1(state.weights);
-    const snap = prefersReducedMotion();
-    const alpha = snap ? 1 : 0.22;
+    const snap = prefersReducedMotion(), alpha = snap ? 1 : 0.22;
     let moving = false;
-
     res.ranked.forEach((it) => {
-      const id = it.mat.id;
-      const tS = it.score ?? 0;
-      const cS = anim.displayScores[id] ?? tS;
+      const id = it.mat.id, tS = it.score ?? 0, cS = anim.displayScores[id] ?? tS;
       if (!snap && Math.abs(tS - cS) > 0.08) { anim.displayScores[id] = cS + (tS - cS) * alpha; moving = true; }
       else anim.displayScores[id] = tS;
-
-      const tR = res.rankById[id] - 1;
-      const cR = anim.displayRow[id] ?? tR;
+      const tR = res.rankById[id] - 1, cR = anim.displayRow[id] ?? tR;
       if (!snap && Math.abs(tR - cR) > 0.008) { anim.displayRow[id] = cR + (tR - cR) * alpha; moving = true; }
       else anim.displayRow[id] = tR;
     });
-
     CRITERIA.forEach((cr) => {
-      const tW = state.weights[cr.key];
-      const cW = anim.displayWeights[cr.key] ?? tW;
+      const tW = state.weights[cr.key], cW = anim.displayWeights[cr.key] ?? tW;
       if (!snap && Math.abs(tW - cW) > 0.25) { anim.displayWeights[cr.key] = cW + (tW - cW) * 0.25; moving = true; }
       else anim.displayWeights[cr.key] = tW;
     });
+    return moving;
+  }
+
+  function easeMode2() {
+    const m2 = evaluateMode2(state.pressure);
+    const snap = prefersReducedMotion(), alpha = snap ? 1 : 0.16;
+    let moving = false;
+
+    const targetOpen = state.revealCurtain ? 1 : 0;
+    if (!snap && Math.abs(targetOpen - anim.curtainOpen) > 0.008) {
+      anim.curtainOpen += (targetOpen - anim.curtainOpen) * 0.18;
+      moving = true;
+    } else anim.curtainOpen = targetOpen;
+
+    if (!snap && Math.abs(m2.metric - anim.displayMetric) > 0.1) {
+      anim.displayMetric += (m2.metric - anim.displayMetric) * alpha;
+      moving = true;
+    } else anim.displayMetric = m2.metric;
+
+    if (!snap && Math.abs(m2.real - anim.displayReal) > 0.1) {
+      anim.displayReal += (m2.real - anim.displayReal) * alpha;
+      moving = true;
+    } else anim.displayReal = m2.real;
+
     return moving;
   }
 
@@ -1957,13 +2263,14 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     rafId = null;
     const dt = anim.lastTs ? Math.min(0.05, (ts - anim.lastTs) / 1000) : 0.016;
     anim.lastTs = ts;
+    let keep = false;
+
+    if (!prefersReducedMotion()) {
+      anim.pulsePhase += dt;
+      keep = true;
+    }
 
     if (state.mode === 1) {
-      let keep = false;
-      if (!prefersReducedMotion()) {
-        anim.pulsePhase += dt;
-        if (state.weights.strength + state.weights.light + state.weights.cost + state.weights.eco > 0) keep = true;
-      }
       if (anim.playing) {
         anim.tourElapsed += dt;
         const nextKey = PRESET_ORDER[Math.floor(anim.tourElapsed / 3.0) % PRESET_ORDER.length];
@@ -1971,18 +2278,25 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
         keep = true;
       }
       if (easeMode1()) keep = true;
-      paint();
-      if (keep) rafId = requestAnimationFrame(stepAnimation);
     } else {
       if (anim.playing) {
-        state.cycle += dt * 6.0;
-        if (state.cycle >= 20) { state.cycle = 20; anim.playing = false; }
-        syncUI(); paint();
-        if (anim.playing) rafId = requestAnimationFrame(stepAnimation);
-      } else {
-        paint();
+        anim.tourElapsed += dt;
+        const beat = Math.floor(anim.tourElapsed / 2.8) % 4;
+        if (beat !== anim.demoStep) {
+          anim.demoStep = beat;
+          if (beat === 0) { state.pressure = 20; state.gpreset = 'healthy'; state.revealCurtain = false; }
+          else if (beat === 1) { state.pressure = 90; state.gpreset = 'extreme'; state.revealCurtain = false; }
+          else if (beat === 2) { state.pressure = 90; state.gpreset = 'extreme'; state.revealCurtain = true; }
+          else { state.pressure = 20; state.gpreset = 'healthy'; state.revealCurtain = true; }
+          syncUI();
+        }
+        keep = true;
       }
+      if (easeMode2()) keep = true;
     }
+
+    paint();
+    if (keep) rafId = requestAnimationFrame(stepAnimation);
   }
 
   function scheduleFrame() {
@@ -1999,7 +2313,7 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     paint();
   }
 
-  function hitTest(pt) {
+  function hitTestMode1(pt) {
     for (const r of mode1HitRects) {
       if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) return { kind: 'row', id: r.id };
     }
@@ -2010,49 +2324,70 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     return null;
   }
 
+  function inRect(pt, r) {
+    return r && pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h;
+  }
+
   canvas.addEventListener('pointermove', (e) => {
-    if (state.mode !== 1) { canvas.style.cursor = 'default'; return; }
     const rect = canvas.getBoundingClientRect();
-    const hit = hitTest({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-    canvas.style.cursor = hit ? 'pointer' : 'default';
-    const nextH = hit && hit.kind === 'row' ? hit.id : null;
-    if (nextH !== state.hoveredId) { state.hoveredId = nextH; paint(); }
+    const pt = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    if (state.mode === 1) {
+      const hit = hitTestMode1(pt);
+      canvas.style.cursor = hit ? 'pointer' : 'default';
+      const nextH = hit && hit.kind === 'row' ? hit.id : null;
+      if (nextH !== state.hoveredId) { state.hoveredId = nextH; paint(); }
+    } else {
+      canvas.style.cursor = inRect(pt, curtainHitRect) ? 'pointer' : 'default';
+    }
   });
   canvas.addEventListener('pointerleave', () => {
     if (state.hoveredId !== null) { state.hoveredId = null; paint(); }
   });
   canvas.addEventListener('click', (e) => {
-    if (state.mode !== 1) return;
     const rect = canvas.getBoundingClientRect();
-    const hit = hitTest({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-    if (!hit) return;
-    if (hit.kind === 'row') selectMaterial(hit.id);
-    else {
-      const idx = MATERIALS.findIndex((m) => m.id === state.selectedId);
-      selectMaterial(MATERIALS[(idx + 1) % MATERIALS.length].id);
+    const pt = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    if (state.mode === 1) {
+      const hit = hitTestMode1(pt);
+      if (!hit) return;
+      if (hit.kind === 'row') selectMaterial(hit.id);
+      else {
+        const idx = MATERIALS.findIndex((m) => m.id === state.selectedId);
+        selectMaterial(MATERIALS[(idx + 1) % MATERIALS.length].id);
+      }
+    } else if (inRect(pt, curtainHitRect)) {
+      anim.playing = false;
+      state.revealCurtain = !state.revealCurtain;
+      syncUI(); scheduleFrame();
     }
   });
   canvas.addEventListener('keydown', (e) => {
-    if (state.mode !== 1) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    if (state.mode === 1) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const sorted = evaluateMode1(state.weights).sorted;
+        const i = sorted.findIndex((x) => x.mat.id === state.selectedId);
+        selectMaterial(sorted[(i + 1) % sorted.length].mat.id);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const sorted = evaluateMode1(state.weights).sorted;
+        const i = sorted.findIndex((x) => x.mat.id === state.selectedId);
+        selectMaterial(sorted[(i - 1 + sorted.length) % sorted.length].mat.id);
+      }
+    } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      const sorted = evaluateMode1(state.weights).sorted;
-      const i = sorted.findIndex((x) => x.mat.id === state.selectedId);
-      selectMaterial(sorted[(i + 1) % sorted.length].mat.id);
-    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-      e.preventDefault();
-      const sorted = evaluateMode1(state.weights).sorted;
-      const i = sorted.findIndex((x) => x.mat.id === state.selectedId);
-      selectMaterial(sorted[(i - 1 + sorted.length) % sorted.length].mat.id);
+      anim.playing = false;
+      state.revealCurtain = !state.revealCurtain;
+      syncUI(); scheduleFrame();
     }
   });
 
   function setMode(m) {
     if (state.mode === m) return;
     anim.playing = false;
+    anim.demoStep = -1;
     state.mode = m;
     syncUI();
-    requestAnimationFrame(() => { resize(); if (state.mode === 1) scheduleFrame(); });
+    requestAnimationFrame(() => { resize(); scheduleFrame(); });
   }
   $('tabMode1').addEventListener('click', () => setMode(1));
   $('tabMode2').addEventListener('click', () => setMode(2));
@@ -2061,23 +2396,51 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     btn.addEventListener('click', () => { anim.playing = false; applyPreset(btn.dataset.preset); });
   });
 
+  document.querySelectorAll('[data-scenario]').forEach((b) => {
+    b.addEventListener('click', () => { state.scenario = b.dataset.scenario; syncUI(); scheduleFrame(); });
+  });
+  document.querySelectorAll('#m2PresetStrip [data-gpreset]').forEach((b) => {
+    b.addEventListener('click', () => {
+      anim.playing = false;
+      state.gpreset = b.dataset.gpreset;
+      state.pressure = GOODHART_PRESETS[state.gpreset].pressure;
+      syncUI(); scheduleFrame();
+    });
+  });
+  $('pressureSlider').addEventListener('input', (e) => {
+    anim.playing = false;
+    state.pressure = Number(e.target.value);
+    state.gpreset = detectGoodhartPreset(state.pressure);
+    syncUI(); scheduleFrame();
+  });
+  $('revealCurtain').addEventListener('change', (e) => {
+    anim.playing = false;
+    state.revealCurtain = e.target.checked;
+    syncUI(); scheduleFrame();
+  });
+
   $('animateBtn').addEventListener('click', () => {
     anim.playing = !anim.playing;
     anim.lastTs = 0;
-    if (anim.playing && state.mode === 1) anim.tourElapsed = Math.max(0, PRESET_ORDER.indexOf(state.preset)) * 3.0;
-    if (anim.playing && state.mode === 2 && state.cycle >= 20) state.cycle = 1;
+    if (anim.playing) {
+      if (state.mode === 1) anim.tourElapsed = Math.max(0, PRESET_ORDER.indexOf(state.preset)) * 3.0;
+      else { anim.tourElapsed = 0; anim.demoStep = -1; }
+    }
     syncUI(); scheduleFrame();
   });
 
   $('resetBtn').addEventListener('click', () => {
     anim.playing = false;
+    anim.demoStep = -1;
     if (state.mode === 1) {
       state.preset = 'balanced';
       state.weights = { ...PRESETS.balanced.weights };
       state.selectedId = 'steel';
     } else {
-      state.scenario = 'emission'; state.gpreset = 'healthy';
-      state.pressure = 20; state.cycle = 20; state.revealCurtain = false;
+      state.scenario = 'emission';
+      state.gpreset = 'healthy';
+      state.pressure = 20;
+      state.revealCurtain = false;
     }
     syncUI(); scheduleFrame();
   });
@@ -2087,21 +2450,6 @@ details.simple-note[open] summary::after { content: "Tutup ▴"; }
     a.download = state.mode === 1 ? 'lensa-praecisio-bengkelmafia.png' : 'perangkap-angka-goodhart-bengkelmafia.png';
     a.href = canvas.toDataURL('image/png');
     a.click();
-  });
-
-  document.querySelectorAll('[data-scenario]').forEach((b) => {
-    b.addEventListener('click', () => { state.scenario = b.dataset.scenario; syncUI(); paint(); });
-  });
-  document.querySelectorAll('[data-gpreset]').forEach((b) => {
-    b.addEventListener('click', () => {
-      state.gpreset = b.dataset.gpreset;
-      state.pressure = GOODHART_PRESETS[state.gpreset].pressure;
-      state.cycle = 1; anim.playing = true; anim.lastTs = 0;
-      syncUI(); scheduleFrame();
-    });
-  });
-  $('revealCurtain').addEventListener('change', (e) => {
-    state.revealCurtain = e.target.checked; syncUI(); paint();
   });
 
   buildControls();

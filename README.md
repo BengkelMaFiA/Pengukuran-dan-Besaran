@@ -10,8 +10,8 @@ Laboratorium virtual dan ruang eksplorasi berbasis HTML, CSS, dan JavaScript unt
   - Visualisasi **Lensa *Praecisio*** yang secara langsung memangkas aspek bernilai `0%` sementara sifat nyata bahan tetap ada;
   - **Grafik batang peringkat (`#1`–`#4`, skor `0–100`)** yang bergeser otomatis dari Baja → Serat Karbon → Kayu tanpa mengubah data bahan;
   - **Kotak Inspeksi Bahan** yang menampilkan keempat sifat nyata bahan yang diklik dan memberi cap **`TERPANGKAS`** pada sifat berslider `0%`, disertai ringkasan kesimpulan langsung di bawah grafik.
-- **Mode 2 — Perangkap Angka (Hukum Goodhart):** bandingkan 3 cara memakai angka tolok ukur (umpan balik sehat, mulai dikejar target, hingga dijadikan tujuan tunggal) pada dua kasus (Uji Emisi Kendaraan dan Ujian Soal Rutin Fisika), lalu aktifkan sakelar **Buka tirai** untuk membandingkan angka laporan dengan kualitas sesungguhnya.
-- Dilengkapi putar otomatis, reset, inspeksi bahan interaktif, dan ekspor gambar PNG.
+- **Mode 2 — Perangkap Angka (Hukum Goodhart):** perbandingan visual berdampingan antara **Hasil Pengukuran (Laporan)** dan **Kondisi Nyata (Lapangan)** pada dua cerita sehari-hari (**Uji Emisi Mobil** dan **Ujian Soal Fisika**). Geser tekanan mengejar angka tunggal (`0%–100%`) atau pilih **Sehat (20%)**, **Mulai Dikejar (55%)**, dan **Ekstrem (90%)**, lalu aktifkan **Tampilkan Kondisi Nyata** (atau klik panel penutup langsung di layar) untuk membandingkan skor laporan yang tampak sama-sama tinggi (`93–94`) dengan realitas sebenarnya di lapangan (`93` vs. `34`).
+- Dilengkapi putar otomatis / demo perbandingan, reset, inspeksi interaktif, dan ekspor gambar PNG.
 
 ## Ruang Simulasi yang Direncanakan
 
