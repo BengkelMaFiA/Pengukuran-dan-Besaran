@@ -108,20 +108,7 @@
     .top-nav {
       display: flex;
       align-items: center;
-      gap: 10px;
       flex-shrink: 0;
-    }
-    .unit-code {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: .05em;
-      color: var(--aqua-deep);
-      background: var(--aqua-soft);
-      border: 1px solid #c6dfd3;
-      border-radius: 7px;
-      padding: 5px 10px;
-      white-space: nowrap;
     }
     .top-link {
       font-size: 13px;
@@ -141,13 +128,9 @@
       background: #ffffff;
     }
 
-    /* Compact editorial masthead — keeps both exhibits fully above the fold on desktop */
+    /* Clean editorial masthead */
     .masthead {
-      padding: clamp(20px, 2.5vw, 28px) 0 clamp(16px, 2vw, 20px);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 12px 32px;
-      align-items: end;
+      padding: clamp(22px, 2.8vw, 32px) 0 clamp(18px, 2.2vw, 22px);
     }
     .kicker {
       display: inline-flex;
@@ -168,8 +151,8 @@
       border-radius: 2px;
     }
     h1 {
-      margin: 8px 0 8px;
-      font-size: clamp(30px, 4vw, 46px);
+      margin: 8px 0 10px;
+      font-size: clamp(30px, 4.1vw, 46px);
       line-height: 1.07;
       font-weight: 760;
       letter-spacing: -.038em;
@@ -179,28 +162,10 @@
     h1 span { color: var(--aqua); }
     .lead {
       margin: 0;
-      max-width: 650px;
+      max-width: 620px;
       color: var(--ink-soft);
       font-size: clamp(14.5px, 1.25vw, 15.5px);
-      line-height: 1.58;
-    }
-
-    /* Quiet notebook margin spec (zero duplication with cards) */
-    .lab-spec {
-      border-left: 2px solid var(--line-strong);
-      padding: 2px 0 2px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .lab-spec strong {
-      color: var(--ink);
-      font-weight: 700;
+      line-height: 1.6;
     }
 
     /* Calibrated millimeter graduation divider */
@@ -394,49 +359,9 @@
       color: var(--muted);
     }
 
-    /* Pedagogical progression strip */
-    .sequence-bar {
-      margin-top: clamp(18px, 2.2vw, 24px);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: rgba(255, 255, 255, .92);
-      padding: 13px 18px;
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
-      align-items: center;
-      gap: 8px 16px;
-    }
-    .seq-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      color: var(--aqua);
-      padding-right: 14px;
-      border-right: 1px solid var(--line);
-      white-space: nowrap;
-    }
-    .seq-step {
-      font-size: 13.5px;
-      line-height: 1.46;
-      color: var(--ink-soft);
-    }
-    .seq-step strong {
-      color: var(--ink);
-      font-weight: 680;
-    }
-    .seq-arrow {
-      font-family: var(--mono);
-      font-size: 15px;
-      color: var(--amber);
-      font-weight: 700;
-      user-select: none;
-    }
-
     /* Footer */
     footer {
-      margin-top: clamp(28px, 4vw, 44px);
+      margin-top: clamp(32px, 4.4vw, 48px);
       padding-top: 18px;
       border-top: 1px solid var(--line);
       display: flex;
@@ -465,31 +390,6 @@
     }
 
     /* Responsive breakpoints */
-    @media (max-width: 960px) {
-      .masthead {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      .lab-spec {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-        padding: 10px 0 0;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 6px 20px;
-      }
-      .sequence-bar {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-      .seq-label {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-        padding: 0 0 7px;
-      }
-      .seq-arrow { display: none; }
-    }
-
     @media (max-width: 820px) {
       .exhibits {
         grid-template-columns: 1fr;
@@ -502,10 +402,8 @@
       .brand-mark { width: 30px; height: 30px; font-size: 15px; border-radius: 8px; }
       .brand-name { font-size: 13.5px; }
       .brand-unit { font-size: 11px; }
-      .unit-code { display: none; }
       .top-link { font-size: 12px; padding: 5px 9px; }
       .masthead { padding: 16px 0 14px; }
-      .lab-spec { font-size: 11px; gap: 4px 14px; }
       .scale-rule { margin-bottom: 16px; }
       .figure-frame { padding: 9px 9px 7px; }
       .exhibit-body { padding: 15px 15px 17px; }
@@ -540,23 +438,15 @@
         </span>
       </div>
       <nav class="top-nav" aria-label="Tautan navigasi utama">
-        <span class="unit-code">UNIT 01 · METROLOGI</span>
         <a class="top-link" href="https://bengkelmafia.github.io/Simulasi-Fisika-SMA/" target="_blank" rel="noopener noreferrer">Katalog Optika ↗</a>
       </nav>
     </header>
 
     <main>
       <section class="masthead" aria-labelledby="page-title">
-        <div>
-          <div class="kicker">Unit 1 · Eksplorasi Fisika</div>
-          <h1 id="page-title">Pengukuran dan <span>Besaran.</span></h1>
-          <p class="lead">Uji langsung batas ketelitian alat ukur, penyederhanaan realitas menjadi model gaya, hingga pembacaan skala panjang dan volume air di browser tanpa instalasi.</p>
-        </div>
-
-        <div class="lab-spec" aria-label="Ringkasan ruang simulasi">
-          <span><strong>02</strong> Simulasi Aktif · 4 Mode</span>
-          <span>Subbab <strong>1.1, 1.2 &amp; 1.3.5</strong></span>
-        </div>
+        <div class="kicker">Unit 1 · Eksplorasi Fisika</div>
+        <h1 id="page-title">Pengukuran dan <span>Besaran.</span></h1>
+        <p class="lead">Uji langsung batas ketelitian alat ukur, penyederhanaan realitas menjadi model gaya, hingga pembacaan skala panjang dan volume air di browser tanpa instalasi.</p>
       </section>
 
       <!-- Calibrated millimeter graduation divider -->
@@ -825,13 +715,6 @@
         </a>
 
       </section>
-
-      <aside class="sequence-bar" aria-label="Urutan eksplorasi yang disarankan">
-        <span class="seq-label">Alur Belajar</span>
-        <div class="seq-step"><strong>01 · Mulai dari gagasan:</strong> pahami apa yang ditangkap dan apa yang dipangkas alat ukur serta model fisika.</div>
-        <span class="seq-arrow" aria-hidden="true">→</span>
-        <div class="seq-step"><strong>02 · Lanjut ke praktik:</strong> terapkan ketelitian skala, pembacaan meniskus, dan pelaporan ketidakpastian.</div>
-      </aside>
     </main>
 
     <footer>
