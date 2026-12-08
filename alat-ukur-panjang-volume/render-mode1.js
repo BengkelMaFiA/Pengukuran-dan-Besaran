@@ -47,6 +47,29 @@ function drawM1Specimen(c, obj, x, y, w, h) {
   c.restore();
 }
 
+// Shared helpers for annotations on the instrument diagrams. Measure using the font
+// that will draw the label; reserve a separate band from the moving scales.
+function stageLines(c, text, maxWidth) {
+  const lines = [];
+  let line = '';
+  for (const word of text.split(/[ \t\n]+/)) {
+    const next = line ? line + ' ' + word : word;
+    if (line && c.measureText(next).width > maxWidth) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = next;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function stageDrawLines(c, lines, x, y, lineHeight = 16) {
+  c.textBaseline = 'top';
+  lines.forEach((line, index) => c.fillText(line, x, y + index * lineHeight));
+}
+
 function paintRulerMode(c, w, h) {
   const obj = getM1Obj();
   const rd = computeMode1Reading();
@@ -56,8 +79,15 @@ function paintRulerMode(c, w, h) {
   const rulerX = pad + 12;
   const rulerW = w - (pad + 12) * 2;
   const pxPerMm = rulerW / maxMm;
-  const rulerY = h * 0.56;
   const rulerH = compact ? 64 : 74;
+  const readFont = `730 ${compact ? 11.5 : 13}px "Segoe UI", sans-serif`;
+  c.font = readFont;
+  const message = state.m1Quiz
+    ? 'Mode Latihan: baca posisi kedua tepi benda, lalu hitung selisihnya (mm).'
+    : `x₁ = ${fmt(rd.startMm, 0)} mm  ·  x₂ = ${fmt(rd.endMm, 0)} mm  →  L = ${fmt(rd.readingMm, 0)} ± 0,5 mm (${fmt(rd.readingMm / 10, 1)} cm)`;
+  const readLines = stageLines(c, message, w - 2 * pad - 28);
+  const callH = readLines.length * 16 + 20;
+  const rulerY = Math.min(h * 0.56, h - rulerH - callH - 36);
 
   c.fillStyle = '#fbfcf9'; c.fillRect(0, 0, w, h);
 
@@ -76,9 +106,9 @@ function paintRulerMode(c, w, h) {
   hitZones.rulerObj = { x: objX - 10, y: objY - 10, w: Math.max(44, objW + 20), h: objH + 20, pxPerMm };
 
   // Specimen label
-  c.textAlign = 'center'; c.textBaseline = 'bottom';
+  c.textAlign = 'left';
   c.fillStyle = '#25433c'; c.font = `750 ${compact ? 11.5 : 13}px "Segoe UI", sans-serif`;
-  c.fillText(`${obj.name} (seret horizontal)`, clamp(objX + objW / 2, 100, w - 100), objY - 8);
+  stageDrawLines(c, stageLines(c, `${obj.name} · seret mendatar`, w - 2 * pad), pad, 14);
 
   // Ruler body (satin wood/acrylic metric scale)
   const rg = c.createLinearGradient(0, rulerY, 0, rulerY + rulerH);
@@ -149,29 +179,29 @@ function paintRulerMode(c, w, h) {
   const eyeTxt = rd.hasParallax ? `Paralaks (${state.parallaxDeg > 0 ? '+' : ''}${state.parallaxDeg}°)` : 'Pandangan tegak lurus (0°)';
   c.font = '740 11px "Segoe UI", sans-serif';
   const etw = Math.ceil(c.measureText(eyeTxt).width) + 16;
-  const exBox = clamp(eyeX + 18, 12, w - etw - 12);
-  roundRect(c, exBox, eyeY - 11, etw, 22, 6);
+  const rightBox = eyeX + 20;
+  const leftBox = eyeX - 20 - etw;
+  const fitsRight = rightBox + etw <= w - 10;
+  const fitsLeft = leftBox >= 10;
+  const exBox = fitsRight ? rightBox : fitsLeft ? leftBox : clamp(eyeX - etw / 2, 10, w - etw - 10);
+  const pillY = fitsRight || fitsLeft ? eyeY : eyeY - 26;
+  roundRect(c, exBox, pillY - 11, etw, 22, 6);
   c.fillStyle = rd.hasParallax ? '#fdf1f0' : '#eaf6f0'; c.fill();
   c.strokeStyle = rd.hasParallax ? '#e2a9a3' : '#a8d1be'; c.lineWidth = 1.2; c.stroke();
   c.fillStyle = rd.hasParallax ? '#99251d' : '#1d5d51';
   c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillText(eyeTxt, exBox + etw / 2, eyeY);
+  c.fillText(eyeTxt, exBox + etw / 2, pillY);
   c.restore();
 
-  // Bottom readout callout bar (hidden in quiz mode)
-  const callY = rulerY + rulerH + 22;
-  if (callY + 46 < h) {
-    roundRect(c, pad, callY, w - pad * 2, 44, 10);
-    c.fillStyle = rd.hasParallax ? '#fdf4f3' : '#f1f8f4'; c.fill();
-    c.strokeStyle = rd.hasParallax ? '#e6bab5' : '#cde2d6'; c.lineWidth = 1.2; c.stroke();
-    c.textAlign = 'left'; c.textBaseline = 'middle';
-    c.fillStyle = rd.hasParallax ? '#8c241c' : '#215449';
-    c.font = `730 ${compact ? 11.5 : 13}px "Segoe UI", sans-serif`;
-    const msg = state.m1Quiz
-      ? 'Mode Latihan aktif — baca posisi tepi kiri & kanan benda pada mistar, lalu hitung selisihnya (mm).'
-      : `Bacaan tepi: x₁ = ${fmt(rd.startMm, 0)} mm, x₂ = ${fmt(rd.endMm, 0)} mm  →  L = ${fmt(rd.readingMm, 0)} ± 0,5 mm (${fmt(rd.readingMm / 10, 1)} cm)`;
-    c.fillText(msg, pad + 14, callY + 22);
-  }
+  // The readout stays below the instrument, including in quiz mode.
+  const callY = rulerY + rulerH + 18;
+  roundRect(c, pad, callY, w - pad * 2, callH, 10);
+  c.fillStyle = rd.hasParallax ? '#fdf4f3' : '#f1f8f4'; c.fill();
+  c.strokeStyle = rd.hasParallax ? '#e6bab5' : '#cde2d6'; c.lineWidth = 1.2; c.stroke();
+  c.textAlign = 'left';
+  c.fillStyle = rd.hasParallax ? '#8c241c' : '#215449';
+  c.font = readFont;
+  stageDrawLines(c, readLines, pad + 14, callY + 10);
 }
 
 function paintCaliperMode(c, w, h) {
@@ -285,7 +315,8 @@ function paintCaliperMode(c, w, h) {
   c.fillStyle = rd.clamped ? '#1f6457' : '#8c5319';
   c.font = '740 11px "Segoe UI", sans-serif';
   c.textAlign = 'left'; c.textBaseline = 'top';
-  c.fillText(rd.clamped ? '✓ Rahang menjepit benda' : '↔ Seret rahang ke kiri untuk menjepit', Math.min(jawX + 34, w - 210), beamY + beamH + 30);
+  const jawNote = rd.clamped ? '✓ Rahang menjepit benda' : '↔ Seret rahang ke kiri untuk menjepit';
+  stageDrawLines(c, stageLines(c, jawNote, w - 2 * pad), pad, 14);
 
   // MAGNIFIED VERNIER INSET (Kaca Pembesar Skala Nonius)
   const boxY = beamY + beamH + 102;
@@ -305,10 +336,20 @@ function paintCaliperMode(c, w, h) {
   const visSpanMm = nDiv === 10 ? 15 : 23;
   const zoomStartMm = Math.max(0, Math.floor(jawPosMm) - 2);
   const zPxPerMm = zoomW / visSpanMm;
-  const splitY = boxY + Math.round(boxH * 0.56);
+  // Keep the legend below the scales, not in the clipped drawing area.
+  const legendFont = '740 11px "Segoe UI", sans-serif';
+  const legendText = state.m1Quiz
+    ? 'Mode Latihan: temukan skala utama di kiri nol serta garis nonius yang berimpit.'
+    : `SU = ${rd.su} mm  ·  Garis ${rd.snIndex} berimpit (+${fmt(rd.snMm, rd.dec)} mm)`;
+  c.font = legendFont;
+  const legendLines = stageLines(c, legendText, boxW - 28);
+  const legendY = boxY + boxH - legendLines.length * 16 - 10;
+  const scaleTop = boxY + 28;
+  const scaleBottom = legendY - 6;
+  const splitY = Math.round((scaleTop + scaleBottom) / 2);
 
   c.save();
-  roundRect(c, boxX + 8, boxY + 28, boxW - 16, boxH - 36, 8);
+  roundRect(c, boxX + 8, scaleTop, boxW - 16, scaleBottom - scaleTop, 8);
   c.clip();
 
   // Upper main scale band
@@ -316,7 +357,7 @@ function paintCaliperMode(c, w, h) {
   c.fillRect(boxX + 8, boxY + 28, boxW - 16, splitY - (boxY + 28));
   // Lower vernier band
   c.fillStyle = '#edf3f0';
-  c.fillRect(boxX + 8, splitY, boxW - 16, boxY + boxH - 8 - splitY);
+  c.fillRect(boxX + 8, splitY, boxW - 16, scaleBottom - splitY);
   c.strokeStyle = '#79948b'; c.lineWidth = 1.4;
   c.beginPath(); c.moveTo(boxX + 8, splitY); c.lineTo(boxX + boxW - 8, splitY); c.stroke();
 
@@ -331,7 +372,11 @@ function paintCaliperMode(c, w, h) {
     if (isCm || isHalf) {
       c.fillStyle = '#253934'; c.font = `750 ${compact ? 10 : 12}px "Segoe UI", sans-serif`;
       c.textAlign = 'center'; c.textBaseline = 'bottom';
-      c.fillText(isCm ? `${mm / 10} cm` : `${mm}`, tx, splitY - th - 3);
+      const label = isCm ? `${mm / 10} cm` : String(mm);
+      const half = c.measureText(label).width / 2;
+      if (tx - half >= boxX + 10 && tx + half <= boxX + boxW - 10) {
+        c.fillText(label, tx, splitY - th - 3);
+      }
     }
   }
 
@@ -356,29 +401,18 @@ function paintCaliperMode(c, w, h) {
       c.fillStyle = isMatch ? '#9e5816' : (k === 0 ? '#1d6558' : '#354d46');
       c.font = `${isMatch || k === 0 ? 800 : 650} ${compact ? 9.5 : 11}px "Segoe UI", sans-serif`;
       c.textAlign = 'center'; c.textBaseline = 'top';
-      c.fillText(lbl, vx, splitY + th + 3);
+      const half = c.measureText(lbl).width / 2;
+      if (vx - half >= boxX + 10 && vx + half <= boxX + boxW - 10) {
+        c.fillText(lbl, vx, splitY + th + 3);
+      }
     }
   }
 
-  // Legend tags inside zoom box (hide numeric answer in quiz mode)
-  const suX = zoomLeft + (rd.su - zoomStartMm) * zPxPerMm;
-  if (!state.m1Quiz) {
-    c.fillStyle = '#1b5f52'; c.font = '800 10.5px "Segoe UI", sans-serif';
-    c.textAlign = 'left'; c.textBaseline = 'top';
-    c.fillText(`SU = ${rd.su} mm`, clamp(suX - 18, boxX + 14, boxX + boxW - 180), boxY + 32);
-
-    const matchMm = jawPosMm + rd.snIndex * stepMm;
-    const mx = zoomLeft + (matchMm - zoomStartMm) * zPxPerMm;
-    c.fillStyle = '#9e5816'; c.font = '800 10.5px "Segoe UI", sans-serif';
-    c.textAlign = 'center'; c.textBaseline = 'bottom';
-    c.fillText(`Berimpit: garis ${rd.snIndex} (+${fmt(rd.snMm, rd.dec)} mm)`, clamp(mx, boxX + 100, boxX + boxW - 100), boxY + boxH - 10);
-  } else {
-    c.fillStyle = '#7e4b16'; c.font = '740 11px "Segoe UI", sans-serif';
-    c.textAlign = 'right'; c.textBaseline = 'top';
-    c.fillText('Mode Latihan: cari garis SU di kiri nol & garis nonius berimpit', boxX + boxW - 16, boxY + 32);
-  }
-
   c.restore();
+  c.fillStyle = state.m1Quiz ? '#7e4b16' : '#1b5f52';
+  c.font = legendFont;
+  c.textAlign = 'left';
+  stageDrawLines(c, legendLines, boxX + 14, legendY);
   c.restore();
 }
 
@@ -392,14 +426,24 @@ function paintMicrometerMode(c, w, h) {
   c.fillStyle = '#fbfcf9'; c.fillRect(0, 0, w, h);
 
   // Top half: Realistic C-frame micrometer with anvil, specimen, spindle, sleeve, thimble, ratchet
-  const axisY = compact ? 92 : 102;
-  const anvilX = pad + (compact ? 42 : 76);
-  const pxPerMm = clamp((w * 0.28) / 25, 4.2, 8.2);
+  const headFont = '740 11.5px "Segoe UI", sans-serif';
+  c.font = headFont;
+  const status = rd.clamped ? '✓ Ratchet klik · benda terjepit' : '↔ Geser selubung hingga menyentuh benda';
+  const limits = 'Skala maks. 25,00 mm · NST 0,01 mm';
+  const headerW = w - 2 * pad;
+  const inlineHeader = c.measureText(status).width + c.measureText(limits).width + 20 <= headerW;
+  const statusLines = stageLines(c, status, headerW);
+  const limitLines = stageLines(c, limits, headerW);
+  const headerRows = inlineHeader ? 1 : statusLines.length + limitLines.length;
+  const axisY = Math.max(compact ? 91 : 100, 67 + headerRows * 16);
+  const k = compact ? Math.min(1, headerW / 375) : 1;
+  const anvilX = pad + (compact ? 42 * k : 76);
+  const pxPerMm = compact ? 4.2 * k : clamp((w * 0.28) / 25, 4.2, 8.2);
   const spindleX = anvilX + posMm * pxPerMm;
-  const sleeveX = anvilX + 25 * pxPerMm + 22;
-  const sleeveW = compact ? 124 : 168;
-  const thimbleX = sleeveX + (posMm / 25) * (sleeveW - 22);
-  const thimbleW = compact ? 68 : 88;
+  const sleeveX = anvilX + 25 * pxPerMm + 22 * k;
+  const sleeveW = compact ? 124 * k : 168;
+  const thimbleX = sleeveX + (posMm / 25) * (sleeveW - 22 * k);
+  const thimbleW = compact ? 68 * k : 88;
 
   // C-Frame bow
   c.save();
@@ -440,7 +484,7 @@ function paintMicrometerMode(c, w, h) {
   c.beginPath(); c.moveTo(sleeveX + 6, axisY); c.lineTo(thimbleX, axisY); c.stroke();
 
   // Mini ticks on sleeve
-  const miniPx = (sleeveW - 22) / 25;
+  const miniPx = (sleeveW - 22 * k) / 25;
   for (let m = 0; m <= 25; m++) {
     const mx = sleeveX + 8 + m * miniPx;
     if (mx > thimbleX - 1) break;
@@ -471,32 +515,40 @@ function paintMicrometerMode(c, w, h) {
     c.beginPath(); c.moveTo(kx, axisY - 22); c.lineTo(kx, axisY + 22); c.stroke();
   }
   // Ratchet knob
-  roundRect(c, thimbleX + thimbleW, axisY - 11, 22, 22, 4);
+  roundRect(c, thimbleX + thimbleW, axisY - 11, 22 * k, 22, 4);
   c.fillStyle = '#b9cac3'; c.fill(); c.strokeStyle = '#536b63'; c.lineWidth = 1.3; c.stroke();
 
   hitZones.microThimble = { x: thimbleX - 12, y: axisY - 34, w: thimbleW + 44, h: 68, pxPerMm: miniPx, minMm: Math.min(25, obj.trueMm) };
 
-  // Top labels
+  c.font = headFont;
   c.fillStyle = rd.clamped ? '#1f6457' : '#8c5319';
-  c.font = '740 11.5px "Segoe UI", sans-serif';
-  c.textAlign = 'left'; c.textBaseline = 'top';
-  c.fillText(rd.clamped ? '✓ Ratchet klik · benda terjepit ideal' : '↔ Seret selubung putar ke kiri hingga menyentuh benda', pad, 14);
-  c.textAlign = 'right'; c.fillStyle = '#5c726a';
-  c.fillText('Skala maks. 25,00 mm · NST = 0,01 mm', w - pad, 14);
+  c.textAlign = 'left';
+  stageDrawLines(c, statusLines, pad, 12);
+  c.fillStyle = '#5c726a';
+  c.textAlign = inlineHeader ? 'right' : 'left';
+  stageDrawLines(c, limitLines, inlineHeader ? w - pad : pad, inlineHeader ? 12 : 12 + statusLines.length * 16);
 
-  // MAGNIFIED MICROMETER SCALE INSET
   const boxY = axisY + 86;
-  const boxH = Math.max(150, h - boxY - 14);
-  const boxX = pad, boxW = w - pad * 2;
+  const boxX = pad, boxW = w - pad * 2, boxH = h - boxY - 14;
   roundRect(c, boxX, boxY, boxW, boxH, 12);
   c.fillStyle = '#ffffff'; c.fill();
   c.strokeStyle = '#bed5c8'; c.lineWidth = 1.6; c.stroke();
 
-  c.fillStyle = '#24584d'; c.font = `800 ${compact ? 10.5 : 12}px "Segoe UI", sans-serif`;
-  c.textAlign = 'left'; c.textBaseline = 'top';
-  c.fillText('KACA PEMBESAR · Skala Selubung (0,5 mm) + Skala Putar (0,01 mm)', boxX + 14, boxY + 10);
+  c.fillStyle = '#24584d'; c.font = '800 11.5px "Segoe UI", sans-serif';
+  c.textAlign = 'left';
+  const title = stageLines(c, 'Kaca Pembesar · Selubung (0,5 mm) dan Skala Putar (0,01 mm)', boxW - 28);
+  stageDrawLines(c, title, boxX + 14, boxY + 10);
 
-  const innerY = boxY + 32, innerH = boxH - 42;
+  const captionFont = '760 11px "Segoe UI", sans-serif';
+  c.font = captionFont;
+  const captionA = stageLines(c, state.m1Quiz
+    ? 'Mode Latihan: jumlahkan bacaan selubung dan skala putar yang sejajar garis.'
+    : `Selubung = ${fmt(rd.sleeveMm, 2)} mm`, boxW - 28);
+  const captionB = state.m1Quiz ? [] : stageLines(c,
+    `Skala putar = ${rd.thimbleDiv} × 0,01 = ${fmt(rd.thimbleMm, 2)} mm`, boxW - 28);
+  const captionY = boxY + boxH - 10 - (captionA.length + captionB.length) * 16;
+  const innerY = boxY + 15 + title.length * 16;
+  const innerH = captionY - 7 - innerY;
   const midY = innerY + innerH * 0.52;
   const edgeX = boxX + Math.round(boxW * 0.62);
 
@@ -582,18 +634,11 @@ function paintMicrometerMode(c, w, h) {
   c.fillStyle = '#ad6d33';
   c.beginPath(); c.moveTo(edgeX - 10, midY - 4); c.lineTo(edgeX - 2, midY); c.lineTo(edgeX - 10, midY + 4); c.closePath(); c.fill();
 
-  if (!state.m1Quiz) {
-    c.fillStyle = '#1b5f52'; c.font = '800 11px "Segoe UI", sans-serif';
-    c.textAlign = 'left'; c.textBaseline = 'bottom';
-    c.fillText(`Selubung = ${fmt(rd.sleeveMm, 2)} mm`, boxX + 18, innerY + innerH - 8);
-    c.fillStyle = '#9e5816'; c.textAlign = 'right';
-    c.fillText(`Skala putar = ${rd.thimbleDiv} × 0,01 = ${fmt(rd.thimbleMm, 2)} mm`, boxX + boxW - 18, innerY + innerH - 8);
-  } else {
-    c.fillStyle = '#7e4b16'; c.font = '740 11px "Segoe UI", sans-serif';
-    c.textAlign = 'left'; c.textBaseline = 'bottom';
-    c.fillText('Mode Latihan: jumlahkan skala selubung (atas/bawah) + skala putar sejajar garis', boxX + 18, innerY + innerH - 8);
-  }
-
   c.restore();
+  c.fillStyle = state.m1Quiz ? '#7e4b16' : '#1b5f52';
+  c.font = captionFont; c.textAlign = 'left';
+  stageDrawLines(c, captionA, boxX + 14, captionY);
+  c.fillStyle = '#9e5816';
+  stageDrawLines(c, captionB, boxX + 14, captionY + captionA.length * 16);
   c.restore();
 }

@@ -84,7 +84,7 @@ function paintMode2(c, w, h) {
 
   // Two zones: Left = Ruler Inspection Bench; Right = Graduated Cylinder + Meniscus Zoom
   const leftRect = stacked
-    ? { x: pad, y: pad, w: w - pad * 2, h: Math.round(h * 0.36) }
+    ? { x: pad, y: pad, w: w - pad * 2, h: Math.round(h * 0.34) }
     : { x: pad, y: pad, w: Math.round((w - pad * 3) * 0.42), h: h - pad * 2 };
   const rightRect = stacked
     ? { x: pad, y: leftRect.y + leftRect.h + 10, w: w - pad * 2, h: h - (leftRect.y + leftRect.h + 10) - pad }
@@ -137,14 +137,17 @@ function paintMode2(c, w, h) {
 
   c.textAlign = 'left'; c.textBaseline = 'top';
   c.fillStyle = '#256185'; c.font = '800 11px "Segoe UI", sans-serif';
-  c.fillText('GELAS UKUR 100 mL (METODE PERPINDAHAN AIR)', rightRect.x + 12, rightRect.y + 10);
-  c.fillStyle = '#5c736d'; c.font = '500 11px "Segoe UI", sans-serif';
-  c.fillText('Seret benda ke dalam gelas ukur atau tekan tombol Celupkan', rightRect.x + 12, rightRect.y + 24);
+  const headerWidth = rightRect.w - 24;
+  const headerTitle = stageLines(c, 'GELAS UKUR 100 mL · PERPINDAHAN AIR', headerWidth);
+  stageDrawLines(c, headerTitle, rightRect.x + 12, rightRect.y + 10, 15);
+  c.fillStyle = '#5c736d'; c.font = '550 11px "Segoe UI", sans-serif';
+  const headerHint = stageLines(c, 'Seret benda ke gelas ukur atau tekan Celupkan.', headerWidth);
+  stageDrawLines(c, headerHint, rightRect.x + 12, rightRect.y + 12 + headerTitle.length * 15, 15);
 
-  // Cylinder geometry
-  const cylW = stacked ? 78 : Math.min(98, rightRect.w * 0.28);
-  const cylX = rightRect.x + (stacked ? 26 : 36);
-  const cylTop = rightRect.y + 52;
+  // Cylinder geometry, below the full header on narrow screens.
+  const cylW = stacked ? (w < 320 ? 64 : 78) : Math.min(98, rightRect.w * 0.28);
+  const cylX = rightRect.x + (stacked ? 22 : 36);
+  const cylTop = rightRect.y + Math.max(50, 18 + (headerTitle.length + headerHint.length) * 15);
   const cylBot = rightRect.y + rightRect.h - 24;
   const cylH = Math.max(150, cylBot - cylTop);
   const scaleTop = cylTop + 18;
@@ -246,19 +249,37 @@ function paintMode2(c, w, h) {
   }
 
   // MAGNIFIED MENISCUS INSET (right side of rightRect)
-  const zoomX = cylX + cylW + (stacked ? 16 : 24);
-  const zoomW = Math.max(120, rightRect.x + rightRect.w - zoomX - 12);
+  const zoomX = cylX + cylW + (stacked ? 12 : 24);
+  const zoomW = rightRect.x + rightRect.w - zoomX - 12;
   const zoomY = cylTop + 4;
-  const zoomH = Math.min(182, cylH - 36);
+  const summaryTitle = rd.overflow ? '⚠ AIR MELUAP (> 100 mL)' : state.m2Quiz ? 'MODE LATIHAN AKTIF' :
+    `V₀ = ${fmt(rd.v0, 0)}\u00a0mL · V₁ = ${fmt(rd.readV1, 1)}\u00a0mL`;
+  const summaryText = rd.overflow ? 'Turunkan V₀ agar V₁ ≤ 100 mL.' : state.m2Quiz ?
+    (state.dipped ? 'Baca V₁ di meniskus, lalu hitung V₁ − V₀.' : 'Catat V₀ lalu celupkan benda.') :
+    (state.dipped ? `ΔV = ${fmt(rd.measuredDelta, 1)}\u00a0mL (=\u00a0${fmt(rd.measuredDelta, 1)}\u00a0cm³)` : 'Belum dicelupkan');
+  const summaryTitleFont = '780 11px "Segoe UI", sans-serif';
+  const summaryTextFont = rd.overflow || state.m2Quiz ? '650 10.5px "Segoe UI", sans-serif' : '760 11.5px "Segoe UI", sans-serif';
+  c.font = summaryTitleFont;
+  const summaryTitleLines = stageLines(c, summaryTitle, zoomW - 20);
+  c.font = summaryTextFont;
+  const summaryTextLines = stageLines(c, summaryText, zoomW - 20);
+  const sumH = 22 + (summaryTitleLines.length + summaryTextLines.length) * 15;
+  const zoomH = Math.min(182, rightRect.y + rightRect.h - zoomY - sumH - 24);
   roundRect(c, zoomX, zoomY, zoomW, zoomH, 11);
   c.fillStyle = '#f8fbfd'; c.fill();
   c.strokeStyle = rd.overflow ? '#d98a83' : '#b7d2e2'; c.lineWidth = 1.5; c.stroke();
 
   c.fillStyle = '#215778'; c.font = '800 10px "Segoe UI", sans-serif';
-  c.textAlign = 'left'; c.textBaseline = 'top';
-  c.fillText('PEMBESAR MENISKUS', zoomX + 10, zoomY + 8);
-
-  const zTop = zoomY + 26, zBot = zoomY + zoomH - 26;
+  c.textAlign = 'left';
+  const zoomTitle = stageLines(c, 'PEMBESAR MENISKUS', zoomW - 20);
+  stageDrawLines(c, zoomTitle, zoomX + 10, zoomY + 8, 14);
+  const menFont = '740 10px "Segoe UI", sans-serif';
+  const menTxt = state.eyeMode === 0 ? '✓ Sejajar dasar meniskus' :
+    (state.eyeMode === -1 ? 'Terlalu tinggi · bacaan lebih rendah' : 'Terlalu rendah · bacaan lebih tinggi');
+  c.font = menFont;
+  const menLines = stageLines(c, menTxt, zoomW - 18);
+  const menY = zoomY + zoomH - 7 - menLines.length * 14;
+  const zTop = zoomY + 12 + zoomTitle.length * 14, zBot = menY - 5;
   const zMid = (zTop + zBot) / 2;
   const centerVol = anim.waterLevel;
   const pxPerMl = (zBot - zTop) / 14; // show +-7 mL window
@@ -304,7 +325,7 @@ function paintMode2(c, w, h) {
     c.strokeStyle = is10 ? '#1f3b47' : '#52707e';
     c.lineWidth = is10 ? 1.6 : 1;
     c.beginPath(); c.moveTo(zoomX + zoomW - 8 - tw, ty); c.lineTo(zoomX + zoomW - 8, ty); c.stroke();
-    if (is5) {
+    if (is5 && ty >= zTop + 8 && ty <= zBot - 8) {
       const lbl = `${ml}`;
       const lx = zoomX + zoomW - 12 - tw;
       c.fillStyle = 'rgba(255,255,255,0.92)';
@@ -316,39 +337,21 @@ function paintMode2(c, w, h) {
   }
   c.restore();
 
-  // Footer caption under zoom box
-  c.textAlign = 'center'; c.textBaseline = 'middle';
+  // Caption and readout use their own bands instead of sharing the drawn scale.
+  c.textAlign = 'center'; c.font = menFont;
   c.fillStyle = state.eyeMode === 0 ? '#1d5d50' : '#9d271f';
-  c.font = '740 10px "Segoe UI", sans-serif';
-  const menTxt = state.eyeMode === 0
-    ? '✓ Sejajar dasar meniskus'
-    : (state.eyeMode === -1 ? '⚠ Terlalu tinggi (bacaan lebih rendah)' : '⚠ Terlalu rendah (bacaan lebih tinggi)');
-  c.fillText(menTxt, zoomX + zoomW / 2, zoomY + zoomH - 12);
+  stageDrawLines(c, menLines, zoomX + zoomW / 2, menY, 14);
 
-  // Summary readout box below zoom inset
   const sumY = zoomY + zoomH + 12;
-  const sumH = Math.max(54, rightRect.y + rightRect.h - sumY - 12);
-  if (sumH >= 48) {
-    roundRect(c, zoomX, sumY, zoomW, sumH, 10);
-    c.fillStyle = rd.overflow ? '#fdf1f0' : '#f2f8f5'; c.fill();
-    c.strokeStyle = rd.overflow ? '#e5b6b1' : '#cde2d6'; c.lineWidth = 1.2; c.stroke();
-    c.textAlign = 'left'; c.textBaseline = 'top';
-    c.fillStyle = rd.overflow ? '#8f241c' : '#215449';
-    c.font = '780 11px "Segoe UI", sans-serif';
-    if (rd.overflow) {
-      c.fillText('⚠ AIR MELUAP (> 100 mL)', zoomX + 10, sumY + 9);
-      c.font = '500 10.5px "Segoe UI", sans-serif';
-      c.fillText('Turunkan V₀ agar V₁ ≤ 100 mL.', zoomX + 10, sumY + 26);
-    } else if (state.m2Quiz) {
-      c.fillText('MODE LATIHAN AKTIF', zoomX + 10, sumY + 9);
-      c.font = '500 10.5px "Segoe UI", sans-serif';
-      c.fillText(state.dipped ? 'Baca V₁ di meniskus, hitung V₁ − V₀.' : 'Catat V₀ lalu celupkan benda.', zoomX + 10, sumY + 26);
-    } else {
-      c.fillText(`V₀ = ${fmt(rd.v0, 0)} mL  ·  V₁ = ${fmt(rd.readV1, 1)} mL`, zoomX + 10, sumY + 9);
-      c.fillStyle = '#ad6d33'; c.font = '800 12.5px "Segoe UI", sans-serif';
-      c.fillText(state.dipped ? `ΔV = ${fmt(rd.measuredDelta, 1)} mL (= ${fmt(rd.measuredDelta, 1)} cm³)` : 'Belum dicelupkan', zoomX + 10, sumY + 27);
-    }
-  }
+  roundRect(c, zoomX, sumY, zoomW, sumH, 10);
+  c.fillStyle = rd.overflow ? '#fdf1f0' : '#f2f8f5'; c.fill();
+  c.strokeStyle = rd.overflow ? '#e5b6b1' : '#cde2d6'; c.lineWidth = 1.2; c.stroke();
+  c.textAlign = 'left'; c.fillStyle = rd.overflow ? '#8f241c' : '#215449';
+  c.font = summaryTitleFont;
+  stageDrawLines(c, summaryTitleLines, zoomX + 10, sumY + 9, 15);
+  c.font = summaryTextFont;
+  if (!rd.overflow && !state.m2Quiz) c.fillStyle = '#8d591e';
+  stageDrawLines(c, summaryTextLines, zoomX + 10, sumY + 12 + summaryTitleLines.length * 15, 15);
 
   // Draw Draggable Object on Left Bench OR ghost blueprint + submerged object in cylinder
   const benchScale = stacked ? 0.72 : 0.92;

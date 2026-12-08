@@ -241,7 +241,8 @@ h1 span { color: var(--aqua); }
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
 }
-.stage-panel { overflow: hidden; }
+.stage-panel { min-width: 0; overflow: hidden; }
+.workspace > *, .ctrl-section, .lower > * { min-width: 0; }
 .panel-head {
   display: flex;
   justify-content: space-between;
@@ -315,7 +316,7 @@ canvas {
   width: 100%;
   height: auto;
   aspect-ratio: 1.62;
-  min-height: 410px;
+  min-height: 450px;
   display: block;
   touch-action: none;
   cursor: default;
@@ -666,9 +667,9 @@ canvas.mode2-canvas {
 .social-links { display: inline-flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
 
 @media (max-width: 980px) {
-  .workspace { grid-template-columns: 1fr; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lower { grid-template-columns: 1fr; }
+  .lower { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
   .shell { padding: 14px 10px 28px; gap: 12px; }
@@ -677,11 +678,13 @@ canvas.mode2-canvas {
   .strip-grid { grid-template-columns: 1fr; }
   .strip-grid.cols-2 { grid-template-columns: 1fr; }
   .canvas-wrap { margin: 10px 8px 0; }
-  canvas { aspect-ratio: 1.02; min-height: 360px; }
-  canvas.mode2-canvas { aspect-ratio: 0.86; min-height: 440px; }
+  canvas { aspect-ratio: 1.02; min-height: 440px; }
+  canvas.mode2-canvas { aspect-ratio: 0.86; min-height: 520px; }
   .diagram-help { margin: 10px 8px 12px; font-size: 12.5px; }
   .panel-head { padding: 12px 12px 10px; }
   .control-panel { padding: 14px; }
+  .quiz-input-row { flex-wrap: wrap; }
+  .quiz-input { flex-basis: 7rem; }
   .stats { gap: 9px; }
   .stat { padding: 12px 13px; }
   .info-box { padding: 16px; }
