@@ -859,14 +859,14 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
 #mangoLab h3 { font-size: clamp(1.45rem, 2.4vw, 2.1rem); letter-spacing: -.025em; }
 .ml-intro { display: flex; align-items: end; gap: 1.5rem; justify-content: space-between; padding: 1.45rem 0 1.2rem; border-top: 2px solid var(--ml-ink); }
 #mangoLab .ml-intro p { margin-top: .65rem; max-width: 58ch; color: var(--ml-muted); }
-#mangoLab button, #mangoLab select, #mangoLab textarea {
+#mangoLab button, #mangoLab select {
   color: var(--ml-ink); font: inherit; border: 1px solid var(--ml-line); border-radius: 4px;
   background: var(--ml-paper); min-height: 44px; padding: .5rem .75rem;
 }
 #mangoLab button { cursor: pointer; font-weight: 650; }
 #mangoLab button:disabled { color: var(--ml-muted); background: #f0efe8; cursor: default; }
-#mangoLab button:focus-visible, #mangoLab select:focus-visible, #mangoLab textarea:focus-visible, #mangoLab summary:focus-visible { outline: 3px solid var(--ml-focus); outline-offset: 3px; }
-#mangoLab button[aria-pressed="true"] { background: var(--ml-light); border-color: var(--ml-green); }
+#mangoLab button:focus-visible, #mangoLab select:focus-visible, #mangoLab summary:focus-visible { outline: 3px solid var(--ml-focus); outline-offset: 3px; }
+#mangoLab button:is([aria-pressed="true"], [aria-expanded="true"]) { background: var(--ml-light); border-color: var(--ml-green); }
 #mangoLab .ml-primary { background: var(--ml-green); color: white; border-color: var(--ml-green); }
 #mangoLab .ml-primary:disabled { background: #e8e8de; color: #546256; border-color: var(--ml-line); }
 #mangoLab button:not(:disabled):hover { border-color: var(--ml-ink); box-shadow: inset 0 0 0 1px var(--ml-ink); }
@@ -910,7 +910,8 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
 .ml-observe dt { font-weight: 700; margin-top: .45rem; }
 .ml-observe dd { margin: 0; color: var(--ml-muted); }
 #mangoLab .ml-observe p { margin-bottom: .45rem; }
-.ml-question { margin: .9rem 0 1.15rem; max-width: 67ch; }
+.ml-review ol { margin: .85rem 0 .65rem; padding-left: 1.35rem; max-width: 67ch; }
+.ml-review li + li { margin-top: .7rem; }
 .ml-review:not([hidden]) { border-top: 1px solid var(--ml-line); margin-top: .85rem; }
 #mangoLab label { display: block; font-weight: 650; margin: 0 0 .28rem; }
 .ml-record { display: flex; flex-wrap: wrap; gap: .45rem; }
@@ -929,7 +930,6 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
 .ml-model { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--ml-line); color: var(--ml-muted); font-size: .88rem; }
 #mangoLab summary { cursor: pointer; width: fit-content; min-height: 30px; }
 #mangoLab .ml-review p { margin: .6rem 0; max-width: 67ch; }
-#mangoLab textarea { display: block; width: min(100%,47rem); margin-bottom: .65rem; resize: vertical; }
 .ml-sr { position: absolute; height: 1px; width: 1px; clip-path: inset(50%); overflow: hidden; }
 @media (max-width: 720px) {
   .ml-work { grid-template-columns: minmax(0,1fr); }
@@ -1021,11 +1021,15 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
       <div class="ml-observe" id="ml-observe" hidden>
         <p>Pilih pengamatan yang bisa membantu keputusanmu.</p>
         <div role="group" aria-label="Pilih sifat yang akan diamati" id="ml-tests">
-          <button type="button" data-test="colour" aria-pressed="false">Lihat warna kulit</button>
-          <button type="button" data-test="aroma" aria-pressed="false">Cium aroma</button>
-          <button type="button" data-test="firmness" aria-pressed="false">Tekan buah perlahan</button>
+          <button type="button" data-test="colour" aria-expanded="false" aria-controls="ml-result-colour">Lihat warna kulit</button>
+          <button type="button" data-test="aroma" aria-expanded="false" aria-controls="ml-result-aroma">Cium aroma</button>
+          <button type="button" data-test="firmness" aria-expanded="false" aria-controls="ml-result-firmness">Tekan buah perlahan</button>
         </div>
-        <dl id="ml-observations"></dl>
+        <dl id="ml-observations" aria-live="polite">
+          <div id="ml-result-colour" hidden><dt>Warna kulit</dt><dd></dd></div>
+          <div id="ml-result-aroma" hidden><dt>Aroma</dt><dd></dd></div>
+          <div id="ml-result-firmness" hidden><dt>Kekencangan buah</dt><dd></dd></div>
+        </dl>
       </div>
       <form id="ml-form">
         <label for="ml-verdict" id="ml-verdict-label"></label>
@@ -1049,14 +1053,10 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
   </section>
   <section class="ml-review" id="ml-review" aria-labelledby="ml-review-heading" hidden>
     <h3 id="ml-review-heading">Ayo, refleksikan!</h3>
-    <div class="ml-question">
-      <label for="ml-reflection-choice">Dua mangga memenuhi syarat massa. Bukti apa yang membuat keputusan untuk keduanya berbeda setelah dapur menambah syarat? Sebutkan sifat yang kamu periksa dan hasil pengamatannya.</label>
-      <textarea id="ml-reflection-choice" rows="3"></textarea>
-    </div>
-    <div class="ml-question">
-      <label for="ml-reflection-purpose">Jika dapur ingin memilih mangga yang paling harum, sifat apa yang perlu kamu amati? Informasi apa yang bisa kamu peroleh dari neraca, dan informasi apa yang terlewat jika kamu hanya menimbang?</label>
-      <textarea id="ml-reflection-purpose" rows="3"></textarea>
-    </div>
+    <ol>
+      <li>Dua mangga memenuhi syarat massa. Bukti apa yang membuat keputusan untuk keduanya berbeda setelah dapur menambah syarat? Sebutkan sifat yang kamu periksa dan hasil pengamatannya.</li>
+      <li>Jika dapur ingin memilih mangga yang paling harum, sifat apa yang perlu kamu amati? Informasi apa yang bisa kamu peroleh dari neraca, dan informasi apa yang terlewat jika kamu hanya menimbang?</li>
+    </ol>
   </section>
   <div class="ml-next">
     <p id="ml-progress"></p>
@@ -3075,17 +3075,14 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
   const orderOptions = {send:'Kirim', hold:'Tunda untuk diperiksa', reject:'Jangan kirim'};
   const observations = {
     colour: {
-      label:'Warna kulit',
       describe: fruit => 'Kulitnya tampak ' + fruit.colour.toLowerCase() + '.'
     },
     aroma: {
-      label:'Aroma',
       describe: fruit => fruit.aroma === 'Samar'
         ? 'Aroma mangga tercium samar saat buah didekatkan ke hidung.'
         : 'Aroma manis tercium jelas saat buah didekatkan ke hidung.'
     },
     firmness: {
-      label:'Kekencangan buah',
       describe: fruit => fruit.firm
         ? 'Buah terasa padat saat ditekan ringan. Dagingnya cukup padat untuk diiris.'
         : 'Tekanan ringan meninggalkan lekukan pada buah. Dagingnya terlalu lunak untuk menghasilkan irisan yang utuh.'
@@ -3152,8 +3149,7 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
 
   function start() {
     state = {stage:1, unlocked:1, index:null, unit:'g', resolution:10, usedKg:false,
-      notes: fruits.map(() => ({checks:new Set()}))};
-    for (const field of get('review').querySelectorAll('textarea')) field.value = '';
+      notes: fruits.map(() => ({checks:new Map()}))};
     goTo(1, false);
   }
 
@@ -3240,7 +3236,8 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
       }
       const cell = row.insertCell();
       cell.textContent = entry.order ? orderOptions[entry.order] : '—';
-      if (entry.checks.has('firmness')) {
+      const showFirmness = state.stage === 4 ? entry.checks.has('firmness') : entry.checks.get('firmness');
+      if (showFirmness) {
         const detail = document.createElement('span');
         detail.textContent = fruits[index].firm ? 'Daging cukup padat' : 'Daging terlalu lunak';
         cell.append(detail);
@@ -3250,19 +3247,14 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
   }
 
   function renderObservations() {
-    const results = get('observations');
-    results.replaceChildren();
     for (const button of get('tests').querySelectorAll('button')) {
       const test = button.dataset.test;
-      const checked = note()?.checks.has(test) ?? false;
+      const expanded = note()?.checks.get(test) === true;
       button.disabled = !note();
-      button.setAttribute('aria-pressed', String(checked));
-      if (!checked) continue;
-      const label = document.createElement('dt');
-      const value = document.createElement('dd');
-      label.textContent = observations[test].label;
-      value.textContent = observations[test].describe(current());
-      results.append(label, value);
+      button.setAttribute('aria-expanded', String(expanded));
+      const result = get('result-' + test);
+      result.hidden = !expanded;
+      result.querySelector('dd').textContent = expanded ? observations[test].describe(current()) : '';
     }
   }
 
@@ -3357,9 +3349,11 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
   get('tests').addEventListener('click', event => {
     const test = event.target.dataset.test;
     if (!test || !note()) return;
-    note().checks.add(test);
+    // A collapsed result still counts as evidence the student has checked.
+    const checks = note().checks;
+    checks.set(test, checks.get(test) !== true);
+    setStatus();
     render();
-    setStatus(observations[test].describe(current()));
   });
   lab.querySelector('.ml-steps').addEventListener('click', event => {
     const button = event.target.closest('[data-step]');
