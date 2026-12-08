@@ -2,11 +2,11 @@
 
 const M1_OBJECTS = [
   { id: 'plate',  name: 'Keping Aluminium', sub: 'Lebar 23,70 mm', trueMm: 23.70, shape: 'plate',  color: '#8ba4b4', stroke: '#496373' },
-  { id: 'marble', name: 'Kelereng Kaca',    sub: 'Diameter 16,45 mm', trueMm: 16.45, shape: 'sphere', color: '#589b8d', stroke: '#2c5f55' },
+  { id: 'marble', name: 'Gotri Baja',       sub: 'Diameter 7,45 mm', trueMm: 7.45, shape: 'sphere', color: '#589b8d', stroke: '#2c5f55' },
   { id: 'pipe',   name: 'Pipa Tembaga',     sub: 'Diameter 12,84 mm', trueMm: 12.84, shape: 'pipe',   color: '#c48155', stroke: '#7a4524' },
   { id: 'bolt',   name: 'Kepala Baut M6',   sub: 'Tebal 5,78 mm', trueMm: 5.78,  shape: 'hex',    color: '#798996', stroke: '#3c4b57' },
   { id: 'wire',   name: 'Kawat Tembaga',    sub: 'Diameter 1,63 mm', trueMm: 1.63,  shape: 'wire',   color: '#c97b42', stroke: '#7d441b' },
-  { id: 'random', name: 'Benda Acak',       sub: 'Uji ukuran baru', trueMm: 14.36, shape: 'plate',  color: '#7c8f7b', stroke: '#425642' }
+  { id: 'random', name: 'Benda Acak',       sub: 'Ukuran baru', trueMm: 14.36, shape: 'plate',  color: '#7c8f7b', stroke: '#425642' }
 ];
 
 const M2_OBJECTS = [
@@ -16,47 +16,47 @@ const M2_OBJECTS = [
     volumeMl: 15.6, color: '#9ab1bf', stroke: '#4a6270',
     dimLabel: 's = 2,5 cm',
     formulaText: 'V = s³ = (2,5 cm)³ = 15,6 cm³',
-    note: 'Kubus memiliki panjang sisi seragam yang dapat diukur langsung dengan mistar, lalu hasilnya diuji melalui perpindahan air.'
+    note: 'Sisinya seragam sehingga volume bisa dihitung dengan mistar, lalu dicocokkan lewat kenaikan air di gelas ukur.'
   },
   {
     id: 'block', category: 'regular', name: 'Balok Kuningan',
     sub: '4,0 × 2,0 × 2,5 cm', shape: 'block', dims: { p: 4.0, l: 2.0, t: 2.5 },
     volumeMl: 20.0, color: '#c8a15a', stroke: '#7b5c22',
-    dimLabel: 'p = 4,0 cm · l = 2,0 cm · t = 2,5 cm',
+    dimLabel: '4,0 × 2,0 × 2,5 cm',
     formulaText: 'V = p × l × t = 4,0 × 2,0 × 2,5 = 20,0 cm³',
-    note: 'Panjang, lebar, dan tinggi balok dapat diukur langsung dengan mistar. Volume hitungannya cocok dengan selisih kenaikan air (20 mL = 20 cm³).'
+    note: 'Panjang, lebar, dan tinggi balok diukur dengan mistar; hasilnya cocok dengan kenaikan air 20 mL (= 20 cm³).'
   },
   {
     id: 'cyl', category: 'regular', name: 'Silinder Tembaga',
-    sub: 'd = 2,4 cm, t = 4,0 cm', shape: 'cylinder', dims: { d: 2.4, t: 4.0 },
+    sub: 'd = 2,4 cm · t = 4,0 cm', shape: 'cylinder', dims: { d: 2.4, t: 4.0 },
     volumeMl: 18.1, color: '#c57d52', stroke: '#784323',
     dimLabel: 'd = 2,4 cm · t = 4,0 cm',
-    formulaText: 'V = ¼ π d² t = ¼ × 3,14 × (2,4)² × 4,0 ≈ 18,1 cm³',
-    note: 'Diameter dan tinggi silinder dapat diukur dengan mistar/jangka sorong; perpindahan air memberi verifikasi langsung dalam satuan mL.'
+    formulaText: 'V = ¼ π d² t ≈ 18,1 cm³',
+    note: 'Volume silinder dapat dihitung dari diameter dan tingginya, lalu diverifikasi langsung dengan gelas ukur.'
   },
   {
     id: 'stone', category: 'irregular', name: 'Batu Andesit',
-    sub: 'Bentuk tak beraturan', shape: 'stone', dims: null,
+    sub: 'Tak beraturan', shape: 'stone', dims: null,
     volumeMl: 24.0, color: '#7d8380', stroke: '#444a47',
-    dimLabel: 'Permukaan berlekuk — tidak memiliki sisi tetap',
+    dimLabel: 'Tidak bersisi datar',
     formulaText: 'V_benda = V₁ − V₀',
-    note: 'Batu tidak memiliki panjang, lebar, dan tinggi yang seragam sehingga mistar tidak dapat menghasilkan volume yang sah. Metode perpindahan air menjadi solusi langsung.'
+    note: 'Permukaan batu tidak rata sehingga mistar tidak bisa menghitung volumenya. Celupkan ke air dan hitung selisih V₁ − V₀.'
   },
   {
     id: 'key', category: 'irregular', name: 'Kunci Logam',
-    sub: 'Bentuk tak beraturan', shape: 'key', dims: null,
+    sub: 'Tak beraturan', shape: 'key', dims: null,
     volumeMl: 14.0, color: '#b89455', stroke: '#6c5120',
-    dimLabel: 'Berlubang & bergerigi — tidak dapat dihitung dengan rumus balok',
+    dimLabel: 'Berlubang & bergerigi',
     formulaText: 'V_benda = V₁ − V₀',
-    note: 'Bagian lubang dan gerigi kunci membuat perkiraan kotak mistar terlalu besar. Saat tercelup penuh, air yang terdesak tepat sama dengan volume logamnya.'
+    note: 'Lubang dan gerigi kunci membuat perkiraan kotak mistar meleset. Air yang naik tepat sama dengan volume logamnya.'
   },
   {
     id: 'coral', category: 'irregular', name: 'Bongkahan Mineral',
-    sub: 'Bentuk tak beraturan', shape: 'mineral', dims: null,
+    sub: 'Tak beraturan', shape: 'mineral', dims: null,
     volumeMl: 31.0, color: '#8f7d6e', stroke: '#524439',
-    dimLabel: 'Tonjolan acak — volume hanya terukur lewat perpindahan air',
+    dimLabel: 'Tonjolan tak seragam',
     formulaText: 'V_benda = V₁ − V₀',
-    note: 'Perhatikan pula kapasitas gelas ukur (100 mL): jika volume awal air V₀ terlalu tinggi (di atas 69 mL), air akan meluap melewati skala!'
+    note: 'Benda bervolume besar (31 mL) memerlukan volume awal V₀ ≤ 69 mL agar air tidak meluap melewati skala 100 mL.'
   }
 ];
 
@@ -115,12 +115,10 @@ function roundToStep(val, step) { return Math.round(val / step) * step; }
 function computeMode1Reading() {
   const obj = getM1Obj();
   if (state.tool === 'ruler') {
-    // Parallax shifts apparent reading when eye is not perpendicular to ruler scale
-    // Assume specimen thickness / scale gap ~ 3.5 mm -> shift = 3.5 * tan(theta)
     const shiftMm = 3.6 * Math.tan((state.parallaxDeg * Math.PI) / 180);
     const startMm = state.rulerOffsetMm;
     const apparentEndMm = startMm + obj.trueMm + shiftMm;
-    const roundedEndMm = Math.round(apparentEndMm); // NST = 1 mm
+    const roundedEndMm = Math.round(apparentEndMm);
     const measuredMm = Math.max(0, roundedEndMm - startMm);
     return {
       nst: 1.0,
@@ -155,7 +153,6 @@ function computeMode1Reading() {
       dec: step === 0.1 ? 1 : 2
     };
   }
-  // Micrometer (max 25 mm)
   const minClamp = Math.min(25, obj.trueMm);
   const pos = Math.max(minClamp, Math.min(25, state.microMm));
   const snapped = roundToStep(pos, 0.01);
@@ -180,7 +177,6 @@ function computeMode2Reading() {
   const v0 = state.waterV0;
   const trueV1 = state.dipped ? v0 + obj.volumeMl : v0;
   const overflow = trueV1 > 100;
-  // Parallax on meniscus: eye too high reads LOWER than bottom of meniscus, eye too low reads HIGHER
   const eyeBias = state.eyeMode === -1 ? -1.5 : (state.eyeMode === 1 ? 1.5 : 0);
   const readV0 = clamp(roundToStep(v0 + eyeBias, 0.5), 0, 100);
   const readV1 = overflow ? 100 : clamp(roundToStep(trueV1 + eyeBias, 0.5), 0, 100);
@@ -208,4 +204,9 @@ function roundRect(c, x, y, w, h, r) {
   c.arcTo(x, y + h, x, y, rr);
   c.arcTo(x, y, x + w, y, rr);
   c.closePath();
+}
+
+function fitText(c, txt, x, y, maxW) {
+  if (maxW && maxW > 12) c.fillText(txt, x, y, maxW);
+  else c.fillText(txt, x, y);
 }
