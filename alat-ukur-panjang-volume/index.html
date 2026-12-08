@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f8f3">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%2326776a'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='20' font-weight='800' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f6f7f2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23256a5f'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='20' font-weight='700' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Laboratorium virtual pengukuran panjang (mistar, jangka sorong, mikrometer sekrup) dan pengukuran volume zat padat beraturan maupun tak beraturan dengan gelas ukur.">
   <title>Alat Ukur Panjang &amp; Volume • Pengukuran dan Besaran | BengkelMaFiA</title>
   <link rel="stylesheet" href="styles.css">
@@ -12,18 +12,21 @@
 <body>
   <div class="shell">
     <nav class="topbar" aria-label="Navigasi utama">
-      <div class="brand"><span class="logo" aria-hidden="true">B</span> BengkelMaFiA <span style="color:#6d8579;font-weight:480">/ LAB</span></div>
+      <div class="brand">
+        <span class="logo" aria-hidden="true">B</span>
+        <span>BengkelMaFiA <span class="brand-sep">/ LAB</span></span>
+      </div>
       <div class="nav-links">
         <a class="back-link" href="../" aria-label="Kembali ke katalog Pengukuran dan Besaran">← Halaman utama</a>
-        <div class="topic">UNIT 1 · ALAT UKUR PANJANG &amp; VOLUME</div>
+        <span class="topic">Unit 1 · Pengukuran &amp; Besaran</span>
       </div>
     </nav>
 
     <header class="app-header">
       <div class="header-copy">
-        <div class="eyebrow" id="pageEyebrow">02 · LABORATORIUM PENGUKURAN FISIS</div>
+        <div class="eyebrow" id="pageEyebrow">Laboratorium Pengukuran Fisis</div>
         <h1>Alat Ukur <span>Panjang &amp; Volume</span></h1>
-        <p class="lead" id="pageLead">Bandingkan ketelitian mistar, jangka sorong, dan mikrometer sekrup, lalu uji volume benda beraturan dan tak beraturan dengan gelas ukur.</p>
+        <p class="lead" id="pageLead">Bandingkan ketelitian mistar, jangka sorong, dan mikrometer sekrup pada benda yang sama, lalu selidiki pengukuran volume zat padat beraturan maupun tak beraturan menggunakan gelas ukur.</p>
       </div>
       <div class="mode-bar" role="tablist" aria-label="Pilih mode laboratorium">
         <button id="tabMode1" class="mode-btn" type="button" role="tab" aria-selected="true" aria-controls="ctrlMode1">Mode 1 · Alat Ukur Panjang</button>
@@ -32,33 +35,33 @@
     </header>
 
     <nav id="stripMode1" class="tool-strip" aria-label="Pilih alat ukur panjang">
-      <span class="strip-label">Pilih alat ukur:</span>
+      <span class="strip-label">Alat ukur</span>
       <div class="strip-grid">
         <button class="strip-btn" type="button" data-tool="ruler" aria-pressed="true">
-          <span class="strip-btn-title">1. Mistar (Penggaris)</span>
-          <span class="strip-btn-sub">NST 1 mm (0,1 cm) · ketidakpastian ±0,5 mm</span>
+          <span class="strip-btn-title">1. Mistar</span>
+          <span class="strip-btn-sub">NST 1 mm (0,1 cm) · batas baca ±0,5 mm</span>
         </button>
         <button class="strip-btn" type="button" data-tool="caliper" aria-pressed="false">
           <span class="strip-btn-title">2. Jangka Sorong</span>
-          <span class="strip-btn-sub">Skala nonius 0,1 mm atau 0,05 mm</span>
+          <span class="strip-btn-sub">Nonius 0,1 mm atau 0,05 mm</span>
         </button>
         <button class="strip-btn" type="button" data-tool="micrometer" aria-pressed="false">
           <span class="strip-btn-title">3. Mikrometer Sekrup</span>
-          <span class="strip-btn-sub">NST 0,01 mm · ketidakpastian ±0,005 mm</span>
+          <span class="strip-btn-sub">NST 0,01 mm · batas baca ±0,005 mm</span>
         </button>
       </div>
     </nav>
 
     <nav id="stripMode2" class="tool-strip hidden" aria-label="Pilih jenis benda uji volume">
-      <span class="strip-label">Bandingkan metode ukur:</span>
+      <span class="strip-label">Jenis benda</span>
       <div class="strip-grid cols-2">
         <button class="strip-btn" type="button" data-volcat="regular" aria-pressed="true">
-          <span class="strip-btn-title">Benda Beraturan (Mistar &amp; Gelas Ukur)</span>
-          <span class="strip-btn-sub">Hitung dengan mistar, lalu cocokkan di gelas ukur</span>
+          <span class="strip-btn-title">Benda Beraturan</span>
+          <span class="strip-btn-sub">Hitung volume geometri dari mistar, lalu uji di gelas ukur</span>
         </button>
         <button class="strip-btn" type="button" data-volcat="irregular" aria-pressed="false">
-          <span class="strip-btn-title">Benda Tak Beraturan (Perpindahan Air)</span>
-          <span class="strip-btn-sub">Ukur langsung lewat kenaikan air (V₁ − V₀)</span>
+          <span class="strip-btn-title">Benda Tak Beraturan</span>
+          <span class="strip-btn-sub">Ukur langsung melalui perpindahan air (V₁ − V₀)</span>
         </button>
       </div>
     </nav>
@@ -67,11 +70,11 @@
       <section class="panel stage-panel" aria-label="Panggung eksperimen interaktif">
         <div class="panel-head">
           <div class="panel-title">
-            <span id="stageTitle">Mistar · Pengukuran Langsung &amp; Paralaks</span>
-            <span id="stagePill" class="status-pill">Terjepit rapi</span>
+            <span id="stageTitle">Mistar · Skala Milimeter &amp; Paralaks</span>
+            <span id="stagePill" class="status-pill">Pandangan 0° (Tepat)</span>
           </div>
           <div class="small-actions">
-            <button id="primaryActionBtn" class="ghost-btn primary" type="button">Jepit Benda</button>
+            <button id="primaryActionBtn" class="ghost-btn primary" type="button">Tegak Lurus (0°)</button>
             <button id="resetBtn" class="ghost-btn" type="button">↺ Reset</button>
             <button id="saveBtn" class="ghost-btn" type="button">↓ PNG</button>
           </div>
@@ -88,7 +91,7 @@
         <div id="ctrlMode1" class="ctrl-section" role="tabpanel" aria-labelledby="tabMode1">
           <div class="ctrl-section">
             <h2 class="ctrl-title">1. Pilih Benda Uji</h2>
-            <p class="ctrl-sub">Pilih benda lalu bandingkan ketelitian ketiga alat.</p>
+            <p class="ctrl-sub">Uji benda yang sama pada ketiga alat untuk membandingkan resolusinya.</p>
             <div id="m1ObjectGrid" class="obj-grid"></div>
           </div>
 
@@ -97,17 +100,17 @@
           <div id="rulerControls" class="ctrl-section">
             <div class="field">
               <div class="field-row">
-                <label class="field-name" for="rulerOffsetSlider">Posisi pangkal benda di mistar<small>Geser benda jika tepi nol mistar aus</small></label>
+                <label class="field-name" for="rulerOffsetSlider">Posisi pangkal benda di mistar<small>Geser jika tepi nol mistar aus</small></label>
                 <span id="rulerOffsetVal" class="value">0,0 cm</span>
               </div>
               <input id="rulerOffsetSlider" class="track" type="range" min="0" max="40" step="1" value="0">
-              <div class="range-end"><span>0,0 cm (titik nol)</span><span>2,0 cm</span><span>4,0 cm</span></div>
+              <div class="range-end"><span>0,0 cm</span><span>2,0 cm</span><span>4,0 cm</span></div>
             </div>
 
             <div class="field">
               <div class="field-row">
                 <label class="field-name" for="parallaxSlider">Sudut pandang mata (paralaks)<small>Arah pandang harus tegak lurus skala</small></label>
-                <span id="parallaxVal" class="value">0° (Tegak lurus)</span>
+                <span id="parallaxVal" class="value">0° (Tepat)</span>
               </div>
               <input id="parallaxSlider" class="track" type="range" min="-25" max="25" step="1" value="0">
               <div class="range-end"><span>−25° (Kiri)</span><span>0° (Tepat)</span><span>+25° (Kanan)</span></div>
@@ -128,10 +131,10 @@
                 <label class="field-name" for="caliperSlider">Bukaan rahang geser<small>Seret rahang di kanvas atau geser slider</small></label>
                 <span id="caliperPosVal" class="value">23,7 mm</span>
               </div>
-              <input id="caliperSlider" class="track" type="range" min="0" max="45" step="0.05" value="23.7">
+              <input id="caliperSlider" class="track" type="range" min="0" max="45" step="0.1" value="23.7">
               <div class="step-row">
-                <button class="step-btn" type="button" data-cal-step="-0.1">−0,1</button>
-                <button class="step-btn" type="button" data-cal-step="0.1">+0,1</button>
+                <button id="calStepDown" class="step-btn" type="button" data-cal-step="-1">−0,1</button>
+                <button id="calStepUp" class="step-btn" type="button" data-cal-step="1">+0,1</button>
                 <button class="step-btn accent" type="button" id="calClampBtn">Jepit Benda</button>
               </div>
             </div>
@@ -141,9 +144,9 @@
             <div class="field">
               <div class="field-row">
                 <label class="field-name" for="microSlider">Putaran selubung putar (poros geser)<small>1 putaran penuh = 0,50 mm (50 skala)</small></label>
-                <span id="microPosVal" class="value">5,78 mm</span>
+                <span id="microPosVal" class="value">23,70 mm</span>
               </div>
-              <input id="microSlider" class="track" type="range" min="0" max="25" step="0.01" value="5.78">
+              <input id="microSlider" class="track" type="range" min="0" max="25" step="0.01" value="23.70">
               <div class="step-row">
                 <button class="step-btn" type="button" data-mic-step="-0.01">−0,01</button>
                 <button class="step-btn" type="button" data-mic-step="0.01">+0,01</button>
@@ -157,7 +160,7 @@
           <div class="switch-row">
             <div>
               <div class="switch-title">Mode Latihan Baca Skala</div>
-              <div class="switch-sub">Sembunyikan angka hasil agar kamu bisa membaca skala sendiri lalu memeriksa jawaban.</div>
+              <div class="switch-sub">Sembunyikan angka hasil agar kamu membaca skala sendiri lalu memeriksa jawaban.</div>
             </div>
             <label class="switch" aria-label="Aktifkan mode latihan baca skala">
               <input id="m1QuizToggle" type="checkbox">
@@ -166,20 +169,20 @@
           </div>
 
           <div id="m1QuizBox" class="quiz-card hidden">
-            <div class="ctrl-title" style="font-size:13.5px">Masukkan hasil pembacaanmu</div>
+            <div class="ctrl-title">Masukkan hasil pembacaanmu</div>
             <div class="quiz-input-row">
               <input id="m1QuizInput" class="quiz-input" type="text" inputmode="decimal" placeholder="contoh: 23,7" aria-label="Jawaban pembacaan skala dalam milimeter">
               <span class="quiz-unit">mm</span>
-              <button id="m1QuizCheck" class="ghost-btn primary" type="button" style="min-height:38px">Periksa</button>
+              <button id="m1QuizCheck" class="ghost-btn primary" type="button">Periksa</button>
             </div>
-            <div id="m1QuizFeedback" class="quiz-feedback">Jepit benda terlebih dahulu, baca skala utama dan skala halus pada kaca pembesar, lalu ketik hasilnya dalam satuan mm.</div>
+            <div id="m1QuizFeedback" class="quiz-feedback"></div>
           </div>
         </div>
 
         <div id="ctrlMode2" class="ctrl-section hidden" role="tabpanel" aria-labelledby="tabMode2">
           <div class="ctrl-section">
             <h2 class="ctrl-title">1. Pilih Benda Uji</h2>
-            <p class="ctrl-sub">Pilih benda, lalu celupkan ke gelas ukur.</p>
+            <p class="ctrl-sub">Pilih benda beraturan (ukur dengan mistar) atau tak beraturan (celupkan ke air).</p>
             <div id="m2ObjectGrid" class="obj-grid"></div>
           </div>
 
@@ -189,8 +192,8 @@
             <h2 class="ctrl-title">2. Atur Gelas Ukur &amp; Air</h2>
             <div class="field">
               <div class="field-row">
-                <label class="field-name" for="waterVolSlider">Volume awal air (V₀)<small>Kapasitas gelas ukur 100 mL (NST 1 mL)</small></label>
-                <span id="waterVolVal" class="value">50 mL</span>
+                <label class="field-name" for="waterVolSlider">Volume awal air (V₀)<small>Kapasitas 100 mL · NST 1 mL</small></label>
+                <span id="waterVolVal" class="value">50,0 mL</span>
               </div>
               <input id="waterVolSlider" class="track" type="range" min="30" max="75" step="1" value="50">
               <div class="range-end"><span>30 mL</span><span>50 mL</span><span>75 mL</span></div>
@@ -199,9 +202,9 @@
             <div class="field">
               <span class="field-name">Posisi mata membaca meniskus</span>
               <div class="seg-row cols-3">
-                <button class="seg-btn" type="button" data-eye="-1" aria-pressed="false">Terlalu tinggi</button>
+                <button class="seg-btn" type="button" data-eye="1" aria-pressed="false">Terlalu tinggi</button>
                 <button class="seg-btn" type="button" data-eye="0" aria-pressed="true">Sejajar mata</button>
-                <button class="seg-btn" type="button" data-eye="1" aria-pressed="false">Terlalu rendah</button>
+                <button class="seg-btn" type="button" data-eye="-1" aria-pressed="false">Terlalu rendah</button>
               </div>
             </div>
 
@@ -215,7 +218,7 @@
           <div class="switch-row">
             <div>
               <div class="switch-title">Mode Latihan Hitung Volume</div>
-              <div class="switch-sub">Sembunyikan volume akhir benda; baca V₀ dan V₁ pada meniskus lalu hitung selisihnya.</div>
+              <div class="switch-sub">Sembunyikan V₁ dan volume akhir; baca dasar meniskus sendiri lalu hitung V₁ − V₀.</div>
             </div>
             <label class="switch" aria-label="Aktifkan mode latihan hitung volume">
               <input id="m2QuizToggle" type="checkbox">
@@ -224,13 +227,13 @@
           </div>
 
           <div id="m2QuizBox" class="quiz-card hidden">
-            <div class="ctrl-title" style="font-size:13.5px">Berapa volume benda (V₁ − V₀)?</div>
+            <div class="ctrl-title">Berapa volume benda (V₁ − V₀)?</div>
             <div class="quiz-input-row">
               <input id="m2QuizInput" class="quiz-input" type="text" inputmode="decimal" placeholder="contoh: 20,0" aria-label="Jawaban volume benda dalam mililiter atau sentimeter kubik">
-              <span class="quiz-unit">mL (cm³)</span>
-              <button id="m2QuizCheck" class="ghost-btn primary" type="button" style="min-height:38px">Periksa</button>
+              <span class="quiz-unit">mL</span>
+              <button id="m2QuizCheck" class="ghost-btn primary" type="button">Periksa</button>
             </div>
-            <div id="m2QuizFeedback" class="quiz-feedback">Catat V₀ sebelum benda dicelupkan, celupkan benda ke gelas ukur, baca dasar meniskus V₁ sejajar mata, lalu hitung V₁ − V₀.</div>
+            <div id="m2QuizFeedback" class="quiz-feedback"></div>
           </div>
         </div>
       </aside>
@@ -240,14 +243,13 @@
 
     <section class="lower" aria-label="Analisis metode dan persamaan pengukuran">
       <article class="panel info-box">
-        <h2 class="h2" id="analysisTitle">Cara Membaca &amp; Makna Ketelitian</h2>
-        <div id="analysisChips" class="chips"></div>
+        <h2 class="h2" id="analysisTitle">Prinsip Pengukuran</h2>
         <p id="analysisCopy" class="body-copy"></p>
         <div id="analysisInsight" class="insight"></div>
       </article>
 
       <article class="panel info-box">
-        <h2 class="h2" id="mathTitle">Perhitungan &amp; Pelaporan Hasil Ukur</h2>
+        <h2 class="h2" id="mathTitle">Pelaporan Hasil Ukur</h2>
         <div id="mathFormula" class="math"></div>
         <p id="mathNote" class="math-note"></p>
       </article>
