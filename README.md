@@ -4,15 +4,10 @@ Laboratorium virtual dan ruang eksplorasi berbasis HTML, CSS, dan JavaScript unt
 
 ## Simulasi yang Tersedia
 
-### 1. Lensa *Praecisio* & Perangkap Angka
+### 1. Lensa *Praecisio* & Abstraksi Ilmiah
 - File utama: [lensa-praecisio/index.html](lensa-praecisio/index.html)
-- Terhubung langsung ke **Subbab 1.1, 1.2, dan 1.3** buku *Unit 1 – Pengukuran dan Besaran*, dilengkapi **Misi Eksplorasi 3 langkah otomatis** di kedua mode untuk menguji dan membuka rangkuman kesimpulan Subbab 1.1 & 1.2.
-- **Mode 1 — Lensa *Praecisio*:** ilustrasi sederhana dan ramah pembaca non-sains atas empat bahan nyata (*Baja Karbon, Aluminium, Kayu Laminasi, Serat Karbon*) yang sifat nyatanya tetap sama. Geser **4 slider bobot nilai (`0%–100%`)** atau pilih **4 sudut pandang** (*Seimbang, Insinyur Pesawat, Kontraktor Hemat, Penjaga Lingkungan*) untuk melihat:
-  - Visualisasi **Lensa *Praecisio*** yang secara langsung memangkas aspek bernilai `0%` sementara sifat nyata bahan tetap ada;
-  - **Grafik batang peringkat pada acuan bersama (`#1`–`#4`, skor `0–100`)** yang bergeser otomatis dari Baja → Serat Karbon → Kayu tanpa mengubah data bahan;
-  - **Kotak Inspeksi Bahan** yang menampilkan keempat sifat nyata bahan yang diklik, memberi cap **`TERPANGKAS`** pada sifat berslider `0%`, serta menegaskan **batas bukti skor**.
-- **Mode 2 — Perangkap Angka (Hukum Goodhart):** perbandingan visual berdampingan antara **Hasil Pengukuran (Laporan)** dan **Kondisi Nyata (Lapangan)** pada tiga kasus nyata (**Uji Emisi Mobil**, **Ujian Fisika**, dan **Target Jumlah Buku**). Bandingkan **Tanpa Ukur (0%)**, **Umpan Balik Sehat (20%)**, **Dikejar Target (55%)**, dan **Target Ekstrem (90%)**, lalu aktifkan **Tampilkan Kondisi Nyata** (atau klik panel penutup langsung di layar) untuk membuktikan mengapa pengukuran jujur bermanfaat (`58 → 93`) sekaligus mengapa satu angka tunggal dapat menipu (`94` di laporan vs. `34` di lapangan).
-- Dilengkapi putar otomatis / demo perbandingan 5 tahap, reset, inspeksi interaktif, tautan cepat `?mode=2`, dan ekspor gambar PNG.
+- **Mode 1 — Lensa *Praecisio* (Mangga & Neraca):** uji tiga mangga (A = 149 g, B = 153 g, C = 156 g) terhadap syarat dapur minimal 150 g dan daging cukup padat. Bandingkan neraca **Kasar (10 g, ±5 g)** vs. **Teliti (1 g, ±0,5 g)** beserta pita ketidakpastiannya, lalu aktifkan **Uji Tekan & Mutu Buah** untuk melihat langsung sifat fisik yang dipangkas oleh neraca.
+- **Mode 2 — Abstraksi Ilmiah (Taman → Model Gaya):** ikuti tiga tingkat abstraksi (*1. Adegan Utuh → 2. Fokus Objek → 3. Model Gaya*) pada tiga peristiwa taman (*Burung di Dahan, Timbangan Pegas, Jungkat-jungkit*), lengkap dengan perbandingan apa yang dipertahankan vs. dipangkas, diagram gaya bebas, skema fisik, dan slider besaran interaktif.
 
 ### 2. Alat Ukur Panjang & Volume
 - File utama: [alat-ukur-panjang-volume/index.html](alat-ukur-panjang-volume/index.html)
@@ -25,7 +20,7 @@ Setiap simulasi ditempatkan pada subfolder tersendiri dan ditautkan pada [halama
 
 | No. | Modul Simulasi | Subfolder | Posisi Subbab | Status |
 | :-: | :--- | :--- | :--- | :--- |
-| 01 | **Lensa *Praecisio* & Perangkap Angka** | [lensa-praecisio/](lensa-praecisio/index.html) | 1.1, 1.2 & 1.3 | **Tersedia** |
+| 01 | **Lensa *Praecisio* & Abstraksi Ilmiah** | [lensa-praecisio/](lensa-praecisio/index.html) | 1.1 & 1.2 | **Tersedia** |
 | 02 | **Alat Ukur Panjang & Volume** | [alat-ukur-panjang-volume/](alat-ukur-panjang-volume/index.html) | 1.1 & 1.3.5 | **Tersedia** |
 | 03 | **Mikroskop Sehelai Rumput** | `mikroskop-rumput/` | 1.3.2 & 1.3.5 | Segera hadir |
 | 04 | **Pasar Renaisans vs. Kota Standar** | `pasar-renaisans/` | 1.3.3 | Segera hadir |
