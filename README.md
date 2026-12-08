@@ -14,20 +14,14 @@ Laboratorium virtual dan ruang eksplorasi berbasis HTML, CSS, dan JavaScript unt
 - **Mode 1 — Alat Ukur Panjang:** eksperimen interaktif membandingkan **Mistar (NST 1 mm)**, **Jangka Sorong (nonius 0,1 mm / 0,05 mm)**, dan **Mikrometer Sekrup (NST 0,01 mm)** pada 5 benda uji nyata + benda acak. Dilengkapi seret rahang/poros langsung di kanvas, **Kaca Pembesar Skala**, uji **kesalahan paralaks**, pelaporan ketidakpastian setengah skala terkecil ($\pm \tfrac{1}{2}\text{ NST}$), dan **Mode Latihan Baca Skala** dengan koreksi otomatis.
 - **Mode 2 — Volume dengan Gelas Ukur:** membandingkan **benda beraturan** (*Kubus Aluminium, Balok Kuningan, Silinder Tembaga* — dapat diukur dengan mistar lalu diverifikasi di gelas ukur) dan **benda tak beraturan** (*Batu Andesit, Kunci Logam, Bongkahan Mineral* — diukur lewat **metode perpindahan air**, $V_{\text{benda}} = V_1 - V_0$). Dilengkapi seret-dan-celup benda ke gelas ukur 100 mL, **Pembesar Meniskus Cekung**, uji sudut pandang mata (paralaks meniskus), deteksi luapan $> 100\text{ mL}$, dan **Mode Latihan Hitung Volume**.
 
-## Ruang Simulasi yang Direncanakan
+## Daftar Modul Aktif
 
-Setiap simulasi ditempatkan pada subfolder tersendiri dan ditautkan pada [halaman utama](index.html):
+Setiap simulasi ditempatkan pada subfolder tersendiri dan ditautkan langsung pada [halaman utama](index.html):
 
-| No. | Modul Simulasi | Subfolder | Posisi Subbab | Status |
-| :-: | :--- | :--- | :--- | :--- |
-| 01 | **Lensa *Praecisio* & Abstraksi Ilmiah** | [lensa-praecisio/](lensa-praecisio/index.html) | 1.1 & 1.2 | **Tersedia** |
-| 02 | **Alat Ukur Panjang & Volume** | [alat-ukur-panjang-volume/](alat-ukur-panjang-volume/index.html) | 1.1 & 1.3.5 | **Tersedia** |
-| 03 | **Mikroskop Sehelai Rumput** | `mikroskop-rumput/` | 1.3.2 & 1.3.5 | Segera hadir |
-| 04 | **Pasar Renaisans vs. Kota Standar** | `pasar-renaisans/` | 1.3.3 | Segera hadir |
-| 05 | **Lab Termometer Hasok Chang** | `termometer-chang/` | 1.3.3 & 1.3.2 | Segera hadir |
-| 06 | **Misi Eratosthenes: Uji Model & Galat** | `misi-eratosthenes/` | 1.3.3 | Segera hadir |
-| 07 | **Krisis *Le Grand K* & Jaringan SI 2019** | `jaringan-si-2019/` | 1.3.4 | Segera hadir |
-| 08 | **Detektif Ketidakpastian & Toleransi** | `detektif-ketidakpastian/` | 1.3.5 | Segera hadir |
+| No. | Modul Simulasi | Subfolder | Posisi Subbab |
+| :-: | :--- | :--- | :--- |
+| 01 | **Lensa *Praecisio* & Abstraksi Ilmiah** | [lensa-praecisio/](lensa-praecisio/index.html) | 1.1 & 1.2 |
+| 02 | **Alat Ukur Panjang & Volume** | [alat-ukur-panjang-volume/](alat-ukur-panjang-volume/index.html) | 1.1 & 1.3.5 |
 
 ## Publikasi dengan GitHub Pages
 
