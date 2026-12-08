@@ -3089,12 +3089,11 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
     }
   };
   const instructions = {
-    1:['Penimbangan awal', 'Pilih satu mangga untuk menimbangnya. Bandingkan rentang massa yang ditunjukkan dengan batas pesanan. Catat keputusan untuk tiap buah. Tampilkan satu bacaan dalam g dan kg untuk membandingkan nilainya.'],
+    1:['Penimbangan awal', 'Pilih satu mangga untuk menimbangnya. Bandingkan rentang massa yang ditunjukkan dengan batas pesanan. Catat keputusan untuk tiap buah. Coba ganti satuan dari g ke kg untuk membandingkan dua bacaan dari massa yang sama.'],
     2:['Timbang ulang', 'Pilih resolusi 1 g, lalu pilih kembali tiap mangga untuk menimbangnya. Bandingkan bacaan baru dengan catatan pada resolusi 10 g sebelum mencatat keputusanmu.'],
     3:['Pesanan dapur', 'Dapur kini juga meminta mangga yang dagingnya cukup padat untuk diiris. Pilih satu mangga. Gunakan bacaan massa dan pengamatan yang relevan untuk memutuskan apakah buah itu bisa dikirim.']
   };
   const messages = {
-    1:'Catat keputusan untuk ketiga mangga dan tampilkan satu bacaan dalam kg untuk melanjutkan.',
     2:'Timbang ketiga mangga pada resolusi 1 g dan catat keputusan untuk tiap buah.',
     3:'Catat keputusan akhir untuk setiap mangga agar kamu bisa meninjau buktinya.'
   };
@@ -3120,7 +3119,7 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
   const currentVerdict = () => state.stage === 3 ? note()?.order : note()?.[currentSlot()]?.verdict;
   const setStatus = (text = '') => { get('feedback').textContent = text; };
   const complete = () => {
-    if (state.stage === 1) return state.usedKg && state.notes.every(n => n.coarse?.verdict);
+    if (state.stage === 1) return state.notes.every(n => n.coarse?.verdict);
     if (state.stage === 2) return state.notes.every(n => n.fine?.verdict);
     return state.notes.every(n => n.order && n.order !== 'hold');
   };
@@ -3148,7 +3147,7 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
   });
 
   function start() {
-    state = {stage:1, unlocked:1, index:null, unit:'g', resolution:10, usedKg:false,
+    state = {stage:1, unlocked:1, index:null, unit:'g', resolution:10,
       notes: fruits.map(() => ({checks:new Map()}))};
     goTo(1, false);
   }
@@ -3212,7 +3211,6 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
       plot.style.setProperty('--ml-cutoff', percent(cutoff));
       get('range-copy').textContent = 'Pita hijau menunjukkan rentang massa yang mungkin, dari ' + format(low, step, true) +
         ' hingga kurang dari ' + format(high, step, true) + '. Garis tegak menandai batas ' + format(cutoff, step) + '.';
-      if (state.stage === 1 && state.unit === 'kg') state.usedKg = true;
     }
   }
 
@@ -3290,7 +3288,14 @@ body[data-lens-mode="mango"] #pageLead { display: none; }
     const done = complete();
     get('next').disabled = !done;
     get('next').textContent = state.stage === 3 ? 'Tinjau bukti' : 'Lanjut';
-    get('progress').textContent = done ? 'Catatan tahap ini sudah lengkap.' : messages[state.stage];
+    if (state.stage === 1) {
+      const recorded = state.notes.filter(n => n.coarse?.verdict).length;
+      get('progress').textContent = done
+        ? 'Ketiga keputusan tercatat. Pilih Lanjut untuk menimbang ulang.'
+        : recorded + ' dari 3 keputusan tercatat. Catat keputusan untuk setiap mangga agar bisa melanjutkan.';
+    } else {
+      get('progress').textContent = done ? 'Catatan tahap ini sudah lengkap.' : messages[state.stage];
+    }
   }
 
   function submitMass(choice) {
