@@ -69,8 +69,8 @@ function syncUI() {
   canvas.classList.toggle('mode2-canvas', !m1);
 
   $('pageLead').textContent = m1
-    ? 'Bandingkan cara kerja dan ketelitian mistar, jangka sorong, dan mikrometer sekrup pada benda yang sama. Amati skala utama, skala halus, serta pengaruh paralaks.'
-    : 'Bandingkan pengukuran volume benda beraturan (menggunakan mistar) dan benda tak beraturan menggunakan gelas ukur berisi air melalui metode perpindahan air.';
+    ? 'Bandingkan ketelitian mistar, jangka sorong, dan mikrometer sekrup pada benda yang sama.'
+    : 'Bandingkan pengukuran volume benda beraturan (mistar) dan benda tak beraturan (perpindahan air).';
 
   buildObjectButtons();
   if (m1) syncMode1UI();
@@ -89,36 +89,36 @@ function syncMode1UI() {
   pill.classList.remove('is-amber', 'is-warn');
 
   if (state.tool === 'ruler') {
-    $('stageTitle').textContent = 'Mistar · Skala Milimeter & Paralaks';
+    $('stageTitle').textContent = 'Mistar · NST 1 mm';
     $('primaryActionBtn').textContent = 'Tegak Lurus (0°)';
     if (rd.hasParallax) { pill.classList.add('is-warn'); pill.textContent = `Paralaks ${state.parallaxDeg > 0 ? '+' : ''}${state.parallaxDeg}°`; }
-    else pill.textContent = 'Pandangan 0° (Tepat)';
+    else pill.textContent = 'Pandangan 0°';
     $('rulerOffsetSlider').value = String(state.rulerOffsetMm);
     $('rulerOffsetVal').textContent = `${fmt(state.rulerOffsetMm / 10, 1)} cm`;
     $('parallaxSlider').value = String(state.parallaxDeg);
-    $('parallaxVal').textContent = state.parallaxDeg === 0 ? '0° (Tegak lurus)' : `${state.parallaxDeg > 0 ? '+' : ''}${state.parallaxDeg}°`;
-    $('diagramHelp').innerHTML = '<span><strong>Interaksi:</strong> Seret benda di atas mistar untuk menguji pembacaan selisih <em>x</em>₂ − <em>x</em>₁, dan ubah sudut mata untuk melihat kesalahan paralaks.</span>';
+    $('parallaxVal').textContent = state.parallaxDeg === 0 ? '0° (Tepat)' : `${state.parallaxDeg > 0 ? '+' : ''}${state.parallaxDeg}°`;
+    $('diagramHelp').innerHTML = '<span><strong>Cara uji:</strong> Seret benda di atas mistar (uji <em>x</em>₂ − <em>x</em>₁) dan geser sudut mata untuk melihat efek paralaks.</span>';
   } else if (state.tool === 'caliper') {
-    $('stageTitle').textContent = `Jangka Sorong · Nonius ${fmt(state.vernierRes, state.vernierRes === 0.1 ? 1 : 2)} mm`;
+    $('stageTitle').textContent = `Jangka Sorong · ${fmt(state.vernierRes, state.vernierRes === 0.1 ? 1 : 2)} mm`;
     $('primaryActionBtn').textContent = 'Jepit Benda';
-    if (rd.clamped) pill.textContent = '✓ Menjepit benda';
-    else { pill.classList.add('is-amber'); pill.textContent = 'Rahang masih longgar'; }
+    if (rd.clamped) pill.textContent = '✓ Terjepit';
+    else { pill.classList.add('is-amber'); pill.textContent = 'Rahang longgar'; }
     document.querySelectorAll('[data-vernier]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.vernier) === state.vernierRes)));
     $('caliperSlider').min = String(obj.trueMm);
     $('caliperSlider').step = String(state.vernierRes);
     $('caliperSlider').value = String(Math.max(obj.trueMm, state.caliperMm));
     $('caliperPosVal').textContent = state.m1Quiz ? 'Tersembunyi' : `${fmt(rd.readingMm, rd.dec)} mm`;
-    $('diagramHelp').innerHTML = '<span><strong>Interaksi:</strong> Seret rahang geser langsung pada kanvas hingga menjepit benda, lalu amati garis nonius yang berimpit pada Kaca Pembesar.</span>';
+    $('diagramHelp').innerHTML = '<span><strong>Cara uji:</strong> Seret rahang geser hingga menjepit benda, lalu baca SU dan garis nonius berimpit di Kaca Pembesar.</span>';
   } else {
-    $('stageTitle').textContent = 'Mikrometer Sekrup · Resolusi 0,01 mm';
+    $('stageTitle').textContent = 'Mikrometer Sekrup · 0,01 mm';
     $('primaryActionBtn').textContent = 'Rapatkan Ratchet';
-    if (rd.clamped) pill.textContent = '✓ Ratchet klik (ideal)';
-    else { pill.classList.add('is-amber'); pill.textContent = 'Poros belum rapat'; }
+    if (rd.clamped) pill.textContent = '✓ Ratchet klik';
+    else { pill.classList.add('is-amber'); pill.textContent = 'Poros longgar'; }
     const minMic = Math.min(25, obj.trueMm);
     $('microSlider').min = String(minMic);
     $('microSlider').value = String(Math.max(minMic, state.microMm));
     $('microPosVal').textContent = state.m1Quiz ? 'Tersembunyi' : `${fmt(rd.readingMm, 2)} mm`;
-    $('diagramHelp').innerHTML = '<span><strong>Interaksi:</strong> Seret selubung putar ke kiri hingga menyentuh benda (klik ratchet), lalu jumlahkan skala selubung dan skala putar.</span>';
+    $('diagramHelp').innerHTML = '<span><strong>Cara uji:</strong> Seret selubung putar ke kiri sampai menyentuh benda, lalu jumlahkan skala selubung + skala putar.</span>';
   }
 
   $('m1QuizToggle').checked = state.m1Quiz;
@@ -155,46 +155,46 @@ function syncMode1UI() {
     </div>
   `).join('');
 
-  // Lower explanatory panels
+  // Lower explanatory panels (concise, crystal clear)
   if (state.tool === 'ruler') {
-    $('analysisTitle').textContent = 'Prinsip Pengukuran dengan Mistar';
-    $('analysisChips').innerHTML = '<span class="chip">NST = 1 mm</span><span class="chip amber">Batas baca ±0,5 mm</span><span class="chip">Uji paralaks</span>';
-    $('analysisCopy').textContent = 'Mistar mengukur panjang secara langsung melalui selisih posisi kedua tepi benda pada skala sentimeter dan milimeter. Jika tepi nol mistar aus, benda dapat diletakkan di sembarang tanda (misalnya 2,0 cm) lalu panjangnya diperoleh dari selisih x₂ − x₁.';
+    $('analysisTitle').textContent = 'Cara Baca Mistar';
+    $('analysisChips').innerHTML = '<span class="chip">NST 1 mm</span><span class="chip amber">±0,5 mm</span><span class="chip">Uji paralaks</span>';
+    $('analysisCopy').textContent = 'Panjang benda adalah selisih posisi kedua ujungnya (x₂ − x₁). Pandang skala tepat tegak lurus (0°) agar bacaan tidak bergeser.';
     $('analysisInsight').className = rd.hasParallax ? 'insight warn' : 'insight';
     $('analysisInsight').innerHTML = `<span class="insight-mark">${rd.hasParallax ? '!' : 'i'}</span><span>${rd.hasParallax
-      ? 'Kesalahan paralaks terjadi karena mata memandang miring terhadap celah benda dan skala mistar, sehingga angka bacaan bergeser dari ukuran sebenarnya. Posisikan sudut mata pada 0° (tegak lurus).'
-      : 'Bandingkan benda yang sama (misalnya Kawat Tembaga 1,63 mm atau Keping Aluminium 23,70 mm) di mistar, jangka sorong, dan mikrometer untuk melihat mengapa rincian alat harus disesuaikan dengan tujuan pengukuran.'}</span>`;
-    $('mathTitle').textContent = 'Laporan Hasil Ukur Mistar';
+      ? 'Sudut mata miring menyebabkan kesalahan paralaks sehingga angka bacaan meleset. Kembalikan sudut pandang ke 0°.'
+      : 'Uji benda tipis seperti Kawat Tembaga (1,63 mm) di mistar, jangka sorong, lalu mikrometer untuk melihat bedanya ketelitian.'}</span>`;
+    $('mathTitle').textContent = 'Hasil Ukur Mistar';
     $('mathFormula').textContent = state.m1Quiz
-      ? 'L = (x₂ − x₁) ± ½ NST'
+      ? 'L = (x₂ − x₁) ± 0,5 mm'
       : `L = (${fmt(rd.endMm, 0)} − ${fmt(rd.startMm, 0)}) mm = (${fmt(rd.readingMm, 0)} ± 0,5) mm`;
-    $('mathNote').textContent = 'Pembacaan mistar hanya dapat dibedakan hingga kelipatan 1 mm; selisih di bawah 0,5 mm tidak dapat dipastikan tanpa alat yang resolusinya lebih halus.';
+    $('mathNote').textContent = 'Ketidakpastian mistar adalah setengah skala terkecil (±0,5 mm).';
   } else if (state.tool === 'caliper') {
-    $('analysisTitle').textContent = 'Cara Membaca Jangka Sorong (Skala Nonius)';
-    $('analysisChips').innerHTML = `<span class="chip">NST = ${fmt(rd.nst, rd.dec)} mm</span><span class="chip amber">Batas baca ±${fmt(rd.unc, rd.dec + 1)} mm</span><span class="chip">Rahang luar</span>`;
-    $('analysisCopy').textContent = 'Jangka sorong memanfaatkan perbedaan jarak skala utama dan skala nonius. Pada nonius 10 bagian, panjang 10 skala nonius sama dengan 9 mm, sehingga tiap skala nonius lebih pendek 0,1 mm dari 1 mm skala utama. Garis nonius yang paling berimpit menunjukkan pecahan milimeternya.';
+    $('analysisTitle').textContent = 'Cara Baca Jangka Sorong';
+    $('analysisChips').innerHTML = `<span class="chip">NST ${fmt(rd.nst, rd.dec)} mm</span><span class="chip amber">±${fmt(rd.unc, rd.dec + 1)} mm</span>`;
+    $('analysisCopy').textContent = 'Catat skala utama (SU) tepat di kiri angka 0 nonius, lalu tambahkan garis nonius yang paling lurus berimpit × NST.';
     $('analysisInsight').className = rd.clamped ? 'insight' : 'insight warn';
     $('analysisInsight').innerHTML = `<span class="insight-mark">${rd.clamped ? '✓' : '!'}</span><span>${rd.clamped
-      ? 'Rahang geser sudah menjepit benda dengan rapat. Perhatikan bagaimana Kaca Pembesar memudahkan identifikasi garis skala utama di kiri nol nonius dan satu garis nonius yang tepat lurus.'
-      : 'Rahang geser masih belum menyentuh benda — angka yang terbaca saat ini adalah bukaan rahang, bukan ukuran benda. Seret rahang ke kiri atau tekan Jepit Benda.'}</span>`;
-    $('mathTitle').textContent = 'Perhitungan Skala Utama + Nonius';
+      ? 'Rahang sudah rapat. Lihat sorotan hijau (SU) dan cokelat (garis berimpit) pada Kaca Pembesar.'
+      : 'Rahang masih longgar — klik Jepit Benda atau seret rahang ke kiri sebelum mencatat bacaan.'}</span>`;
+    $('mathTitle').textContent = 'Perhitungan SU + Nonius';
     $('mathFormula').textContent = state.m1Quiz
       ? 'L = SU + (garis berimpit × NST)'
       : `L = ${rd.su} mm + (${rd.snIndex} × ${fmt(rd.nst, rd.dec)} mm) = (${fmt(rd.readingMm, rd.dec)} ± ${fmt(rd.unc, rd.dec + 1)}) mm`;
-    $('mathNote').textContent = 'Dalam praktik laboratorium, pastikan pula rahang dirapatkan ke nol sebelum mengukur untuk memeriksa apakah terdapat kesalahan titik nol (zero error).';
+    $('mathNote').textContent = 'Nonius 20 skala (0,05 mm) dua kali lebih rinci daripada nonius 10 skala (0,1 mm).';
   } else {
-    $('analysisTitle').textContent = 'Cara Membaca Mikrometer Sekrup';
-    $('analysisChips').innerHTML = '<span class="chip">NST = 0,01 mm</span><span class="chip amber">Batas baca ±0,005 mm</span><span class="chip">Ulir presisi 0,5 mm</span>';
-    $('analysisCopy').textContent = 'Ulir presisi mikrometer maju tepat 0,50 mm dalam satu putaran penuh selubung putar yang terbagi menjadi 50 skala, sehingga satu skala putar mewakili 0,01 mm. Periksa baik garis atas (kelipatan 1 mm) maupun garis bawah (tambahan 0,5 mm) yang terlihat di kiri tepi selubung putar.';
+    $('analysisTitle').textContent = 'Cara Baca Mikrometer Sekrup';
+    $('analysisChips').innerHTML = '<span class="chip">NST 0,01 mm</span><span class="chip amber">±0,005 mm</span>';
+    $('analysisCopy').textContent = 'Baca garis selubung paling kanan (atas = 1 mm, bawah = +0,5 mm), lalu tambahkan garis skala putar yang sejajar sumbu mendatar × 0,01 mm.';
     $('analysisInsight').className = rd.clamped ? 'insight' : 'insight warn';
     $('analysisInsight').innerHTML = `<span class="insight-mark">${rd.clamped ? '✓' : '!'}</span><span>${rd.clamped
-      ? 'Pemutar ratchet menjaga gaya tekan tetap konstan agar benda tipis tidak tertekan berlebihan dan ulir tidak rusak. Mikrometer ideal untuk ketebalan atau diameter kecil (≤ 25 mm).'
-      : 'Poros geser belum menyentuh permukaan benda. Putar/seret selubung putar ke kiri atau klik Rapatkan Ratchet agar pembacaan sesuai ukuran benda.'}</span>`;
-    $('mathTitle').textContent = 'Perhitungan Selubung + Skala Putar';
+      ? 'Ratchet menjaga tekanan tetap stabil. Ideal untuk ketebalan tipis atau diameter kecil (≤ 25 mm).'
+      : 'Poros belum menyentuh benda — klik Rapatkan Ratchet atau seret selubung putar ke kiri.'}</span>`;
+    $('mathTitle').textContent = 'Perhitungan Selubung + Putar';
     $('mathFormula').textContent = state.m1Quiz
-      ? 'L = Skala Selubung + (Skala Putar × 0,01 mm)'
+      ? 'L = Selubung + (Skala Putar × 0,01 mm)'
       : `L = ${fmt(rd.sleeveMm, 2)} mm + (${rd.thimbleDiv} × 0,01 mm) = (${fmt(rd.readingMm, 2)} ± 0,005) mm`;
-    $('mathNote').textContent = 'Karena ketidakpastiannya ±0,005 mm (tiga angka di belakang koma), penulisan hasil harus menjaga jumlah tempat desimal yang konsisten dengan ketelitian alat.';
+    $('mathNote').textContent = 'Satu putaran penuh selubung (50 skala) menggeser poros tepat 0,50 mm.';
   }
 }
 
@@ -204,22 +204,20 @@ function syncMode2UI() {
   document.querySelectorAll('[data-volcat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.volcat === state.volCat)));
   document.querySelectorAll('[data-eye]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.eye) === state.eyeMode)));
 
-  $('stageTitle').textContent = obj.category === 'regular'
-    ? `Uji Volume · ${obj.name} (Mistar vs. Gelas Ukur)`
-    : `Uji Volume · ${obj.name} (Perpindahan Air)`;
+  $('stageTitle').textContent = `Volume · ${obj.name}`;
   $('primaryActionBtn').textContent = state.dipped ? '↑ Angkat Benda' : '↓ Celupkan Benda';
-  $('dipToggleBtn').textContent = state.dipped ? '↑ Angkat Benda dari Air' : '↓ Celupkan Benda ke Air';
+  $('dipToggleBtn').textContent = state.dipped ? '↑ Angkat dari Air' : '↓ Celupkan ke Air';
 
   const pill = $('stagePill');
   pill.classList.remove('is-amber', 'is-warn');
   if (rd.overflow) { pill.classList.add('is-warn'); pill.textContent = '⚠ Meluap > 100 mL'; }
   else if (state.eyeMode !== 0) { pill.classList.add('is-amber'); pill.textContent = '⚠ Paralaks meniskus'; }
-  else if (state.dipped) pill.textContent = '✓ Benda tercelup penuh';
+  else if (state.dipped) pill.textContent = '✓ Tercelup penuh';
   else pill.textContent = 'Siap dicelupkan';
 
   $('waterVolSlider').value = String(state.waterV0);
   $('waterVolVal').textContent = `${state.waterV0} mL`;
-  $('diagramHelp').innerHTML = '<span><strong>Interaksi:</strong> Seret benda dari meja kiri langsung masuk ke mulut gelas ukur (atau klik <strong>Celupkan Benda</strong>), lalu amati dasar <strong>meniskus cekung</strong> sejajar mata.</span>';
+  $('diagramHelp').innerHTML = '<span><strong>Cara uji:</strong> Seret benda ke mulut gelas ukur (atau klik <strong>Celupkan Benda</strong>), lalu baca dasar meniskus sejajar mata.</span>';
 
   $('m2QuizToggle').checked = state.m2Quiz;
   $('m2QuizBox').classList.toggle('hidden', !state.m2Quiz);
@@ -275,23 +273,23 @@ function syncMode2UI() {
   const insWarn = rd.overflow || state.eyeMode !== 0;
   $('analysisInsight').className = insWarn ? 'insight warn' : 'insight';
   $('analysisInsight').innerHTML = `<span class="insight-mark">${insWarn ? '!' : 'i'}</span><span>${rd.overflow
-    ? 'Permukaan air melewati batas skala 100 mL sehingga pembacaan V₁ tidak sah. Turunkan volume awal air V₀ (misalnya ke 50 mL) lalu amati kembali.'
+    ? 'Air meluap melewati batas 100 mL! Turunkan volume awal V₀ agar kenaikan air terbaca utuh.'
     : (state.eyeMode !== 0
-      ? 'Posisi mata yang terlalu tinggi atau terlalu rendah menimbulkan paralaks pada meniskus cekung. Arahkan pandangan tepat sejajar dasar lengkungan meniskus air.'
-      : 'Air bersifat menempel pada dinding kaca (adhesi > kohesi) sehingga membentuk meniskus cekung. Volume yang benar selalu dibaca pada titik terbawah lengkungan meniskus sejajar mata, dengan syarat benda tenggelam seluruhnya dan tidak larut dalam air.')}</span>`;
+      ? 'Posisi mata miring menyebabkan paralaks pada meniskus cekung. Sejajarkan mata dengan dasar lengkungan air.'
+      : 'Selalu baca titik terbawah lengkungan meniskus sejajar mata, dengan syarat benda tenggelam penuh dan tidak larut.')}</span>`;
 
-  $('mathTitle').textContent = 'Rumus & Hasil Pengukuran Volume';
+  $('mathTitle').textContent = 'Perhitungan Volume';
   if (state.m2Quiz) {
     $('mathFormula').innerHTML = 'V<sub>benda</sub> = V<sub>1</sub> − V<sub>0</sub> &nbsp;(1 mL = 1 cm³)';
-    $('mathNote').textContent = 'Baca nilai V₀ sebelum pencelupan dan V₁ setelah benda tenggelam penuh pada pembesar meniskus, lalu kurangkan keduanya.';
+    $('mathNote').textContent = 'Baca V₀ sebelum dicelupkan dan V₁ setelah benda tenggelam, lalu kurangkan keduanya.';
   } else if (obj.category === 'regular') {
-    $('mathFormula').innerHTML = `${obj.formulaText}<br>V<sub>gelas ukur</sub> = V<sub>1</sub> − V<sub>0</sub> = ${state.dipped && !rd.overflow ? `${fmt(rd.readV1, 1)} − ${fmt(rd.v0, 0)} = ${fmt(rd.measuredDelta, 1)} mL` : '(celupkan benda untuk uji)'}`;
-    $('mathNote').textContent = 'Perhatikan kesetaraan satuan 1 mL = 1 cm³: hasil pengukuran geometris dengan mistar dan metode perpindahan air pada gelas ukur saling menguatkan bila keduanya bebas paralaks.';
+    $('mathFormula').innerHTML = `${obj.formulaText}<br>V<sub>gelas ukur</sub> = V<sub>1</sub> − V<sub>0</sub> = ${state.dipped && !rd.overflow ? `${fmt(rd.readV1, 1)} − ${fmt(rd.v0, 0)} = ${fmt(rd.measuredDelta, 1)} mL` : '(belum dicelupkan)'}`;
+    $('mathNote').textContent = 'Karena 1 mL = 1 cm³, hasil mistar dan gelas ukur saling menguatkan bila dibaca tanpa paralaks.';
   } else {
     $('mathFormula').innerHTML = state.dipped && !rd.overflow
-      ? `V<sub>benda</sub> = V<sub>1</sub> − V<sub>0</sub> = ${fmt(rd.readV1, 1)} mL − ${fmt(rd.v0, 0)} mL = ${fmt(rd.measuredDelta, 1)} mL = ${fmt(rd.measuredDelta, 1)} cm³`
-      : `V<sub>benda</sub> = V<sub>1</sub> − V<sub>0</sub> &nbsp;(saat ini V<sub>0</sub> = ${fmt(rd.v0, 0)} mL — celupkan benda)`;
-    $('mathNote').textContent = 'Dengan metode perpindahan air, zat padat tak beraturan yang tenggelam penuh memindahkan volume air tepat sebesar volumenya sendiri.';
+      ? `V<sub>benda</sub> = V<sub>1</sub> − V<sub>0</sub> = ${fmt(rd.readV1, 1)} − ${fmt(rd.v0, 0)} = ${fmt(rd.measuredDelta, 1)} mL (${fmt(rd.measuredDelta, 1)} cm³)`
+      : `V<sub>benda</sub> = V<sub>1</sub> − V<sub>0</sub> &nbsp;(V<sub>0</sub> = ${fmt(rd.v0, 0)} mL)`;
+    $('mathNote').textContent = 'Benda yang tenggelam penuh memindahkan volume air tepat sebesar volumenya sendiri.';
   }
 }
 

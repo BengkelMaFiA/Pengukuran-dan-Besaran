@@ -23,7 +23,7 @@
       <div class="header-copy">
         <div class="eyebrow" id="pageEyebrow">02 · LABORATORIUM PENGUKURAN FISIS</div>
         <h1>Alat Ukur <span>Panjang &amp; Volume</span></h1>
-        <p class="lead" id="pageLead">Bandingkan ketelitian mistar, jangka sorong, dan mikrometer sekrup pada benda nyata, lalu selidiki pengukuran volume zat padat beraturan maupun tak beraturan menggunakan gelas ukur berisi air.</p>
+        <p class="lead" id="pageLead">Bandingkan ketelitian mistar, jangka sorong, dan mikrometer sekrup, lalu uji volume benda beraturan dan tak beraturan dengan gelas ukur.</p>
       </div>
       <div class="mode-bar" role="tablist" aria-label="Pilih mode laboratorium">
         <button id="tabMode1" class="mode-btn" type="button" role="tab" aria-selected="true" aria-controls="ctrlMode1">Mode 1 · Alat Ukur Panjang</button>
@@ -53,12 +53,12 @@
       <span class="strip-label">Bandingkan metode ukur:</span>
       <div class="strip-grid cols-2">
         <button class="strip-btn" type="button" data-volcat="regular" aria-pressed="true">
-          <span class="strip-btn-title">Benda Beraturan (Bisa Diukur Mistar)</span>
-          <span class="strip-btn-sub">Hitung volume geometri dari mistar, lalu uji kecocokannya di gelas ukur</span>
+          <span class="strip-btn-title">Benda Beraturan (Mistar &amp; Gelas Ukur)</span>
+          <span class="strip-btn-sub">Hitung dengan mistar, lalu cocokkan di gelas ukur</span>
         </button>
         <button class="strip-btn" type="button" data-volcat="irregular" aria-pressed="false">
           <span class="strip-btn-title">Benda Tak Beraturan (Perpindahan Air)</span>
-          <span class="strip-btn-sub">Bentuk tidak seragam — ukur langsung lewat kenaikan permukaan air (V₁ − V₀)</span>
+          <span class="strip-btn-sub">Ukur langsung lewat kenaikan air (V₁ − V₀)</span>
         </button>
       </div>
     </nav>
@@ -88,7 +88,7 @@
         <div id="ctrlMode1" class="ctrl-section" role="tabpanel" aria-labelledby="tabMode1">
           <div class="ctrl-section">
             <h2 class="ctrl-title">1. Pilih Benda Uji</h2>
-            <p class="ctrl-sub">Uji benda yang sama pada ketiga alat untuk membandingkan resolusinya.</p>
+            <p class="ctrl-sub">Pilih benda lalu bandingkan ketelitian ketiga alat.</p>
             <div id="m1ObjectGrid" class="obj-grid"></div>
           </div>
 
@@ -179,7 +179,7 @@
         <div id="ctrlMode2" class="ctrl-section hidden" role="tabpanel" aria-labelledby="tabMode2">
           <div class="ctrl-section">
             <h2 class="ctrl-title">1. Pilih Benda Uji</h2>
-            <p class="ctrl-sub">Pilih benda beraturan (ukur dengan mistar) atau benda tak beraturan (celupkan ke air).</p>
+            <p class="ctrl-sub">Pilih benda, lalu celupkan ke gelas ukur.</p>
             <div id="m2ObjectGrid" class="obj-grid"></div>
           </div>
 
