@@ -610,7 +610,7 @@ body[data-lens-mode="abstract"] { background: #f6f6f6; color: #1b1b1b; }
   </section>
   <details class="sk-model">
     <summary>Tentang gambar dan model</summary>
-    <p>Sketsa taman dibuat dengan ImageGen. Sketsa objek dan diagram disusun untuk kegiatan ini. Model memakai g = 9,81 m/s². Panjang panah gaya sebanding dengan besar gayanya dalam setiap diagram. Panah putus-putus pada skema menunjukkan arah medan gravitasi.</p>
+    <p>Sketsa taman dibuat dengan ImageGen. Sketsa objek dan diagram disusun untuk kegiatan ini. Model memakai g = 9,81 m/s². Garis samar memperlihatkan bentuk objek yang dimodelkan. Titik dan panah tegas menunjukkan letak kerja serta arah gaya. Panjang panah sebanding dengan besar gaya dalam setiap diagram. Panah putus-putus pada skema menunjukkan arah medan gravitasi.</p>
     <p id="sk-assumption"></p>
     <p><a href="https://openstax.org/books/university-physics-volume-1/pages/5-7-drawing-free-body-diagrams">Diagram benda bebas</a> · <a href="https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium">Gaya dan momen gaya</a> · <a href="https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion">Gaya pegas</a></p>
   </details>
@@ -1025,7 +1025,7 @@ body[data-lens-mode="abstract"] { background: #f6f6f6; color: #1b1b1b; }
       },
       variable:'Jarak anak kanan dari tumpuan', unit:'m', range:[0.8,2,0.05,1.25], digits:2,
       question:'Anak di kanan lebih ringan. Di mana ia harus duduk agar papan seimbang? Gunakan hasil simulasi untuk menjelaskan mengapa jarak dari tumpuan ikut menentukan.',
-      assumption:'Papan seragam 12 kg dan panjangnya 4,4 m, dengan poros tanpa gesekan di tengah. Anak kiri 30 kg berada 1,2 m dari poros. Anak kanan 24 kg dapat digeser. Kedua anak dimodelkan sebagai massa titik yang tetap pada posisinya pada papan. Sesaat setelah dilepas dari keadaan diam, momen total menentukan percepatan sudut dan percepatan pusat massa menentukan gaya poros. Komponen horizontal gaya poros saat itu nol.'
+      assumption:'Papan seragam 12 kg dan panjangnya 4,4 m, dengan poros tanpa gesekan di tengah. Anak kiri 30 kg berada 1,2 m dari poros. Anak kanan 24 kg dapat digeser. Massa kedua anak dimodelkan pada garis papan, setinggi poros saat papan mendatar. Sesaat setelah dilepas dari keadaan diam, momen total menentukan percepatan sudut dan percepatan pusat massa menentukan gaya poros. Komponen horizontal gaya poros saat itu nol.'
     }
   };
   for (const config of Object.values(cases)) {
@@ -1163,6 +1163,7 @@ body[data-lens-mode="abstract"] { background: #f6f6f6; color: #1b1b1b; }
       }
     };
     const caption = captions[selected][diagramView] +
+      ' Garis samar memperlihatkan bentuk objek.' +
       (!free && get('field').checked ? ' Panah putus-putus menunjukkan arah medan gravitasi.' : '');
     if (get('caption').textContent !== caption) get('caption').textContent = caption;
     draw(now,current.value,free);
@@ -1217,6 +1218,54 @@ body[data-lens-mode="abstract"] { background: #f6f6f6; color: #1b1b1b; }
     text((x1+x2)/2,y+25,label,'center',22);
   }
 
+  const ghostPaths = {
+    bird: new Path2D(
+      'M -63 38 L -33 11 C -34 1 -26 -10 -12 -17 C -5 -21 -1 -30 6 -37 ' +
+      'C 18 -47 36 -45 43 -34 L 58 -30 L 45 -24 C 41 -10 32 3 20 13 ' +
+      'C 9 23 -8 27 -23 22 L -50 43 Z ' +
+      'M -29 10 C -15 -6 6 -9 16 -2 C 9 9 -5 17 -23 17 ' +
+      'M 10 19 L 6 36 L 17 39 M 25 11 L 23 32 L 34 36 ' +
+      'M 33 -34 L 35 -34'
+    ),
+    bag: new Path2D(
+      'M 0 -43 C -4 -50 -10 -46 -8 -40 L -2 -33 ' +
+      'M -9 -32 Q 0 -35 10 -32 L 7 -27 Q 21 -11 28 9 ' +
+      'C 36 27 21 39 2 39 C -19 40 -34 29 -30 14 Q -27 -4 -7 -27 Z ' +
+      'M -12 9 C -18 18 -13 28 -5 29 M 13 14 C 21 23 17 29 10 33'
+    ),
+    rider: new Path2D(
+      'M -3 -95 C -16 -102 -17 -116 -6 -124 C 4 -130 16 -125 20 -116 ' +
+      'L 25 -112 L 21 -108 C 22 -99 14 -94 6 -96 ' +
+      'M -6 -97 C -24 -87 -28 -68 -22 -42 Q -23 -17 -14 -4 L 14 -4 ' +
+      'Q 28 13 30 28 L 48 29 L 50 24 L 37 19 L 29 -13 Q 25 -24 13 -27 ' +
+      'L 2 -30 L 2 -61 L 16 -49 L 37 -47 L 42 -55 L 20 -60 L 7 -83'
+    )
+  };
+
+  function ghostOutline(name,x,y,mirror=false) {
+    pen.save();
+    pen.translate(x,y);
+    if (mirror) pen.scale(-1,1);
+    pen.globalAlpha = .19;
+    pen.strokeStyle = ink;
+    pen.lineWidth = 2.8;
+    pen.stroke(ghostPaths[name]);
+    pen.restore();
+  }
+
+  function ghostSeesaw(beam,y) {
+    pen.save();
+    pen.globalAlpha = .16;
+    pen.fillStyle = '#575757';
+    pen.strokeStyle = ink;
+    pen.lineWidth = 2;
+    pen.fillRect(beam.pivot-beam.edge,y-6,beam.edge*2,12);
+    pen.strokeRect(beam.pivot-beam.edge,y-6,beam.edge*2,12);
+    pen.restore();
+    ghostOutline('rider',beam.left,y);
+    ghostOutline('rider',beam.right,y,true);
+  }
+
   function drawAxes() {
     const x=67,y=412;
     arrow(x,y,x+49,y,gray,1.8);
@@ -1225,10 +1274,11 @@ body[data-lens-mode="abstract"] { background: #f6f6f6; color: #1b1b1b; }
     text(x,y-63,'y','center',19);
   }
 
-  function particleDiagram(result,upwardLabel,scale) {
+  function particleDiagram(result,upwardLabel,scale,object) {
     const x=350,y=237;
     const upper=y-result.support*scale;
     const lower=y+result.weight*scale;
+    ghostOutline(object,x,y);
     drawAxes();
     arrow(x,y,x,upper);
     arrow(x,y,x,lower);
@@ -1239,10 +1289,10 @@ body[data-lens-mode="abstract"] { background: #f6f6f6; color: #1b1b1b; }
 
   function birdScheme() {
     const x=355,supportY=277;
-    line(160,supportY,562,supportY,ink,7);
-    for (const at of [180,204,228,486,510,534]) line(at,supportY+8,at-10,supportY+20,gray,1.8);
-    circle(x,supportY-22,22,ink);
-    text(x,supportY-67,'Burung');
+    ghostOutline('bird',x,supportY-39);
+    line(160,supportY,562,supportY,'#929292',3);
+    for (const at of [180,204,228,486,510,534]) line(at,supportY+7,at-10,supportY+17,'#bcbcbc',1.6);
+    text(x,supportY-104,'Burung');
     text(533,supportY+32,'Dahan','right');
   }
 
@@ -1264,14 +1314,10 @@ body[data-lens-mode="abstract"] { background: #f6f6f6; color: #1b1b1b; }
     pen.lineTo(x,end);
     pen.stroke();
 
-    const boxTop=end+18;
-    line(x,end,x,boxTop,ink,3);
-    pen.fillStyle = '#e4e4e4';
-    pen.fillRect(x-24,boxTop,48,42);
-    pen.strokeStyle = ink;
-    pen.lineWidth = 2.5;
-    pen.strokeRect(x-24,boxTop,48,42);
-    text(x,boxTop+69,'Kantong buah');
+    const bagCenter=end+60;
+    line(x,end,x,bagCenter-48,gray,2.2);
+    ghostOutline('bag',x,bagCenter);
+    text(x,bagCenter+60,'Kantong buah');
     text(x-43,(coilTop+coilBottom)/2,'Pegas','right');
 
     pen.save();
@@ -1304,15 +1350,10 @@ body[data-lens-mode="abstract"] { background: #f6f6f6; color: #1b1b1b; }
 
   function seesawDiagram(result,distance) {
     const beam=beamGeometry(distance), y=220, forceScale=.245;
-    const {pivot,edge,left,right}=beam;
+    const {pivot,left,right}=beam;
+    ghostSeesaw(beam,y);
     drawAxes();
     beamDimensions(beam,y,385,distance);
-    // The bar and the three marked mass centres belong to the isolated system.
-    pen.fillStyle = '#e9e9e9';
-    pen.strokeStyle = ink;
-    pen.lineWidth = 1.8;
-    pen.fillRect(pivot-edge,y-7,edge*2,14);
-    pen.strokeRect(pivot-edge,y-7,edge*2,14);
 
     const leftTip=y+forceScale*result.leftWeight;
     const rightTip=y+forceScale*result.rightWeight;
@@ -1332,27 +1373,22 @@ body[data-lens-mode="abstract"] { background: #f6f6f6; color: #1b1b1b; }
 
   function seesawScheme(result,distance) {
     const beam=beamGeometry(distance);
-    const {pivot,edge,left,right}=beam,y=245;
+    const {pivot,left,right}=beam,y=245;
     const triangle = new Path2D('M 360 250 L 308 348 L 412 348 Z');
-    pen.fillStyle = '#e5e5e5';
-    pen.strokeStyle = ink;
-    pen.lineWidth = 2.3;
+    pen.fillStyle = '#f3f3f3';
+    pen.strokeStyle = '#ababab';
+    pen.lineWidth = 1.9;
     pen.fill(triangle);
     pen.stroke(triangle);
-    line(pivot-edge,y,pivot+edge,y,ink,8);
-    circle(pivot,y,7,ink);
+    ghostSeesaw(beam,y);
+    circle(pivot,y,5,ink);
     for (const [x,mass] of [[left,leftMass],[right,rightMass]]) {
-      pen.fillStyle = '#eee';
-      pen.strokeStyle = ink;
-      pen.lineWidth = 2.2;
-      pen.fillRect(x-21,y-47,42,40);
-      pen.strokeRect(x-21,y-47,42,40);
-      text(x,y-70,mass+' kg');
+      text(x,y-151,mass+' kg');
     }
     dimension(left,pivot,387,pretty(leftDistance,1)+' m');
     dimension(pivot,right,387,pretty(distance,2)+' m');
 
-    if (!result.direction) { text(pivot,111,'Seimbang'); return; }
+    if (!result.direction) { text(pivot,67,'Seimbang'); return; }
     const turn=result.direction;
     const from=-Math.PI/2-turn*.5, to=-Math.PI/2+turn*.58, radius=85;
     pen.strokeStyle = ink;
@@ -1361,7 +1397,7 @@ body[data-lens-mode="abstract"] { background: #f6f6f6; color: #1b1b1b; }
     pen.arc(pivot,y,radius,from,to,turn<0);
     pen.stroke();
     tip(pivot+radius*Math.cos(to),y+radius*Math.sin(to),to+turn*Math.PI/2,ink);
-    text(pivot,112,turn===1?'Kanan mulai turun':'Kiri mulai turun');
+    text(pivot,67,turn===1?'Kanan mulai turun':'Kiri mulai turun');
   }
 
   function draw(result,value,free) {
@@ -1371,8 +1407,8 @@ body[data-lens-mode="abstract"] { background: #f6f6f6; color: #1b1b1b; }
     pen.lineCap = 'round';
     pen.lineJoin = 'round';
     if (free) {
-      if (selected === 'bird') particleDiagram(result,'Gaya kontak dahan',95);
-      else if (selected === 'scale') particleDiagram(result,'Tarikan pengait',11.5);
+      if (selected === 'bird') particleDiagram(result,'Gaya kontak dahan',95,'bird');
+      else if (selected === 'scale') particleDiagram(result,'Tarikan pengait',11.5,'bag');
       else seesawDiagram(result,value);
       return;
     }
