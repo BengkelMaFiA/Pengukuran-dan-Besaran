@@ -6,7 +6,7 @@ Laboratorium virtual dan ruang eksplorasi berbasis HTML, CSS, dan JavaScript unt
 
 ### 1. Lensa *Praecisio* & Abstraksi Ilmiah
 - File utama: [lensa-praecisio/index.html](lensa-praecisio/index.html)
-- **Mode 1 — Lensa *Praecisio* (Mangga & Neraca):** uji tiga mangga (A = 149 g, B = 153 g, C = 156 g) terhadap syarat dapur minimal 150 g dan daging cukup padat. Bandingkan neraca **Kasar (10 g, ±5 g)** vs. **Teliti (1 g, ±0,5 g)** beserta pita ketidakpastiannya, lalu aktifkan **Uji Tekan & Mutu Buah** untuk melihat langsung sifat fisik yang dipangkas oleh neraca.
+- **Mode 1 — Lensa *Praecisio* (Mangga & Neraca):** dimulai dengan tes massa berketelitian **0,01 kg (kasar)** yang membuat dua mangga (A & B = 0,15 kg) belum jelas terhadap batas 0,15 kg, lalu diperjelas pada **0,001 kg (teliti)** hingga B (0,153 kg) dan C (0,156 kg) lolos massa dan dicatat sebagai keputusan Tahap 1. Pada Tahap 2, syarat **kekerasan daging buah** ditambahkan sehingga uji tekan mengeliminasi Mangga C (terlalu lunak), lengkap dengan panel perbandingan keputusan sebelum vs. sesudah kriteria tambahan.
 - **Mode 2 — Abstraksi Ilmiah (Taman → Model Gaya):** ikuti tiga tingkat abstraksi (*1. Adegan Utuh → 2. Fokus Objek → 3. Model Gaya*) pada tiga peristiwa taman (*Burung di Dahan, Timbangan Pegas, Jungkat-jungkit*), lengkap dengan perbandingan apa yang dipertahankan vs. dipangkas, diagram gaya bebas, skema fisik, dan slider besaran interaktif.
 
 ### 2. Alat Ukur Panjang & Volume
