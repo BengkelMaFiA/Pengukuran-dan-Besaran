@@ -38,60 +38,83 @@
           <div class="panel-head">
             <div class="panel-title">
               <span>Mangga mana yang layak dikirim?</span>
-              <span id="m1StatusPill" class="status-pill">Pilih mangga</span>
+              <span id="m1StatusPill" class="status-pill">Tahap 1 · Massa</span>
             </div>
             <div class="small-actions">
               <button id="m1ResetBtn" class="ghost-btn" type="button">↺ Ulangi</button>
             </div>
           </div>
 
-          <div class="goal-banner">
-            <strong>Syarat dapur:</strong> massa minimal <strong>150 g</strong> dan daging buah <strong>cukup padat</strong> untuk diiris.
+          <div id="m1GoalBanner" class="goal-banner">
+            <strong>Syarat dapur:</strong> massa minimal <strong>0,15 kg</strong>.
           </div>
 
           <div class="canvas-wrap">
-            <canvas id="m1Canvas" role="img" aria-label="Ilustrasi interaktif tiga mangga di atas meja dan neraca digital dengan pita rentang ketidakpastian."></canvas>
+            <canvas id="m1Canvas" tabindex="0" role="img" aria-label="Meja uji tiga mangga A, B, C dan neraca digital satuan kilogram dengan pita rentang ketidakpastian."></canvas>
           </div>
-          <div class="canvas-hint" id="m1CanvasHint">Klik langsung salah satu mangga pada gambar atau tombol di kanan untuk menimbangnya.</div>
+          <div class="canvas-hint" id="m1CanvasHint">Klik mangga A, B, atau C pada gambar untuk menimbangnya.</div>
         </section>
 
-        <aside class="panel control-panel" aria-label="Pengaturan uji mangga">
-          <div class="ctrl-group">
-            <div class="ctrl-label">1. Pilih mangga</div>
-            <div class="seg-row cols-3" role="group" aria-label="Pilih mangga untuk diuji">
-              <button type="button" class="seg-btn" data-fruit="0" aria-pressed="true">Mangga A</button>
-              <button type="button" class="seg-btn" data-fruit="1" aria-pressed="false">Mangga B</button>
-              <button type="button" class="seg-btn" data-fruit="2" aria-pressed="false">Mangga C</button>
-            </div>
+        <aside class="panel control-panel" aria-label="Kontrol uji dan keputusan kirim">
+          <div class="step-strip" role="tablist" aria-label="Tahap keputusan">
+            <button id="m1Step1Btn" type="button" class="step-pill" data-stage="1" aria-selected="true">1. Uji Massa</button>
+            <button id="m1Step2Btn" type="button" class="step-pill" data-stage="2" aria-selected="false" disabled>2. Uji Kekerasan</button>
           </div>
 
-          <div class="ctrl-group">
-            <div class="ctrl-label">2. Ketelitian neraca</div>
-            <div class="seg-row cols-2" role="group" aria-label="Pilih resolusi neraca">
-              <button type="button" class="seg-btn" data-res="10" aria-pressed="true">Kasar (10 g)</button>
-              <button type="button" class="seg-btn" data-res="1" aria-pressed="false">Teliti (1 g)</button>
+          <div id="m1MassCtrl" class="ctrl-group">
+            <div class="ctrl-label">Ketelitian neraca (kg)</div>
+            <div class="seg-row cols-2" role="group" aria-label="Pilih ketelitian neraca">
+              <button type="button" class="seg-btn" data-res="10" aria-pressed="true">0,01 kg (Kasar)</button>
+              <button type="button" class="seg-btn" data-res="1" aria-pressed="false">0,001 kg (Teliti)</button>
             </div>
-            <p class="ctrl-note" id="m1ResNote">Neraca 10 g memiliki rentang baca ±5 g.</p>
+            <p class="ctrl-note" id="m1ResNote">Rentang baca ±0,005 kg — uji tiap mangga terhadap batas 0,15 kg.</p>
           </div>
 
-          <div class="ctrl-group">
-            <div class="ctrl-label">3. Lensa di luar neraca</div>
-            <button id="m1InspectBtn" class="action-toggle" type="button" aria-pressed="false">
-              <span class="dot" aria-hidden="true"></span>
-              <span id="m1InspectLabel">Uji Tekan &amp; Mutu Buah</span>
-            </button>
-            <p class="ctrl-note" id="m1InspectNote">Neraca hanya membaca massa. Aktifkan uji tekan untuk melihat sifat fisik yang dipangkas alat ukur.</p>
+          <div id="m1FirmInfo" class="firm-banner hidden">
+            <strong>Kriteria tambahan aktif:</strong> klik tiap mangga di gambar untuk uji tekan daging buah (neraca 0,001 kg).
           </div>
 
           <div id="m1LiveCard" class="live-card">
-            <div class="live-kicker" id="m1LiveKicker">HASIL PENGAMATAN</div>
+            <div class="live-kicker" id="m1LiveKicker">MANGGA A</div>
             <div class="live-verdict" id="m1LiveVerdict"></div>
             <p class="live-copy" id="m1LiveCopy"></p>
+          </div>
+
+          <div class="ctrl-group record-group">
+            <div class="ctrl-label" id="m1PickLabel">Pilih mangga disetujui kirim</div>
+            <div class="pick-row" role="group" aria-label="Pilih mangga untuk disetujui kirim">
+              <button type="button" class="pick-btn" data-pick="0" aria-pressed="false"><span class="chk" aria-hidden="true"></span>Mangga A</button>
+              <button type="button" class="pick-btn" data-pick="1" aria-pressed="false"><span class="chk" aria-hidden="true"></span>Mangga B</button>
+              <button type="button" class="pick-btn" data-pick="2" aria-pressed="false"><span class="chk" aria-hidden="true"></span>Mangga C</button>
+            </div>
+            <button id="m1RecordBtn" class="record-btn" type="button">Setujui &amp; Catat Tahap 1 →</button>
+            <p class="ctrl-note" id="m1RecordHint"></p>
           </div>
         </aside>
       </div>
 
-      <section class="summary-strip" aria-label="Ringkasan perbandingan ketiga mangga">
+      <section id="m1CompareCard" class="panel compare-card hidden" aria-label="Perbandingan keputusan sebelum dan sesudah kriteria tambahan">
+        <div class="compare-head">
+          <strong>Perkembangan Keputusan</strong>
+          <span id="m1DeltaBadge" class="badge amber">Menunggu Tahap 2</span>
+        </div>
+        <div class="compare-grid">
+          <div class="compare-col">
+            <span class="compare-kicker">Sebelum · Massa saja</span>
+            <div id="m1BeforeVal" class="compare-val">—</div>
+            <div id="m1BeforeMeta" class="compare-meta"></div>
+          </div>
+          <div class="compare-arrow" aria-hidden="true">→</div>
+          <div class="compare-col is-after">
+            <span class="compare-kicker">Sesudah · Massa + Kekerasan</span>
+            <div id="m1AfterVal" class="compare-val">Belum dicatat</div>
+            <div id="m1AfterMeta" class="compare-meta"></div>
+          </div>
+        </div>
+        <p id="m1CompareNote" class="compare-note"></p>
+      </section>
+
+      <section class="summary-strip" aria-label="Ringkasan data ketiga mangga">
         <div id="m1SummaryGrid" class="mango-grid"></div>
       </section>
 
@@ -107,10 +130,10 @@
         <summary>Pertanyaan diskusi &amp; catatan model</summary>
         <div class="more-body">
           <ol>
-            <li>Mengapa bacaan <strong>150 g</strong> pada neraca 10 g belum cukup untuk memastikan Mangga A memenuhi batas 150 g?</li>
-            <li>Mangga B dan C sama-sama lolos batas massa pada neraca 1 g. Sifat nyata apa yang luput dari neraca sehingga keputusan akhir keduanya berbeda?</li>
+            <li>Mengapa bacaan <strong>0,15 kg</strong> pada neraca 0,01 kg membuat dua mangga belum bisa dipastikan terhadap batas 0,15 kg?</li>
+            <li>Setelah ketelitian 0,001 kg meloloskan Mangga B dan C, mengapa keputusan akhir berubah ketika kriteria kekerasan ditambahkan?</li>
           </ol>
-          <p class="model-meta">Model: neraca ideal membulatkan massa ke kelipatan resolusi terdekat (rentang baca ±½ resolusi). Massa contoh: A = 149 g, B = 153 g, C = 156 g. Seluruh visual digambar secara prosedural dengan Canvas 2D.</p>
+          <p class="model-meta">Model: neraca ideal membulatkan massa ke kelipatan resolusi terdekat (rentang baca ±½ resolusi). Data contoh: A = 0,149 kg (padat), B = 0,153 kg (padat), C = 0,156 kg (terlalu lunak). Visual digambar secara prosedural dengan Canvas 2D.</p>
         </div>
       </details>
     </section>
