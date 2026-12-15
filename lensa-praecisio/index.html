@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%232e786c'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='20' font-weight='800' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Laboratorium virtual Fisika SMA Kelas X — Lensa Praecisio (batas alat ukur) dan Abstraksi Ilmiah (dari adegan nyata ke model gaya).">
   <title>Lensa Praecisio &amp; Abstraksi Ilmiah • Pengukuran dan Besaran | BengkelMaFiA</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <div class="shell">
@@ -26,114 +26,128 @@
         <p class="lead" id="pageLead">Uji bagaimana alat ukur hanya menangkap satu sifat sambil memangkas sifat lainnya.</p>
       </div>
       <div class="mode-bar" role="tablist" aria-label="Pilih mode simulasi">
-        <button id="tabMode1" class="mode-btn" type="button" role="tab" aria-selected="true" aria-controls="panelMode1">Mode 1 · Lensa <em>Praecisio</em></button>
-        <button id="tabMode2" class="mode-btn" type="button" role="tab" aria-selected="false" aria-controls="panelMode2">Mode 2 · Abstraksi Ilmiah</button>
+        <button id="tabMode1" class="mode-btn" type="button" role="tab" aria-selected="true" aria-controls="panelMode1"><span>Mode 1 · </span>Lensa <em>Praecisio</em></button>
+        <button id="tabMode2" class="mode-btn" type="button" role="tab" aria-selected="false" aria-controls="panelMode2"><span>Mode 2 · </span>Abstraksi Ilmiah</button>
       </div>
     </header>
 
     <!-- ==================== MODE 1: LENSA PRAECISIO (MANGGA) ==================== -->
     <section id="panelMode1" role="tabpanel" aria-labelledby="tabMode1">
-      <div class="workspace">
-        <section class="panel stage-panel" aria-label="Meja penimbangan mangga">
-          <div class="panel-head">
-            <div class="panel-title">
-              <span>Mangga mana yang layak dikirim?</span>
-              <span id="m1StatusPill" class="status-pill">Tahap 1 · Massa</span>
-            </div>
-            <div class="small-actions">
-              <button id="m1ResetBtn" class="ghost-btn" type="button">↺ Ulangi</button>
-            </div>
-          </div>
+      <div class="experiment-head">
+        <div>
+          <div class="eyebrow">Simulasi 01 &nbsp; / &nbsp; Lensa <em>Praecisio</em></div>
+          <h1>Mangga mana yang layak dikirim?</h1>
+          <p id="m1GoalBanner">Dapur meminta mangga dengan massa minimal <strong>0,15 kg</strong><span hidden> dan daging <strong>cukup padat</strong> untuk diiris</span>.</p>
+        </div>
+        <div class="steps" role="group" aria-label="Tahap pengujian">
+          <button id="m1Step1Btn" aria-current="step"><span>1</span>Uji massa</button>
+          <span class="step-line"></span>
+          <button id="m1Step2Btn" disabled><span>2</span>Uji kekerasan</button>
+        </div>
+      </div>
 
-          <div id="m1GoalBanner" class="goal-banner">
-            <strong>Syarat dapur:</strong> massa minimal <strong>0,15 kg</strong>.
+      <div class="experiment">
+        <section class="panel bench" aria-label="Neraca digital">
+          <div class="scene" id="m1Scene">
+            <div class="scene-top">
+              <strong id="m1Current">Mangga A</strong>
+              <button id="m1ResetBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.3 7"/></svg>Ulangi
+              </button>
+            </div>
+            <div class="apparatus">
+              <img src="neraca.svg" alt="" draggable="false">
+              <div class="lcd" aria-hidden="true"><svg viewBox="0 0 166 46" id="m1Digits"></svg><span>kg</span></div>
+              <div class="on-pan" id="m1OnPan">
+                <canvas width="540" height="400" id="m1Fruit" aria-hidden="true"></canvas>
+                <button id="m1PressFruit" aria-label="Tekan mangga di neraca" hidden></button>
+              </div>
+              <div class="probe" id="m1Probe" aria-hidden="true"></div>
+            </div>
           </div>
-
-          <div class="canvas-wrap">
-            <canvas id="m1Canvas" tabindex="0" role="img" aria-label="Meja uji tiga mangga A, B, C dan neraca digital satuan kilogram dengan pita rentang ketidakpastian."></canvas>
+          <div class="tray">
+            <p id="m1Hint">Ketuk atau seret mangga ke neraca.</p>
+            <div class="samples" id="m1Samples" role="group" aria-label="Mangga untuk diuji" aria-describedby="m1Hint"></div>
           </div>
-          <div class="canvas-hint" id="m1CanvasHint">Klik mangga A, B, atau C pada gambar untuk menimbangnya.</div>
         </section>
 
-        <aside class="panel control-panel" aria-label="Kontrol uji dan keputusan kirim">
-          <div class="step-strip" role="tablist" aria-label="Tahap keputusan">
-            <button id="m1Step1Btn" type="button" class="step-pill" data-stage="1" aria-selected="true">1. Uji Massa</button>
-            <button id="m1Step2Btn" type="button" class="step-pill" data-stage="2" aria-selected="false" disabled>2. Uji Kekerasan</button>
-          </div>
-
-          <div id="m1MassCtrl" class="ctrl-group">
-            <div class="ctrl-label">Ketelitian neraca (kg)</div>
-            <div class="seg-row cols-2" role="group" aria-label="Pilih ketelitian neraca">
-              <button type="button" class="seg-btn" data-res="10" aria-pressed="true">0,01 kg (Kasar)</button>
-              <button type="button" class="seg-btn" data-res="1" aria-pressed="false">0,001 kg (Teliti)</button>
+        <aside class="panel study" aria-label="Pengujian dan keputusan kirim">
+          <div id="m1MassCtrl">
+            <h2>Ketelitian neraca</h2>
+            <div class="precision" role="group" aria-label="Pilih ketelitian neraca">
+              <button data-res="10" aria-pressed="true">0,01 kg <small>Kasar</small></button>
+              <button data-res="1" aria-pressed="false">0,001 kg <small>Teliti</small></button>
             </div>
-            <p class="ctrl-note" id="m1ResNote">Rentang baca ±0,005 kg — uji tiap mangga terhadap batas 0,15 kg.</p>
-          </div>
-
-          <div id="m1FirmInfo" class="firm-banner hidden">
-            <strong>Kriteria tambahan aktif:</strong> klik tiap mangga di gambar untuk uji tekan daging buah (neraca 0,001 kg).
-          </div>
-
-          <div id="m1LiveCard" class="live-card">
-            <div class="live-kicker" id="m1LiveKicker">MANGGA A</div>
-            <div class="live-verdict" id="m1LiveVerdict"></div>
-            <p class="live-copy" id="m1LiveCopy"></p>
-          </div>
-
-          <div class="ctrl-group record-group">
-            <div class="ctrl-label" id="m1PickLabel">Pilih mangga disetujui kirim</div>
-            <div class="pick-row" role="group" aria-label="Pilih mangga untuk disetujui kirim">
-              <button type="button" class="pick-btn" data-pick="0" aria-pressed="false"><span class="chk" aria-hidden="true"></span>Mangga A</button>
-              <button type="button" class="pick-btn" data-pick="1" aria-pressed="false"><span class="chk" aria-hidden="true"></span>Mangga B</button>
-              <button type="button" class="pick-btn" data-pick="2" aria-pressed="false"><span class="chk" aria-hidden="true"></span>Mangga C</button>
+            <div class="range-header">
+              <span>Rentang massa</span><strong id="m1Range"></strong>
             </div>
-            <button id="m1RecordBtn" class="record-btn" type="button">Setujui &amp; Catat Tahap 1 →</button>
-            <p class="ctrl-note" id="m1RecordHint"></p>
+            <div class="ruler" aria-hidden="true">
+              <div class="track-line"><div id="m1Band"></div></div>
+              <span class="cutoff">Batas 0,15 kg</span>
+              <div class="ticks"><span>0,140</span><span>0,145</span><span>0,150</span><span>0,155</span><span>0,160</span><span>0,165</span></div>
+            </div>
+          </div>
+          <div id="m1FirmCtrl" hidden>
+            <h2>Uji tekan</h2>
+            <p>Daging buah harus cukup padat untuk diiris. Tekan mangga dan amati bekasnya.</p>
+            <button id="m1PressBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5a1.7 1.7 0 0 1 3.4 0v6-2a1.6 1.6 0 0 1 3.2 0v2-1a1.6 1.6 0 0 1 3.2 0v2-1a1.6 1.6 0 0 1 3.2 0v4a7 7 0 0 1-7 7h-1c-3 0-4-1-6-3l-4-5c-1-2 1-3 2.5-2l2.5 2M4 7a5.8 5.8 0 1 1 11-3"/></svg>
+              <span>Tekan mangga</span>
+            </button>
+            <div class="test-pair">
+              <span>Massa <strong id="m1Mass"></strong></span>
+              <span>Daging buah <strong id="m1Texture"></strong></span>
+            </div>
+          </div>
+          <div class="observation" id="m1LiveCard" role="status" aria-atomic="true">
+            <span id="m1Mark" aria-hidden="true"></span>
+            <div>
+              <span class="sr-only" id="m1Reading"></span>
+              <h2 id="m1LiveVerdict"></h2>
+              <p id="m1LiveCopy"></p>
+            </div>
+          </div>
+          <div class="decision">
+            <h2 id="m1PickLabel">Pilih mangga untuk dikirim</h2>
+            <div class="pick-row" role="group" aria-labelledby="m1PickLabel">
+              <button data-pick="0" aria-pressed="false">Mangga A</button>
+              <button data-pick="1" aria-pressed="false">Mangga B</button>
+              <button data-pick="2" aria-pressed="false">Mangga C</button>
+            </div>
+            <button id="m1RecordBtn" disabled>
+              <span>Catat &amp; lanjutkan</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
           </div>
         </aside>
       </div>
 
-      <section id="m1CompareCard" class="panel compare-card hidden" aria-label="Perbandingan keputusan sebelum dan sesudah kriteria tambahan">
-        <div class="compare-head">
-          <strong>Perkembangan Keputusan</strong>
-          <span id="m1DeltaBadge" class="badge amber">Menunggu Tahap 2</span>
+      <section id="m1CompareCard" class="panel comparison" tabindex="-1" aria-labelledby="m1CompareTitle" hidden>
+        <h2 id="m1CompareTitle">Keputusan pengiriman</h2>
+        <div class="choices">
+          <div><span id="m1BeforeMeta"></span><strong id="m1BeforeVal"></strong></div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          <div><span>Massa dan kekerasan</span><strong id="m1AfterVal"></strong></div>
         </div>
-        <div class="compare-grid">
-          <div class="compare-col">
-            <span class="compare-kicker">Sebelum · Massa saja</span>
-            <div id="m1BeforeVal" class="compare-val">—</div>
-            <div id="m1BeforeMeta" class="compare-meta"></div>
-          </div>
-          <div class="compare-arrow" aria-hidden="true">→</div>
-          <div class="compare-col is-after">
-            <span class="compare-kicker">Sesudah · Massa + Kekerasan</span>
-            <div id="m1AfterVal" class="compare-val">Belum dicatat</div>
-            <div id="m1AfterMeta" class="compare-meta"></div>
-          </div>
-        </div>
-        <p id="m1CompareNote" class="compare-note"></p>
+        <p id="m1CompareNote"></p>
       </section>
 
-      <section class="summary-strip" aria-label="Ringkasan data ketiga mangga">
-        <div id="m1SummaryGrid" class="mango-grid"></div>
-      </section>
-
-      <section class="panel takeaway-box">
-        <div class="takeaway-mark" aria-hidden="true">i</div>
-        <div>
-          <h2 class="takeaway-title">Inti Lensa <em>Praecisio</em></h2>
-          <p id="m1Takeaway" class="takeaway-copy"></p>
-        </div>
-      </section>
-
+      <details class="more-info notebook">
+        <summary>Catatan pengukuran</summary>
+        <table>
+          <thead><tr><th scope="col">Ketelitian</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+          <tbody id="m1SummaryGrid"></tbody>
+        </table>
+      </details>
       <details class="more-info">
-        <summary>Pertanyaan diskusi &amp; catatan model</summary>
+        <summary>Inti <em>Praecisio</em> &amp; pertanyaan diskusi</summary>
         <div class="more-body">
+          <p><em>Praecisio</em> berarti memangkas. Saat menimbang mangga, kita memusatkan perhatian pada massanya. Untuk mengetahui apakah daging buah cukup padat, kita perlu melakukan uji tekan.</p>
           <ol>
-            <li>Mengapa bacaan <strong>0,15 kg</strong> pada neraca 0,01 kg membuat dua mangga belum bisa dipastikan terhadap batas 0,15 kg?</li>
-            <li>Setelah ketelitian 0,001 kg meloloskan Mangga B dan C, mengapa keputusan akhir berubah ketika kriteria kekerasan ditambahkan?</li>
+            <li>Mengapa dua mangga dengan bacaan 0,15 kg bisa berada di sisi yang berbeda dari batas pengiriman?</li>
+            <li>Bagaimana keputusanmu berubah setelah mengetahui kekerasan daging buah?</li>
           </ol>
-          <p class="model-meta">Model: neraca ideal membulatkan massa ke kelipatan resolusi terdekat (rentang baca ±½ resolusi). Data contoh: A = 0,149 kg (padat), B = 0,153 kg (padat), C = 0,156 kg (terlalu lunak). Visual digambar secara prosedural dengan Canvas 2D.</p>
+          <p class="model-meta">Neraca ideal membulatkan massa ke kelipatan skala terkecil terdekat. Rentang pembulatan sebesar ±½ skala. Misalnya, bacaan 0,15 kg (150 g) pada skala 0,01 kg mencakup massa dari 145 g sampai kurang dari 155 g. Uji tekan hanya menggambarkan perbedaan antara buah padat dan lunak.</p>
         </div>
       </details>
     </section>
@@ -231,7 +245,8 @@
     </footer>
   </div>
 
-  <script src="mode1.js"></script>
+  <script src="mangga.js"></script>
+  <script src="mode1.js?v=2"></script>
   <script src="mode2.js"></script>
 </body>
 </html>

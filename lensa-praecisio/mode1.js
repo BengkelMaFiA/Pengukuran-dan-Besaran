@@ -1,751 +1,393 @@
 'use strict';
 
 (() => {
-  const CUTOFF = 150; // 0,15 kg
   const FRUITS = [
-    {
-      id: 'A', name: 'Mangga A', mass: 149, firm: true,
-      cTop: '#8aa83c', cMid: '#c8be38', cBot: '#d9d050', blush: 'rgba(182,190,62,0.35)',
-      texture: 'Padat · bisa diiris'
-    },
-    {
-      id: 'B', name: 'Mangga B', mass: 153, firm: true,
-      cTop: '#d49d27', cMid: '#eab83a', cBot: '#e38d2b', blush: 'rgba(216,105,40,0.36)',
-      texture: 'Padat · bisa diiris'
-    },
-    {
-      id: 'C', name: 'Mangga C', mass: 156, firm: false,
-      cTop: '#d97b2c', cMid: '#e59d36', cBot: '#c95335', blush: 'rgba(196,62,48,0.48)',
-      texture: 'Terlalu lunak (melesak)'
-    }
+    { id: 'A', mass: 149, firm: true },
+    { id: 'B', mass: 153, firm: true },
+    { id: 'C', mass: 156, firm: false }
   ];
+  const CUTOFF = 150;
+  const $ = id => document.getElementById(id);
+  const panel = $('panelMode1');
+  const scene = $('m1Scene');
+  const pan = $('m1OnPan');
+  const fruit = $('m1Fruit');
+  const probe = $('m1Probe');
+  const samples = $('m1Samples');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const precisionButtons = panel.querySelectorAll('[data-res]');
+  const pickButtons = panel.querySelectorAll('[data-pick]');
 
-  const st = {
-    stage: 1, // 1: Uji Massa, 2: Uji Kekerasan
+  const initialState = () => ({
     idx: 0,
-    res: 10, // 10 g = 0,01 kg | 1 g = 0,001 kg
-    draft: [false, false, false],
-    rec1: null, // { picks: [bool,bool,bool], res: 10|1 }
-    rec2: null, // { picks: [bool,bool,bool] }
-    seen: FRUITS.map(() => ({ r10: false, r1: false, firm: false }))
-  };
-  st.seen[0].r10 = true;
+    stage: 1,
+    step: 10,
+    picks: FRUITS.map(() => false),
+    before: null,
+    after: null,
+    readings: FRUITS.map(() => ({})),
+    pressed: FRUITS.map(() => false)
+  });
+  let state = initialState();
 
-  const $ = (id) => document.getElementById(id);
-  const canvas = $('m1Canvas');
-  const ctx = canvas.getContext('2d');
-  let dims = { w: 720, h: 460, dpr: 1 };
-  let fruitHits = [];
-  let pressAnim = 0;
-  let rafId = null;
-
-  const roundRead = (m, step) => Math.round(m / step) * step;
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const fmtKg = (g, d) => `${(g / 1000).toFixed(d).replace('.', ',')} kg`;
-  const fmtKgNum = (g, d) => (g / 1000).toFixed(d).replace('.', ',');
-
-  function rr(c, x, y, w, h, r) {
-    const rad = Math.max(0, Math.min(r, w / 2, h / 2));
-    c.beginPath();
-    c.moveTo(x + rad, y);
-    c.arcTo(x + w, y, x + w, y + h, rad);
-    c.arcTo(x + w, y + h, x, y + h, rad);
-    c.arcTo(x, y + h, x, y, rad);
-    c.arcTo(x, y, x + w, y, rad);
-    c.closePath();
+  // Use grams for rounding and interval comparisons. Halfway values round up.
+  const kg = (g, digits) => (g / 1000).toFixed(digits).replace('.', ',');
+  function measure(mass, step) {
+    const digits = step === 10 ? 2 : 3;
+    const value = Math.round(mass / step) * step;
+    const low = value - step / 2, high = value + step / 2;
+    return {
+      low, high,
+      number: kg(value, digits),
+      range: `${kg(low, digits + 1)} – ${kg(high, digits + 1)} kg`,
+      result: low >= CUTOFF ? 'pass' : high <= CUTOFF ? 'fail' : 'unsure'
+    };
   }
 
-  function fitTxt(c, txt, x, y, maxW) {
-    if (maxW && maxW > 12) c.fillText(txt, x, y, maxW);
-    else c.fillText(txt, x, y);
+  function weigh() {
+    const { readings, idx, step } = state;
+    readings[idx][step] = measure(FRUITS[idx].mass, step);
   }
 
-  function classifyMass(read, step) {
-    if (read + step / 2 <= CUTOFF) return 'fail';
-    if (read - step / 2 >= CUTOFF) return 'pass';
-    return 'unsure';
-  }
-
-  function listNames(picks) {
-    const names = FRUITS.filter((_, i) => picks[i]).map((f) => f.name);
-    return names.length ? names.join(', ') : 'Tidak ada';
-  }
-
-  function drawMango(c, f, cx, cy, scale, dentAmt) {
-    c.save();
-    c.translate(cx, cy);
-    c.scale(scale, scale);
-
-    c.fillStyle = 'rgba(26, 48, 39, 0.14)';
-    c.beginPath();
-    c.ellipse(0, 39, 25, 6, 0, 0, Math.PI * 2);
-    c.fill();
-
-    c.strokeStyle = '#5c4628';
-    c.lineWidth = 2.6;
-    c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(0, -35);
-    c.quadraticCurveTo(3, -43, 8, -45);
-    c.stroke();
-
-    c.fillStyle = '#4e7c4d';
-    c.beginPath();
-    c.moveTo(2, -40);
-    c.quadraticCurveTo(16, -48, 22, -37);
-    c.quadraticCurveTo(11, -32, 2, -40);
-    c.fill();
-
-    const d = dentAmt * 7.5;
-    const g = c.createRadialGradient(-9, -12, 4, 2, 2, 44);
-    g.addColorStop(0, '#f4ee9c');
-    g.addColorStop(0.28, f.cMid);
-    g.addColorStop(0.75, f.cTop);
-    g.addColorStop(1, f.cBot);
-
-    c.beginPath();
-    c.moveTo(0, -36);
-    c.bezierCurveTo(22, -35, 31 - d, -14, 26 - d * 1.15, 10);
-    c.bezierCurveTo(21, 30, 5, 40, -10, 36);
-    c.bezierCurveTo(-28, 31, -30, 6, -24, -14);
-    c.bezierCurveTo(-19, -29, -12, -36, 0, -36);
-    c.closePath();
-    c.fillStyle = g;
-    c.fill();
-
-    c.save();
-    c.clip();
-    const bg = c.createRadialGradient(14, -14, 2, 12, -10, 28);
-    bg.addColorStop(0, f.blush);
-    bg.addColorStop(1, 'rgba(255,255,255,0)');
-    c.fillStyle = bg;
-    c.fillRect(-35, -40, 70, 82);
-
-    c.fillStyle = 'rgba(255,255,255,0.28)';
-    c.beginPath();
-    c.ellipse(-11, -13, 6, 13, 0.25, 0, Math.PI * 2);
-    c.fill();
-
-    c.fillStyle = 'rgba(92, 65, 24, 0.22)';
-    for (const [sx, sy] of [[-8, 6], [6, 14], [-3, 22], [11, 2], [-14, 16], [4, -6], [13, 21]]) {
-      c.beginPath(); c.arc(sx, sy, 1.1, 0, Math.PI * 2); c.fill();
-    }
-
-    if (dentAmt > 0.15) {
-      c.strokeStyle = 'rgba(130, 44, 24, 0.55)';
-      c.lineWidth = 1.6;
-      c.beginPath();
-      c.moveTo(24 - d * 1.1, -6);
-      c.quadraticCurveTo(18 - d, 4, 22 - d * 0.9, 14);
-      c.stroke();
-    }
-    c.restore();
-
-    c.strokeStyle = 'rgba(68, 56, 26, 0.45)';
-    c.lineWidth = 1.3;
-    c.stroke();
-    c.restore();
-  }
-
-  function paint() {
-    const { w, h, dpr } = dims;
-    if (!w || !h) return;
-    fruitHits = [];
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-
-    const compact = w < 520;
-    const pad = compact ? 12 : 20;
-    const isFirmStage = st.stage === 2;
-
-    ctx.fillStyle = '#fafbf7';
-    ctx.fillRect(0, 0, w, h);
-
-    // Top laboratory bench for 3 clickable mango trays
-    const benchY = Math.round(h * 0.34);
-    ctx.fillStyle = '#eff3ec';
-    ctx.fillRect(0, 0, w, benchY);
-    ctx.strokeStyle = '#d7e2d9';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(0, benchY); ctx.lineTo(w, benchY); ctx.stroke();
-
-    const gap = compact ? 8 : 14;
-    const cardW = (w - pad * 2 - gap * 2) / 3;
-    const cardH = benchY - 22;
-
-    FRUITS.forEach((f, i) => {
-      const x = pad + i * (cardW + gap);
-      const y = 11;
-      const active = i === st.idx;
-      const picked = st.draft[i];
-      const removed = isFirmStage && st.rec1 && st.rec1.picks[i] && !picked;
-
-      rr(ctx, x, y, cardW, cardH, 12);
-      ctx.fillStyle = active ? '#ffffff' : 'rgba(255,255,255,0.68)';
-      ctx.fill();
-      ctx.strokeStyle = active ? '#2e786c' : (picked ? '#82b6a4' : '#d2ded6');
-      ctx.lineWidth = active ? 2.2 : 1.2;
-      ctx.stroke();
-
-      const mScale = clamp(Math.min(cardW / 96, (cardH - 28) / 86), 0.54, 0.86);
-      drawMango(ctx, f, x + cardW / 2, y + (cardH - 22) * 0.55, mScale, 0);
-
-      // Clean corner approval / removal tag
-      if (picked || removed) {
-        if (compact) {
-          const cx = x + cardW - 13;
-          const cy = y + 13;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 8, 0, Math.PI * 2);
-          ctx.fillStyle = picked ? '#2e786c' : '#b4332a';
-          ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '800 10px "Segoe UI", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(picked ? '✓' : '×', cx, cy + 0.5);
-        } else {
-          const pw = picked ? 48 : 54;
-          const px = x + cardW - pw - 6;
-          const py = y + 6;
-          rr(ctx, px, py, pw, 18, 9);
-          ctx.fillStyle = picked ? '#e6f3ec' : '#fdf1f0';
-          ctx.fill();
-          ctx.strokeStyle = picked ? '#7eb8a3' : '#e4b7b2';
-          ctx.lineWidth = 1;
-          ctx.stroke();
-          ctx.fillStyle = picked ? '#1d5950' : '#b4332a';
-          ctx.font = '760 9.5px "Segoe UI", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(picked ? '✓ Kirim' : '× Gugur', px + pw / 2, py + 9.5);
-        }
+  // Seven segments per digit, with a separate decimal comma.
+  const segments = [
+    'M3 1h18l-3 4H6Z', 'M22 2v18l-2 2-2-2V6Z', 'M22 44V26l-2-2-2 2v14Z',
+    'M3 45h18l-3-4H6Z', 'M2 44V26l2-2 2 2v14Z', 'M2 2v18l2 2 2-2V6Z',
+    'M6 21h12l2 2-2 2H6l-2-2Z'
+  ];
+  const codes = ['012345', '12', '01346', '01236', '1256', '02356', '023456', '012', '0123456', '012356'];
+  function display(number) {
+    let x = 0;
+    $('m1Digits').setAttribute('viewBox', `0 0 ${(number.length - 1) * 30 + 4} 46`);
+    $('m1Digits').innerHTML = [...number].map(digit => {
+      if (digit === ',') {
+        x += 9;
+        return `<path d="M${x - 12} 38h5v5l-4 3h-2l2-4h-1Z"/>`;
       }
-
-      ctx.fillStyle = active ? '#1d5950' : '#3a534b';
-      ctx.font = `${active ? 800 : 680} ${compact ? 11.5 : 13}px "Segoe UI", sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText(f.name, x + cardW / 2, y + cardH - 7);
-
-      fruitHits.push({ idx: i, x, y, w: cardW, h: cardH });
-    });
-
-    // Lower workbench: Digital Balance (kg) + Uncertainty Bar + Stage 2 Firmness Probe
-    const cur = FRUITS[st.idx];
-    const effRes = isFirmStage ? 1 : st.res;
-    const dec = effRes === 10 ? 2 : 3;
-    const read = roundRead(cur.mass, effRes);
-    const low = read - effRes / 2;
-    const high = read + effRes / 2;
-    const cls = classifyMass(read, effRes);
-
-    const showSideCard = isFirmStage && w >= 600;
-    const scaleCenterX = showSideCard ? w * 0.37 : w * 0.5;
-    const panY = benchY + Math.round((h - benchY) * (compact ? 0.36 : 0.41));
-    const scaleW = compact
-      ? Math.min(w - pad * 2, 296)
-      : (showSideCard ? Math.min(w * 0.56, 332) : Math.min(w - pad * 2, 376));
-    const scaleX = scaleCenterX - scaleW / 2;
-
-    // Mango on pan
-    const panMangoScale = compact ? 0.78 : 1.02;
-    const dentAmt = (isFirmStage && !cur.firm) ? pressAnim : 0;
-    drawMango(ctx, cur, scaleCenterX, panY - 40 * panMangoScale, panMangoScale, dentAmt);
-
-    // Firmness probe in Stage 2
-    if (isFirmStage) {
-      const probeTipX = scaleCenterX + 27 * panMangoScale - dentAmt * 6;
-      const probeY = panY - 38 * panMangoScale;
-      ctx.save();
-      ctx.strokeStyle = cur.firm ? '#2e786c' : '#b4332a';
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(probeTipX + 42, probeY);
-      ctx.lineTo(probeTipX + 6, probeY);
-      ctx.stroke();
-
-      ctx.fillStyle = cur.firm ? '#2e786c' : '#b4332a';
-      ctx.beginPath();
-      ctx.moveTo(probeTipX + 2, probeY);
-      ctx.lineTo(probeTipX + 12, probeY - 5);
-      ctx.lineTo(probeTipX + 12, probeY + 5);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.font = '760 11px "Segoe UI", sans-serif';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'bottom';
-      ctx.fillText(cur.firm ? 'Padat' : 'Melesak!', probeTipX + 14, probeY - 9);
-      ctx.restore();
-    }
-
-    // Stainless pan + stem
-    rr(ctx, scaleCenterX - scaleW * 0.42, panY, scaleW * 0.84, 8, 4);
-    ctx.fillStyle = '#9aaea5'; ctx.fill();
-    ctx.fillStyle = '#6c8078';
-    ctx.fillRect(scaleCenterX - 18, panY + 8, 36, 9);
-
-    // Balance body
-    const bodyY = panY + 17;
-    const bodyH = compact ? 48 : 56;
-    const bg = ctx.createLinearGradient(0, bodyY, 0, bodyY + bodyH);
-    bg.addColorStop(0, '#223d35');
-    bg.addColorStop(1, '#162b25');
-    rr(ctx, scaleX, bodyY, scaleW, bodyH, 10);
-    ctx.fillStyle = bg; ctx.fill();
-    ctx.strokeStyle = '#38584e'; ctx.lineWidth = 1.5; ctx.stroke();
-
-    // LCD inner screen (kg primary readout)
-    rr(ctx, scaleX + 12, bodyY + (compact ? 8 : 10), scaleW - 24, bodyH - (compact ? 16 : 20), 6);
-    ctx.fillStyle = '#0f201b'; ctx.fill();
-
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#8db8a5'; ctx.font = '700 10.5px "Segoe UI", sans-serif';
-    fitTxt(ctx, effRes === 10 ? 'NERACA 0,01 kg' : 'NERACA 0,001 kg', scaleX + 20, bodyY + bodyH / 2 - 7, scaleW * 0.44);
-    ctx.fillStyle = '#6f9c88'; ctx.font = '600 10px "Segoe UI", sans-serif';
-    fitTxt(ctx, `= ${read} g`, scaleX + 20, bodyY + bodyH / 2 + 8, scaleW * 0.44);
-
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#dff7d7';
-    ctx.font = `700 ${compact ? 19 : 23}px Consolas, "Courier New", monospace`;
-    fitTxt(ctx, fmtKg(read, dec), scaleX + scaleW - 20, bodyY + bodyH / 2 + 1, scaleW * 0.5);
-
-    // Uncertainty interval bar directly below scale body
-    const barY = bodyY + bodyH + (compact ? 25 : 29);
-    const barW = scaleW - 12;
-    const barX = scaleX + 6;
-    const minG = 142, maxG = 162;
-    const gToX = (g) => barX + clamp((g - minG) / (maxG - minG), 0, 1) * barW;
-
-    rr(ctx, barX, barY, barW, 10, 5);
-    ctx.fillStyle = '#dde6df'; ctx.fill();
-
-    const xLo = gToX(low), xHi = gToX(high);
-    const intColor = cls === 'pass' ? '#2e786c' : (cls === 'fail' ? '#b4332a' : '#c6832f');
-    rr(ctx, xLo, barY, Math.max(6, xHi - xLo), 10, 4);
-    ctx.fillStyle = intColor; ctx.fill();
-
-    const cutX = gToX(CUTOFF);
-    ctx.strokeStyle = '#1f332e'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cutX, barY - 7); ctx.lineTo(cutX, barY + 17); ctx.stroke();
-
-    ctx.fillStyle = '#243a34'; ctx.font = '760 10.5px "Segoe UI", sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-    ctx.fillText(effRes === 10 ? 'Batas 0,15 kg' : 'Batas 0,150 kg', cutX, barY - 9);
-
-    ctx.fillStyle = '#536961'; ctx.font = '650 11px "Segoe UI", sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    const endDec = effRes === 10 ? 3 : 4;
-    const rangeTxt = `Rentang baca: ${fmtKgNum(low, endDec)} – ${fmtKg(high, endDec)}`;
-    fitTxt(ctx, rangeTxt, scaleCenterX, barY + (compact ? 15 : 19), scaleW + 14);
-
-    // Stage 2 side inspection card on desktop
-    if (showSideCard) {
-      const cardX = scaleX + scaleW + 22;
-      const cw = w - cardX - pad;
-      const cy = benchY + 18;
-      const ch = h - cy - 16;
-      if (cw >= 160) {
-        rr(ctx, cardX, cy, cw, ch, 12);
-        ctx.fillStyle = cur.firm ? '#f3faf6' : '#fdf3f2';
-        ctx.fill();
-        ctx.strokeStyle = cur.firm ? '#b6d8c7' : '#e4b7b2';
-        ctx.lineWidth = 1.4; ctx.stroke();
-
-        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-        ctx.fillStyle = cur.firm ? '#1d5950' : '#962720';
-        ctx.font = '800 10.5px "Segoe UI", sans-serif';
-        fitTxt(ctx, 'KRITERIA TAMBAHAN', cardX + 13, cy + 14, cw - 26);
-
-        const massOk = cur.mass >= CUTOFF;
-        const rows = [
-          ['Uji tekan (kekerasan)', cur.firm ? 'Padat · bisa diiris' : 'Terlalu lunak!', cur.firm ? '#1c6355' : '#b4332a'],
-          ['Massa (0,001 kg)', `${fmtKg(cur.mass, 3)} (${massOk ? 'Lolos' : 'Gugur'})`, massOk ? '#1c6355' : '#b4332a'],
-          ['Status akhir', massOk && cur.firm ? 'Layak dikirim' : 'Tidak layak', massOk && cur.firm ? '#1c6355' : '#b4332a']
-        ];
-        rows.forEach(([k, v, col], idx) => {
-          const ry = cy + 44 + idx * 48;
-          ctx.fillStyle = '#62776f'; ctx.font = '650 10.5px "Segoe UI", sans-serif';
-          fitTxt(ctx, k, cardX + 13, ry, cw - 26);
-          ctx.fillStyle = col; ctx.font = '760 12.5px "Segoe UI", sans-serif';
-          fitTxt(ctx, v, cardX + 13, ry + 16, cw - 26);
-        });
-
-        ctx.fillStyle = '#5c726a'; ctx.font = '600 10.5px "Segoe UI", sans-serif';
-        fitTxt(ctx, 'Kekerasan tidak terbaca neraca.', cardX + 13, cy + ch - 24, cw - 26);
-      }
-    }
-  }
-
-  function animatePress() {
-    rafId = null;
-    const target = st.stage === 2 ? 1 : 0;
-    if (Math.abs(target - pressAnim) > 0.02) {
-      pressAnim += (target - pressAnim) * 0.22;
-      paint();
-      rafId = requestAnimationFrame(animatePress);
-    } else {
-      pressAnim = target;
-      paint();
-    }
-  }
-
-  function triggerAnim() {
-    if (rafId === null) rafId = requestAnimationFrame(animatePress);
-  }
-
-  function markSeen() {
-    const s = st.seen[st.idx];
-    if (st.stage === 2) {
-      s.r1 = true;
-      s.firm = true;
-    } else if (st.res === 10) {
-      s.r10 = true;
-    } else {
-      s.r1 = true;
-    }
-  }
-
-  function renderComparison() {
-    const card = $('m1CompareCard');
-    if (!st.rec1) {
-      card.classList.add('hidden');
-      return;
-    }
-    card.classList.remove('hidden');
-
-    const beforeNames = listNames(st.rec1.picks);
-    $('m1BeforeVal').textContent = beforeNames;
-    $('m1BeforeMeta').textContent = st.rec1.res === 10
-      ? 'Dicatat saat neraca 0,01 kg'
-      : 'Dicatat saat neraca 0,001 kg';
-
-    const badge = $('m1DeltaBadge');
-    badge.className = 'badge';
-
-    if (!st.rec2) {
-      $('m1AfterVal').textContent = 'Belum dicatat';
-      $('m1AfterMeta').textContent = 'Uji kekerasan tiap mangga, lalu catat keputusan akhir.';
-      badge.classList.add('amber');
-      badge.textContent = 'Menunggu Tahap 2';
-      $('m1CompareNote').textContent = 'Periksa kembali mangga yang kamu setujui di Tahap 1 setelah syarat daging padat ditambahkan.';
-      return;
-    }
-
-    const afterNames = listNames(st.rec2.picks);
-    $('m1AfterVal').textContent = afterNames;
-    $('m1AfterMeta').textContent = 'Berdasarkan massa ≥ 0,150 kg & daging padat';
-
-    const removed = FRUITS.filter((_, i) => st.rec1.picks[i] && !st.rec2.picks[i]).map((f) => f.id);
-    const added = FRUITS.filter((_, i) => !st.rec1.picks[i] && st.rec2.picks[i]).map((f) => f.id);
-
-    if (removed.length && added.length) {
-      badge.classList.add('amber');
-      badge.textContent = `Mangga ${removed.join(', ')} dihilangkan · ${added.join(', ')} ditambah`;
-    } else if (removed.length) {
-      badge.classList.add('no');
-      badge.textContent = `Mangga ${removed.join(', ')} dihilangkan`;
-    } else if (added.length) {
-      badge.classList.add('ok');
-      badge.textContent = `Mangga ${added.join(', ')} ditambahkan`;
-    } else {
-      badge.classList.add('amber');
-      badge.textContent = 'Pilihan tidak berubah';
-    }
-
-    const exactRight = !st.rec2.picks[0] && st.rec2.picks[1] && !st.rec2.picks[2];
-    if (exactRight && removed.includes('C')) {
-      $('m1CompareNote').textContent = 'Keputusan berkembang setelah kriteria kekerasan ditambahkan: Mangga C lolos batas 0,150 kg tetapi gugur karena terlalu lunak, sehingga hanya Mangga B yang layak dikirim.';
-    } else if (exactRight) {
-      $('m1CompareNote').textContent = 'Sesuai bukti: hanya Mangga B (0,153 kg dan padat) yang memenuhi batas massa sekaligus cukup padat untuk diiris.';
-    } else if (st.rec2.picks[2]) {
-      $('m1CompareNote').textContent = 'Periksa kembali Mangga C: massanya 0,156 kg lolos batas, tetapi dagingnya melesak (terlalu lunak untuk diiris).';
-    } else if (st.rec2.picks[0]) {
-      $('m1CompareNote').textContent = 'Periksa kembali Mangga A: dagingnya padat, tetapi massanya 0,149 kg berada di bawah batas 0,150 kg.';
-    } else {
-      $('m1CompareNote').textContent = 'Periksa kembali Mangga B: massanya 0,153 kg ≥ 0,150 kg dan dagingnya cukup padat untuk diiris.';
-    }
-  }
-
-  function syncUI() {
-    markSeen();
-    const isFirm = st.stage === 2;
-    const effRes = isFirm ? 1 : st.res;
-    const dec = effRes === 10 ? 2 : 3;
-    const cur = FRUITS[st.idx];
-    const read = roundRead(cur.mass, effRes);
-    const cls = classifyMass(read, effRes);
-
-    // Stage indicator pills
-    const s1Btn = $('m1Step1Btn');
-    const s2Btn = $('m1Step2Btn');
-    s1Btn.setAttribute('aria-selected', String(!isFirm));
-    s1Btn.textContent = st.rec1 ? '1. Uji Massa ✓' : '1. Uji Massa';
-    s2Btn.disabled = !st.rec1;
-    s2Btn.setAttribute('aria-selected', String(isFirm));
-    s2Btn.textContent = st.rec2 ? '2. Uji Kekerasan ✓' : '2. Uji Kekerasan';
-
-    // Goal banner & contextual controls
-    const goal = $('m1GoalBanner');
-    goal.classList.toggle('is-stage2', isFirm);
-    goal.innerHTML = isFirm
-      ? '<strong>Syarat tambahan dapur:</strong> massa minimal <strong>0,150 kg</strong> dan daging <strong>cukup padat</strong> untuk diiris.'
-      : '<strong>Syarat dapur:</strong> massa minimal <strong>0,15 kg</strong>.';
-
-    $('m1MassCtrl').classList.toggle('hidden', isFirm);
-    $('m1FirmInfo').classList.toggle('hidden', !isFirm);
-    $('m1CanvasHint').textContent = isFirm
-      ? 'Klik mangga A, B, atau C pada gambar untuk melihat hasil uji tekan.'
-      : 'Klik mangga A, B, atau C pada gambar untuk menimbangnya.';
-
-    document.querySelectorAll('#panelMode1 [data-res]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(Number(b.dataset.res) === st.res));
-    });
-    $('m1ResNote').textContent = st.res === 10
-      ? 'Rentang baca ±0,005 kg — uji tiap mangga terhadap batas 0,15 kg.'
-      : 'Rentang baca ±0,0005 kg — bacaan terhadap batas 0,150 kg kini jelas.';
-
-    // Status pill & live observation box
-    const pill = $('m1StatusPill');
-    const card = $('m1LiveCard');
-    pill.classList.remove('is-amber', 'is-warn');
-    card.classList.remove('is-amber', 'is-warn');
-    $('m1LiveKicker').textContent = `${cur.name.toUpperCase()} · ${fmtKg(read, dec)}`;
-
-    if (!isFirm) {
-      if (cls === 'unsure') {
-        pill.classList.add('is-amber');
-        card.classList.add('is-amber');
-        pill.textContent = `${cur.name} · Belum jelas`;
-        $('m1LiveVerdict').textContent = 'Belum bisa dipastikan (0,145–0,155 kg)';
-        $('m1LiveCopy').textContent = 'Bacaan 0,15 kg melintasi batas. Ganti ke ketelitian 0,001 kg.';
-      } else if (cls === 'fail') {
-        pill.classList.add('is-warn');
-        card.classList.add('is-warn');
-        pill.textContent = `${cur.name} · Gugur massa`;
-        $('m1LiveVerdict').textContent = 'Di bawah batas (< 0,150 kg)';
-        $('m1LiveCopy').textContent = 'Massa tidak memenuhi syarat minimal dapur.';
-      } else {
-        pill.textContent = `${cur.name} · Lolos massa`;
-        $('m1LiveVerdict').textContent = 'Memenuhi batas massa';
-        $('m1LiveCopy').textContent = effRes === 10
-          ? 'Seluruh rentang di atas 0,15 kg. Cek pula A & B dengan 0,001 kg.'
-          : 'Dari sisi massa, buah ini layak masuk daftar kirim.';
-      }
-    } else if (cur.mass < CUTOFF) {
-      pill.classList.add('is-warn');
-      card.classList.add('is-warn');
-      pill.textContent = `${cur.name} · Gugur massa`;
-      $('m1LiveVerdict').textContent = 'Padat, tetapi massa < 0,150 kg';
-      $('m1LiveCopy').textContent = 'Daging cukup padat, namun tetap gugur karena massanya 0,149 kg.';
-    } else if (cur.firm) {
-      pill.textContent = `${cur.name} · Layak kirim`;
-      $('m1LiveVerdict').textContent = '✓ Lolos massa & daging padat';
-      $('m1LiveCopy').textContent = 'Memenuhi kedua syarat: 0,153 kg dan utuh saat diiris.';
-    } else {
-      pill.classList.add('is-warn');
-      card.classList.add('is-warn');
-      pill.textContent = `${cur.name} · Terlalu lunak`;
-      $('m1LiveVerdict').textContent = '✕ Gugur — daging terlalu lunak';
-      $('m1LiveCopy').textContent = 'Massa 0,156 kg lolos, tetapi melesak saat ditekan. Hilangkan dari daftar kirim.';
-    }
-
-    // Approval pick buttons & record CTA
-    $('m1PickLabel').textContent = isFirm
-      ? 'Perbarui mangga disetujui kirim'
-      : 'Pilih mangga disetujui kirim (Massa saja)';
-
-    document.querySelectorAll('#panelMode1 [data-pick]').forEach((b) => {
-      const i = Number(b.dataset.pick);
-      b.setAttribute('aria-pressed', String(st.draft[i]));
-    });
-
-    const anyPicked = st.draft.some(Boolean);
-    const recBtn = $('m1RecordBtn');
-    recBtn.disabled = !anyPicked;
-    if (!isFirm) {
-      recBtn.textContent = st.rec1 ? 'Perbarui & Lanjut Uji Kekerasan →' : 'Setujui & Catat Tahap 1 →';
-      $('m1RecordHint').textContent = !anyPicked
-        ? 'Centang mangga yang disetujui untuk mencatat keputusan Tahap 1.'
-        : (st.res === 10 && !st.seen.some((s) => s.r1)
-          ? 'Tip: coba ketelitian 0,001 kg dulu agar A & B jelas.'
-          : `Siap dicatat: ${listNames(st.draft)}.`);
-    } else {
-      recBtn.textContent = st.rec2 ? 'Perbarui Keputusan Akhir' : 'Catat Keputusan Akhir';
-      $('m1RecordHint').textContent = !anyPicked
-        ? 'Centang minimal 1 mangga untuk mencatat keputusan akhir.'
-        : `Pilihan akhir: ${listNames(st.draft)}.`;
-    }
-
-    // Comparison card
-    renderComparison();
-
-    // 3-Mango compact data strip (clickable to focus mango)
-    $('m1SummaryGrid').innerHTML = FRUITS.map((f, i) => {
-      const s = st.seen[i];
-      const v10 = s.r10 ? fmtKg(roundRead(f.mass, 10), 2) : '—';
-      const v1 = s.r1 ? fmtKg(f.mass, 3) : '—';
-      const vTex = s.firm ? (f.firm ? 'Padat' : 'Terlalu lunak') : '—';
-
-      let badgeTxt = 'Belum diuji';
-      let badgeCls = '';
-      if (st.rec2) {
-        if (st.rec2.picks[i]) { badgeTxt = '✓ Disetujui akhir'; badgeCls = 'ok'; }
-        else if (st.rec1 && st.rec1.picks[i]) { badgeTxt = 'Dihilangkan'; badgeCls = 'no'; }
-        else { badgeTxt = 'Tidak dikirim'; badgeCls = ''; }
-      } else if (st.rec1) {
-        if (s.firm && !f.firm) { badgeTxt = 'Terlalu lunak'; badgeCls = 'no'; }
-        else if (st.rec1.picks[i]) { badgeTxt = 'Tahap 1: Kirim'; badgeCls = 'ok'; }
-        else { badgeTxt = 'Tahap 1: Tidak'; badgeCls = ''; }
-      } else if (s.r1) {
-        badgeTxt = f.mass >= CUTOFF ? 'Lolos massa' : 'Gugur massa';
-        badgeCls = f.mass >= CUTOFF ? 'ok' : 'no';
-      } else if (s.r10) {
-        const c10 = classifyMass(roundRead(f.mass, 10), 10);
-        badgeTxt = c10 === 'pass' ? 'Lolos massa' : 'Belum jelas';
-        badgeCls = c10 === 'pass' ? 'ok' : 'amber';
-      }
-
-      const metaItems = [`<span>0,01 kg: <b>${v10}</b></span>`, `<span>0,001 kg: <b>${v1}</b></span>`];
-      if (st.stage === 2 || st.rec2) metaItems.push(`<span>Kekerasan: <b>${vTex}</b></span>`);
-
-      return `
-        <div class="mango-card ${i === st.idx ? 'active' : ''}" data-card-fruit="${i}">
-          <div class="mango-card-top">
-            <strong>${f.name}</strong>
-            <span class="badge ${badgeCls}">${badgeTxt}</span>
-          </div>
-          <div class="mango-meta">${metaItems.join('')}</div>
-        </div>
-      `;
+      x += 30;
+      return `<g transform="translate(${x - 30} 0)">` + segments.map((path, i) =>
+        `<path d="${path}" opacity="${codes[digit].includes(i) ? 1 : .055}"/>`
+      ).join('') + '</g>';
     }).join('');
-
-    $('m1Takeaway').innerHTML = st.rec2
-      ? 'Ketelitian alat menentukan kepastian angka ukur, tetapi keputusan tetap bergantung pada <strong>kriteria yang dipilih</strong>—neraca hanya mengukur massa dan memangkas (<em>praecisio</em>) kekerasan buah.'
-      : 'Alat ukur selalu selektif (<em>praecisio</em> = memangkas): neraca hanya melaporkan massa sesuai ketelitiannya dan tidak melihat sifat fisik lain.';
   }
 
-  function resize() {
-    const r = canvas.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    dims = { w: r.width, h: r.height, dpr };
-    canvas.width = Math.round(r.width * dpr);
-    canvas.height = Math.round(r.height * dpr);
-    paint();
+  const name = i => 'Mangga ' + FRUITS[i].id;
+  const list = picks => 'Mangga ' + FRUITS.filter((_, i) => picks[i]).map(f => f.id).join(', ');
+  const texture = i => FRUITS[i].firm ? 'Padat' : 'Terlalu lunak';
+
+  function observation(kind, title, copy) {
+    $('m1LiveCard').dataset.kind = kind;
+    $('m1Mark').textContent = { pass: '✓', fail: '×', unsure: '?', info: 'i' }[kind];
+    $('m1LiveVerdict').textContent = title;
+    $('m1LiveCopy').textContent = copy;
   }
 
-  function selectFruit(i) {
-    st.idx = i;
-    if (st.stage === 2) pressAnim = 0;
-    syncUI();
-    triggerAnim();
-  }
+  function showMass(reading) {
+    $('m1Range').textContent = reading.range;
+    // The fixed ruler spans 140–165 g, including all of C's coarse interval.
+    $('m1Band').style.left = (reading.low - 140) * 4 + '%';
+    $('m1Band').style.width = (reading.high - reading.low) * 4 + '%';
+    $('m1Band').dataset.kind = reading.result;
 
-  canvas.addEventListener('click', (e) => {
-    const r = canvas.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    const hit = fruitHits.find((h) => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h);
-    if (hit) selectFruit(hit.idx);
-  });
-  canvas.addEventListener('mousemove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    const hover = fruitHits.some((h) => x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h);
-    canvas.style.cursor = hover ? 'pointer' : 'default';
-  });
-  canvas.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { selectFruit((st.idx + 1) % FRUITS.length); e.preventDefault(); }
-    else if (e.key === 'ArrowLeft') { selectFruit((st.idx + FRUITS.length - 1) % FRUITS.length); e.preventDefault(); }
-    else if (e.key === '1' || e.key === '2' || e.key === '3') { selectFruit(Number(e.key) - 1); }
-  });
-
-  $('m1SummaryGrid').addEventListener('click', (e) => {
-    const card = e.target.closest('[data-card-fruit]');
-    if (card) selectFruit(Number(card.dataset.cardFruit));
-  });
-
-  document.querySelectorAll('#panelMode1 [data-res]').forEach((b) => {
-    b.addEventListener('click', () => {
-      st.res = Number(b.dataset.res);
-      syncUI();
-      paint();
-    });
-  });
-
-  document.querySelectorAll('#panelMode1 [data-pick]').forEach((b) => {
-    b.addEventListener('click', () => {
-      const i = Number(b.dataset.pick);
-      st.draft[i] = !st.draft[i];
-      st.idx = i;
-      if (st.stage === 2) pressAnim = 0;
-      syncUI();
-      triggerAnim();
-    });
-  });
-
-  $('m1RecordBtn').addEventListener('click', () => {
-    if (!st.draft.some(Boolean)) return;
-    if (st.stage === 1) {
-      st.rec1 = { picks: [...st.draft], res: st.res };
-      st.rec2 = null;
-      st.stage = 2;
-      st.res = 1;
-      st.draft = [...st.rec1.picks];
-      // Focus first approved mango so student immediately inspects it
-      const firstApproved = st.draft.indexOf(true);
-      if (firstApproved >= 0 && !st.draft[st.idx]) st.idx = firstApproved;
-      pressAnim = 0;
-      syncUI();
-      triggerAnim();
+    if (reading.result === 'unsure') {
+      observation('unsure', 'Belum bisa dipastikan', 'Rentang massa melintasi batas 0,15 kg. Coba ketelitian 0,001 kg.');
+    } else if (reading.result === 'fail') {
+      observation('fail', 'Di bawah batas massa', 'Seluruh rentang berada di bawah 0,15 kg. Coba timbang mangga lain.');
     } else {
-      st.rec2 = { picks: [...st.draft] };
-      syncUI();
-      paint();
-      $('m1CompareCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      observation('pass', 'Lolos uji massa', 'Seluruh rentang berada di atas 0,15 kg. Mangga ini memenuhi syarat massa.');
+    }
+  }
+
+  function showFirmness(reading) {
+    const { idx, pressed } = state;
+    $('m1PressBtn').querySelector('span').textContent = 'Tekan mangga ' + FRUITS[idx].id;
+    $('m1Mass').textContent = reading.number + ' kg';
+    $('m1Texture').textContent = pressed[idx] ? texture(idx) : 'Belum diuji';
+    if (!pressed[idx]) {
+      observation('info', 'Siap diuji', 'Neraca hanya mengukur massa. Tekan buah untuk memeriksa kekerasannya.');
+    } else if (!FRUITS[idx].firm) {
+      observation('fail', 'Terlalu lunak', 'Bekas tekanan tetap terlihat. Massanya cukup, tetapi daging buah mudah melesak.');
+    } else if (reading.result === 'fail') {
+      observation('fail', 'Padat, tetapi terlalu ringan', 'Buah kembali ke bentuk semula. Massanya kurang dari 0,15 kg.');
+    } else {
+      observation('pass', 'Layak dikirim', 'Daging buah kembali ke bentuk semula dan massanya memenuhi batas.');
+    }
+  }
+
+  function showSamples() {
+    const { idx, stage, readings, step, pressed } = state;
+    Array.from(samples.children).forEach((button, i) => {
+      const reading = readings[i][step];
+      const text = stage === 1
+        ? (reading ? reading.number + ' kg' : 'Belum ditimbang')
+        : (pressed[i] ? texture(i) : 'Belum ditekan');
+      button.setAttribute('aria-pressed', String(i === idx));
+      button.querySelector('small').textContent = text;
+    });
+    const rows = [10, 1].map(res => {
+      const cells = readings.map(r => `<td>${r[res] ? r[res].number + ' kg' : '—'}</td>`).join('');
+      return `<tr><th scope="row">${res === 10 ? '0,01' : '0,001'} kg</th>${cells}</tr>`;
+    });
+    if (state.before) {
+      const cells = pressed.map((tested, i) => `<td>${tested ? texture(i) : '—'}</td>`).join('');
+      rows.push(`<tr><th scope="row">Daging buah</th>${cells}</tr>`);
+    }
+    $('m1SummaryGrid').innerHTML = rows.join('');
+  }
+
+  function showComparison() {
+    const { before, after, pressed } = state;
+    $('m1CompareCard').hidden = !before;
+    if (!before) return;
+    $('m1BeforeMeta').textContent = 'Massa saja · ' + (before.step === 10 ? '0,01' : '0,001') + ' kg';
+    $('m1BeforeVal').textContent = list(before.picks);
+    $('m1AfterVal').textContent = after ? list(after) : 'Belum dicatat';
+    let note = 'Periksa lagi pilihanmu setelah menguji kekerasan daging buah.';
+    if (after) {
+      if (after[0]) note = 'Periksa kembali A. Massanya 0,149 kg, kurang dari batas 0,15 kg.';
+      else if (!pressed[1] || !pressed[2]) note = 'Coba uji tekan B dan C untuk memeriksa keputusanmu.';
+      else if (after[2]) note = 'Periksa kembali C. Massanya cukup, tetapi dagingnya terlalu lunak untuk diiris.';
+      else note = 'Hanya B yang memenuhi kedua syarat. Massanya 0,153 kg dan dagingnya padat. C lolos uji massa, tetapi terlalu lunak.';
+    }
+    $('m1CompareNote').textContent = note;
+  }
+
+  function showPicks() {
+    const { stage, picks, after } = state;
+    pickButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(picks[i])));
+    $('m1PickLabel').textContent = stage === 1 ? 'Pilih mangga untuk dikirim' : 'Periksa lagi pilihan kirim';
+    $('m1RecordBtn').disabled = !picks.some(Boolean);
+    $('m1RecordBtn').querySelector('span').textContent = stage === 1 ? 'Catat & lanjutkan'
+      : after ? 'Perbarui keputusan akhir' : 'Catat keputusan akhir';
+  }
+
+  function render() {
+    const { idx, stage, step, readings } = state;
+    const testing = stage === 2;
+    const reading = readings[idx][step];
+    $('m1Step1Btn').setAttribute('aria-current', testing ? 'false' : 'step');
+    $('m1Step2Btn').setAttribute('aria-current', testing ? 'step' : 'false');
+    $('m1Step2Btn').disabled = !state.before;
+    $('m1GoalBanner').querySelector('span').hidden = !testing;
+    $('m1Current').textContent = name(idx);
+    $('m1Hint').textContent = testing
+      ? 'Ketuk mangga untuk menguji kekerasannya.'
+      : 'Ketuk atau seret mangga ke neraca.';
+    $('m1MassCtrl').hidden = testing;
+    $('m1FirmCtrl').hidden = !testing;
+    $('m1PressFruit').hidden = !testing;
+    precisionButtons.forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.res) === step)));
+    display(reading.number);
+    $('m1Reading').textContent = `${name(idx)}, ${reading.number} kg. ` +
+      (testing ? '' : `Rentang massa ${reading.range}. `);
+    if (testing) showFirmness(reading);
+    else showMass(reading);
+    showSamples();
+    showPicks();
+    showComparison();
+  }
+
+  // The plunger and the edge of the fruit share one displacement in drawing units.
+  let frame;
+  function drawPress(depth, approach) {
+    window.drawMango(fruit, state.idx, depth);
+    probe.style.opacity = approach;
+    probe.style.left = (145 + 237 - depth + (1 - approach) * 55) / 560 * 100 + '%';
+  }
+
+  function stopMotion() {
+    cancelAnimationFrame(frame);
+    pan.getAnimations().forEach(a => a.cancel());
+    scene.classList.remove('moving');
+    drawPress(state.stage === 2 && state.pressed[state.idx] && !FRUITS[state.idx].firm ? 15 : 0, 0);
+  }
+
+  function press() {
+    if (state.stage !== 2) return;
+    stopMotion();
+    const { idx } = state;
+    const firm = FRUITS[idx].firm;
+    const startDepth = state.pressed[idx] && !firm ? 15 : 0;
+    function finish() {
+      state.pressed[idx] = true;
+      drawPress(firm ? 0 : 15, 0);
+      render();
+    }
+    if (reducedMotion.matches) return finish();
+    $('m1Texture').textContent = 'Sedang diuji';
+    samples.children[idx].querySelector('small').textContent = 'Sedang diuji';
+    observation('info', 'Menguji kekerasan…', 'Amati bentuk mangga saat alat menekan dan melepaskannya.');
+    const startTime = performance.now();
+    const ease = n => (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, n)))) / 2;
+    function animate(now) {
+      const t = now - startTime;
+      if (t >= 850) return finish();
+      const approach = ease(t / 190) - ease((t - 650) / 200);
+      const max = firm ? 5 : 23;
+      const depth = startDepth + (max - startDepth) * ease((t - 190) / 200)
+        - (max - (firm ? 0 : 15)) * ease((t - 470) / 180);
+      drawPress(depth, approach);
+      frame = requestAnimationFrame(animate);
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function selectFruit(i, origin) {
+    state.idx = i;
+    weigh();
+    stopMotion();
+    render();
+    const test = state.stage === 2;
+    if (reducedMotion.matches) {
+      if (test) press();
+      return;
+    }
+    const box = pan.getBoundingClientRect();
+    const x = origin.x - box.left - box.width / 2;
+    const y = origin.y - box.top - box.height / 2;
+    scene.classList.add('moving');
+    const move = pan.animate([
+      { transform: `translate(${x}px, ${y}px) scale(${origin.width / box.width}) rotate(-8deg)` },
+      { transform: `translate(${x * .45}px, -8%) scale(.82) rotate(-5deg)`, offset: .55 },
+      { transform: 'translate(0, 0) scale(1) rotate(0)' }
+    ], { duration: 360, easing: 'cubic-bezier(.23,.5,.38,1)' });
+    move.onfinish = () => {
+      if (state.idx !== i) return;
+      scene.classList.remove('moving');
+      if (test) press();
+    };
+  }
+
+  function sampleOrigin(button) {
+    const box = button.querySelector('canvas').getBoundingClientRect();
+    return { x: box.left + box.width / 2, y: box.top + box.height / 2, width: box.width };
+  }
+
+  // Keep native click and keyboard activation. A drag starts only after 7 px.
+  let drag = null;
+  const ghost = document.createElement('canvas');
+  ghost.className = 'drag-fruit';
+  ghost.width = 360;
+  ghost.height = 267;
+  ghost.hidden = true;
+  ghost.setAttribute('aria-hidden', 'true');
+  panel.append(ghost);
+
+  function targetAt(e) {
+    const box = scene.getBoundingClientRect();
+    return e.clientX >= box.left && e.clientX <= box.right &&
+      e.clientY >= box.top && e.clientY <= box.bottom;
+  }
+
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.pointerId)) return;
+    const { active, i, button, width } = drag;
+    drag = null;
+    scene.classList.remove('dropping');
+    ghost.hidden = true;
+    if (active) {
+      // Pointer capture also dispatches a click on release, even on a missed drop.
+      button.dataset.dragged = 'true';
+      if (e?.type === 'pointerup' && targetAt(e)) {
+        selectFruit(i, { x: e.clientX, y: e.clientY, width });
+      }
+    }
+  }
+
+  FRUITS.forEach((_, i) => {
+    const button = document.createElement('button');
+    button.innerHTML = `<canvas aria-hidden="true" width="270" height="200"></canvas>
+      <span>${name(i)}<small></small></span>`;
+    window.drawMango(button.querySelector('canvas'), i);
+    samples.append(button);
+    button.addEventListener('click', e => {
+      if (e.detail && button.dataset.dragged) return;
+      selectFruit(i, sampleOrigin(button));
+    });
+    button.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0 || drag) return;
+      delete button.dataset.dragged;
+      drag = { button, i, pointerId: e.pointerId, x: e.clientX, y: e.clientY, active: false };
+      button.setPointerCapture(e.pointerId);
+    });
+    button.addEventListener('pointermove', e => {
+      if (drag?.pointerId !== e.pointerId) return;
+      if (!drag.active) {
+        if (Math.hypot(drag.x - e.clientX, drag.y - e.clientY) < 7) return;
+        drag.active = true;
+        window.drawMango(ghost, i);
+        ghost.hidden = false;
+        drag.width = ghost.offsetWidth;
+      }
+      ghost.style.left = e.clientX + 'px';
+      ghost.style.top = e.clientY + 'px';
+      scene.classList.toggle('dropping', targetAt(e));
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(type, endDrag);
+    button.addEventListener('keydown', e => {
+      let next;
+      if (e.key === 'ArrowLeft') next = (i + 2) % 3;
+      else if (e.key === 'ArrowRight') next = (i + 1) % 3;
+      else if (['1', '2', '3'].includes(e.key)) next = Number(e.key) - 1;
+      else return;
+      e.preventDefault();
+      samples.children[next].focus();
+      samples.children[next].click();
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') endDrag();
+  });
+  window.addEventListener('blur', () => endDrag());
+  $('m1PressFruit').addEventListener('click', press);
+  $('m1PressBtn').addEventListener('click', press);
+  precisionButtons.forEach(btn => btn.addEventListener('click', () => {
+    state.step = Number(btn.dataset.res);
+    weigh();
+    render();
+  }));
+  pickButtons.forEach((button, i) => button.addEventListener('click', () => {
+    state.picks[i] = !state.picks[i];
+    showPicks();
+  }));
+
+  function setStage(stage) {
+    if (stage === state.stage || !state.before) return;
+    state.stage = stage;
+    state.step = stage === 1 ? state.before.step : 1;
+    state.picks = [...(stage === 2 && state.after ? state.after : state.before.picks)];
+    if (stage === 2 && !state.picks[state.idx]) state.idx = state.picks.indexOf(true);
+    weigh();
+    stopMotion();
+    render();
+    $(stage === 2 ? 'm1Step2Btn' : 'm1Step1Btn').focus({ preventScroll: true });
+    if (scene.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: 'start' });
+  }
+
+  $('m1Step1Btn').addEventListener('click', () => setStage(1));
+  $('m1Step2Btn').addEventListener('click', () => setStage(2));
+  $('m1RecordBtn').addEventListener('click', () => {
+    if (state.stage === 1) {
+      state.before = { picks: [...state.picks], step: state.step };
+      state.after = null;
+      setStage(2);
+    } else {
+      state.after = [...state.picks];
+      showPicks();
+      showComparison();
+      $('m1CompareCard').focus({ preventScroll: true });
+      $('m1CompareCard').scrollIntoView({ block: 'nearest' });
     }
   });
 
-  $('m1Step1Btn').addEventListener('click', () => {
-    if (st.stage === 1) return;
-    st.stage = 1;
-    if (st.rec1) {
-      st.draft = [...st.rec1.picks];
-      st.res = st.rec1.res;
-    }
-    pressAnim = 0;
-    syncUI();
-    paint();
-  });
-
-  $('m1Step2Btn').addEventListener('click', () => {
-    if (!st.rec1 || st.stage === 2) return;
-    st.stage = 2;
-    st.res = 1;
-    st.draft = st.rec2 ? [...st.rec2.picks] : [...st.rec1.picks];
-    pressAnim = 0;
-    syncUI();
-    triggerAnim();
-  });
-
-  $('m1ResetBtn').addEventListener('click', () => {
-    st.stage = 1;
-    st.idx = 0;
-    st.res = 10;
-    st.draft = [false, false, false];
-    st.rec1 = null;
-    st.rec2 = null;
-    st.seen.forEach((s) => { s.r10 = false; s.r1 = false; s.firm = false; });
-    st.seen[0].r10 = true;
-    pressAnim = 0;
-    syncUI();
-    paint();
-  });
-
-  new ResizeObserver(resize).observe(canvas);
-  window.Sim1Mode1Resize = resize;
-  syncUI();
-  resize();
+  function reset() {
+    endDrag();
+    state = initialState();
+    weigh();
+    stopMotion();
+    render();
+  }
+  $('m1ResetBtn').addEventListener('click', reset);
+  reset();
 })();
