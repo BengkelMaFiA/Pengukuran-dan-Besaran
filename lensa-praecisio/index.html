@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%232e786c'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='20' font-weight='800' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E">
   <meta name="description" content="Laboratorium virtual Fisika SMA Kelas X — Lensa Praecisio (batas alat ukur) dan Abstraksi Ilmiah (dari adegan nyata ke model gaya).">
   <title>Lensa Praecisio &amp; Abstraksi Ilmiah • Pengukuran dan Besaran | BengkelMaFiA</title>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <div class="shell">
@@ -20,14 +20,9 @@
     </nav>
 
     <header class="app-header">
-      <div class="header-copy">
-        <div class="eyebrow">01 · TUJUAN &amp; BATAS PENGUKURAN</div>
-        <h1>Lensa <span><em>Praecisio</em></span> &amp; Abstraksi Ilmiah</h1>
-        <p class="lead" id="pageLead">Uji bagaimana alat ukur hanya menangkap satu sifat sambil memangkas sifat lainnya.</p>
-      </div>
       <div class="mode-bar" role="tablist" aria-label="Pilih mode simulasi">
-        <button id="tabMode1" class="mode-btn" type="button" role="tab" aria-selected="true" aria-controls="panelMode1"><span>Mode 1 · </span>Lensa <em>Praecisio</em></button>
-        <button id="tabMode2" class="mode-btn" type="button" role="tab" aria-selected="false" aria-controls="panelMode2"><span>Mode 2 · </span>Abstraksi Ilmiah</button>
+        <button id="tabMode1" class="mode-btn" type="button" role="tab" aria-selected="true" aria-controls="panelMode1">Lensa <em>Praecisio</em></button>
+        <button id="tabMode2" class="mode-btn" type="button" role="tab" aria-selected="false" aria-controls="panelMode2">Abstraksi Ilmiah</button>
       </div>
     </header>
 
@@ -154,83 +149,95 @@
 
     <!-- ==================== MODE 2: ABSTRAKSI ILMIAH ==================== -->
     <section id="panelMode2" role="tabpanel" aria-labelledby="tabMode2" hidden>
-      <div class="workspace">
-        <section class="panel stage-panel" aria-label="Panggung abstraksi ilmiah">
-          <div class="panel-head">
-            <div class="panel-title">
-              <span id="m2StageTitle">Burung di Dahan</span>
-              <span id="m2StagePill" class="status-pill">1 · Adegan Utuh</span>
-            </div>
-            <div class="case-pills" role="group" aria-label="Pilih peristiwa di taman">
-              <button type="button" class="pill-btn" data-case="bird" aria-pressed="true">Burung di Dahan</button>
-              <button type="button" class="pill-btn" data-case="scale" aria-pressed="false">Timbangan Pegas</button>
-              <button type="button" class="pill-btn" data-case="seesaw" aria-pressed="false">Jungkat-jungkit</button>
+      <div class="experiment-head">
+        <div>
+          <div class="eyebrow">Simulasi 01 &nbsp; / &nbsp; Abstraksi ilmiah</div>
+          <h1>Dari taman ke model gaya</h1>
+          <p id="m2Instruction"></p>
+        </div>
+        <div class="steps" role="group" aria-label="Tingkat abstraksi">
+          <button data-level="1" aria-current="step"><span>1</span>Adegan</button>
+          <span class="step-line"></span>
+          <button data-level="2"><span>2</span>Objek</button>
+          <span class="step-line"></span>
+          <button data-level="3"><span>3</span>Model gaya</button>
+        </div>
+      </div>
+      <div class="experiment">
+        <section class="panel bench" aria-label="Eksplorasi peristiwa di taman">
+          <div id="m2Stage">
+            <svg id="m2Canvas" viewBox="0 0 800 480" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div id="m2Spots">
+              <button data-focus="bird" aria-label="Amati burung di dahan"><span>+</span></button>
+              <button data-focus="scale" aria-label="Amati timbangan pegas"><span>+</span></button>
+              <button data-focus="seesaw" aria-label="Amati jungkat-jungkit"><span>+</span></button>
             </div>
           </div>
-
-          <div class="canvas-wrap sketch-wrap">
-            <canvas id="m2Canvas" role="img" aria-label="Visualisasi bertahap dari adegan taman utuh ke fokus objek dan diagram gaya fisika."></canvas>
+          <div class="cases" role="group" aria-label="Pilih peristiwa di taman">
+            <button data-case="bird" aria-pressed="true">
+              <svg viewBox="-72 -94 148 114" aria-hidden="true"><use href="#perched"/></svg>
+              <span>Burung di dahan</span>
+            </button>
+            <button data-case="scale" aria-pressed="false">
+              <svg viewBox="-87 -12 174 172" aria-hidden="true"><path d="M0-10V17" stroke="#375b55" stroke-width="9"/><use href="#fruitBag"/></svg>
+              <span>Timbangan pegas</span>
+            </button>
+            <button data-case="seesaw" aria-pressed="false">
+              <svg viewBox="-160 -115 320 245" aria-hidden="true"><use href="#fulcrum"/><g transform="rotate(-12)"><rect x="-154" y="-14" width="308" height="28" fill="#b85a2d" rx="8"/><rect x="-149" y="-49" width="76" height="36" rx="12" fill="#157967"/><rect x="73" y="-49" width="76" height="36" rx="12" fill="#eb8426"/><circle r="14" fill="#fada7d"/></g></svg>
+              <span>Jungkat-jungkit</span>
+            </button>
           </div>
-          <div class="canvas-hint" id="m2Caption"></div>
         </section>
-
-        <aside class="panel control-panel" aria-label="Kontrol tingkat abstraksi dan parameter model">
-          <div class="ctrl-group">
-            <div class="ctrl-label">1. Tingkat abstraksi</div>
-            <div class="seg-row cols-3" role="group" aria-label="Pilih tingkat abstraksi">
-              <button type="button" class="seg-btn" data-level="1" aria-pressed="true">1. Adegan</button>
-              <button type="button" class="seg-btn" data-level="2" aria-pressed="false">2. Objek</button>
-              <button type="button" class="seg-btn" data-level="3" aria-pressed="false">3. Model</button>
-            </div>
-            <p class="ctrl-note" id="m2Guide"></p>
+        <aside class="panel study" aria-label="Pengamatan dan kontrol model">
+          <div class="m2-title">
+            <h2 id="m2StageTitle"></h2>
+            <button id="m2Reset" aria-label="Ulangi dari adegan awal" title="Ulangi dari adegan awal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.3 7"/></svg>Ulangi
+            </button>
           </div>
-
-          <div id="m2FilterBox" class="filter-box">
-            <div class="filter-row keep">
-              <strong>Dipertahankan:</strong> <span id="m2KeepText"></span>
-            </div>
-            <div class="filter-row drop">
-              <strong>Dipangkas:</strong> <span id="m2DropText"></span>
+          <div id="m2Observation">
+            <h3 id="m2Question"></h3>
+            <p id="m2Guide"></p>
+            <div class="m2-filter">
+              <div><strong id="m2KeepHeading"></strong><p id="m2KeepText"></p></div>
+              <div><strong id="m2DropHeading"></strong><p id="m2DropText"></p></div>
             </div>
           </div>
-
-          <div id="m2ModelControls" class="ctrl-group hidden">
-            <div class="ctrl-label">2. Tampilan &amp; ubah besaran</div>
-            <div class="seg-row cols-2" role="group" aria-label="Pilih tampilan model gaya">
-              <button type="button" class="seg-btn" data-view="free" aria-pressed="true">Diagram Gaya</button>
-              <button type="button" class="seg-btn" data-view="scheme" aria-pressed="false">Skema Fisik</button>
+          <button id="m2Next"><span>Fokus pada objek</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <div id="m2ModelControls" hidden>
+            <div class="precision" role="group" aria-label="Tampilan model">
+              <button data-view="free" aria-pressed="true">Diagram gaya</button>
+              <button data-view="scheme" aria-pressed="false">Skema fisik</button>
             </div>
-
-            <div class="slider-field">
+            <div class="m2-field">
               <div class="slider-head">
-                <label for="m2Slider" id="m2SliderLabel">Massa burung</label>
-                <output id="m2SliderVal" for="m2Slider">80 g</output>
+                <label for="m2Slider" id="m2SliderLabel"></label>
+                <output id="m2SliderVal" for="m2Slider"></output>
               </div>
-              <input id="m2Slider" class="track" type="range" min="40" max="160" step="10" value="80">
+              <input id="m2Slider" type="range" min="40" max="160" step="10" value="80">
+              <div class="m2-limits" aria-hidden="true"><span></span><span></span></div>
             </div>
-
-            <div id="m2Readouts" class="readout-grid"></div>
-            <div id="m2ResultBanner" class="result-banner"></div>
+            <dl id="m2Readouts"></dl>
+            <div id="m2ResultBanner" role="status"></div>
           </div>
         </aside>
       </div>
-
-      <section class="panel takeaway-box">
-        <div class="takeaway-mark" aria-hidden="true">i</div>
-        <div>
-          <h2 class="takeaway-title">Inti Abstraksi Ilmiah</h2>
-          <p class="takeaway-copy">Model fisika <strong>sengaja memangkas rincian visual</strong> (warna bulu, bentuk awan, latar taman) agar hubungan gaya dan gerak dapat dihitung dengan tepat. Model bukan tiruan lengkap realitas, melainkan peta yang berguna untuk menjawab satu pertanyaan spesifik.</p>
-        </div>
-      </section>
-
       <details class="more-info">
-        <summary>Pertanyaan diskusi &amp; asumsi model fisika</summary>
+        <summary>Besaran dan asumsi model</summary>
+        <div class="more-body">
+          <p id="m2Assumption"></p>
+          <p id="m2Formula"></p>
+        </div>
+      </details>
+      <details class="more-info">
+        <summary>Pertanyaan diskusi</summary>
         <div class="more-body">
           <ol>
-            <li>Mana yang lebih “nyata”: adegan taman utuh atau diagram gaya? Jelaskan satu hal yang tampak di sketsa tetapi hilang di model, dan satu hubungan yang justru baru jelas di model.</li>
+            <li>Detail apa yang bisa diabaikan saat menjawab pertanyaan ini? Apa yang akan terjadi jika salah satu gaya ikut diabaikan?</li>
             <li id="m2CaseQuestion"></li>
           </ol>
-          <p class="model-meta" id="m2Assumption"></p>
         </div>
       </details>
     </section>
@@ -247,6 +254,7 @@
 
   <script src="mangga.js"></script>
   <script src="mode1.js?v=2"></script>
-  <script src="mode2.js"></script>
+  <script src="taman.js"></script>
+  <script src="mode2.js?v=3"></script>
 </body>
 </html>
